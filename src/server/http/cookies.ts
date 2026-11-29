@@ -3,6 +3,8 @@ import type { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
 export const VISITOR_COOKIE = "ahc_visitor";
+export const CART_COOKIE = "ahc_cart";
+export const SESSION_COOKIE = "ahc_session";
 
 const visitorIdSchema = z.string().uuid();
 

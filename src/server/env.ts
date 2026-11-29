@@ -42,6 +42,14 @@ const envSchema = z
         }
       }
 
+      if (values.SMS_PROVIDER === "console") {
+        ctx.addIssue({
+          code: "custom",
+          path: ["SMS_PROVIDER"],
+          message: "SMS_PROVIDER=console is not allowed in production",
+        });
+      }
+
       if (values.SMS_PROVIDER === "msg91") {
         for (const key of ["MSG91_AUTH_KEY", "MSG91_TEMPLATE_ID", "MSG91_SENDER_ID"] as const) {
           if (!values[key]) {
