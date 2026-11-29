@@ -265,11 +265,13 @@ model ProductEvent {
   type      ProductEventType
   userId    String?
   visitorId String
+  dedupeKey String?
   createdAt DateTime         @default(now())
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
 
+  @@unique([productId, dedupeKey])
   @@index([productId, type, createdAt])
   @@index([visitorId, productId, type])
   @@index([type, createdAt])
