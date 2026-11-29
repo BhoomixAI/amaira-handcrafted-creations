@@ -7,6 +7,7 @@ export const CART_COOKIE = "ahc_cart";
 export const SESSION_COOKIE = "ahc_session";
 
 const visitorIdSchema = z.string().uuid();
+const cartTokenSchema = z.string().uuid();
 
 export function getVisitorId(request: NextRequest): { visitorId: string; isNew: boolean } {
   const existing = request.cookies.get(VISITOR_COOKIE)?.value;
@@ -15,6 +16,21 @@ export function getVisitorId(request: NextRequest): { visitorId: string; isNew: 
   }
 
   return { visitorId: randomUUID(), isNew: true };
+}
+
+export function getCartToken(request: NextRequest): string | null {
+  const existing = request.cookies.get(CART_COOKIE)?.value;
+  return existing && cartTokenSchema.safeParse(existing).success ? existing : null;
+}
+
+export function setCartCookie(response: NextResponse, cartToken: string): void {
+  response.cookies.set(CART_COOKIE, cartToken, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 30,
+  });
 }
 
 export function setVisitorCookie(response: NextResponse, visitorId: string): void {
