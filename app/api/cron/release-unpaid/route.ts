@@ -5,7 +5,7 @@ import { unauthorized } from "@/server/http/errors";
 import { withErrorHandling } from "@/server/http/route";
 import { releaseUnpaidOrders } from "@/server/services/orders";
 
-export async function POST(request: NextRequest) {
+async function runReleaseUnpaidOrders(request: NextRequest) {
   return withErrorHandling(async () => {
     const header = request.headers.get("authorization");
     const token = header?.startsWith("Bearer ")
@@ -18,4 +18,12 @@ export async function POST(request: NextRequest) {
 
     return releaseUnpaidOrders();
   });
+}
+
+export async function GET(request: NextRequest) {
+  return runReleaseUnpaidOrders(request);
+}
+
+export async function POST(request: NextRequest) {
+  return runReleaseUnpaidOrders(request);
 }
