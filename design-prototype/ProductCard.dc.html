@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; padding: 10px; background: #FFFFFF; border: 1px solid #F1DDE4; border-radius: 20px; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.4; color: #2A1A33">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden">
+<dc-import name="Art" kind="{{item.kind}}" bg="{{item.bg}}" hint-size="100%,100%"></dc-import>
+<button onClick="{{item.open}}" tabIndex="-1" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+<sc-if value="{{item.hasBadge}}" hint-placeholder-val="{{true}}"><span style="position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; background: #2A1A33; color: #FFFFFF; font-size: 12px; font-weight: 700">{{item.badge}}</span></sc-if>
+<button onClick="{{item.toggleWish}}" aria-label="{{item.wishAria}}" aria-pressed="{{item.wishPressed}}" style="position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="fill: {{item.heartFill}}; stroke: {{item.heartStroke}}"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"></path></svg>
+</button>
+<sc-if value="{{item.out}}" hint-placeholder-val="{{false}}"><span style="position: absolute; bottom: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #8E1F1F; font-size: 12px; font-weight: 700">Out of stock</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 4px 4px; flex: 1 1 auto">
+<span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A70">{{item.cat}}</span>
+<button onClick="{{item.open}}" style="border: 0; background: none; padding: 2px 0; text-align: left; font-family: inherit; font-weight: 700; font-size: 16px; line-height: 1.3; color: #2A1A33; cursor: pointer">{{item.name}}</button>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-top: auto; padding-top: 6px">
+<span style="font-weight: 800; font-size: 17px">{{item.priceText}}</span>
+<span style="font-size: 12px; font-weight: 700; color: {{item.stockColor}}">{{item.stockLabel}}</span>
+</div>
+<sc-if value="{{item.custom}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 600; color: #9C1B4B">Customisable</span></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item":{"editor":null},"$preview":{"width":260,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const demo = { name: 'Pipe-cleaner tulip bouquet', cat: 'Flowers & Bouquets', kind: 'flower', bg: '#FADCE6', priceText: '₹450', out: false, inStock: true, low: false, stockLabel: 'In stock', stockColor: '#1E6B33', wished: false, wishPressed: 'false', wishAria: 'Save Pipe-cleaner tulip bouquet to wishlist', heartFill: 'none', heartStroke: '#2A1A33', badge: 'Bestseller', hasBadge: true, custom: true, open: function () {}, toggleWish: function () {} };
+    return { item: this.props.item || demo };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+.next/
+src/generated/
+design-prototype/
+coverage/
+package-lock.json
+*.md

@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: amaira-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ahc
+      POSTGRES_PASSWORD: ahc
+      POSTGRES_DB: amaira
+    ports:
+      - "5432:5432"
+    volumes:
+      - amaira-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ahc -d amaira"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  amaira-postgres-data:

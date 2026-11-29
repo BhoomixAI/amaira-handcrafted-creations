@@ -1,0 +1,80 @@
+import { z } from "zod";
+
+const envSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    DATABASE_URL: z.string().url(),
+    DIRECT_URL: z.string().url().optional(),
+    APP_URL: z.string().url().default("http://localhost:3000"),
+    SESSION_SECRET: z.string().min(32),
+    ADMIN_EMAIL: z.string().email(),
+    ADMIN_PASSWORD: z.string().min(12),
+    RAZORPAY_KEY_ID: z.string().optional(),
+    RAZORPAY_KEY_SECRET: z.string().optional(),
+    RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
+    CLOUDINARY_CLOUD_NAME: z.string().optional(),
+    CLOUDINARY_API_KEY: z.string().optional(),
+    CLOUDINARY_API_SECRET: z.string().optional(),
+    SMS_PROVIDER: z.enum(["console", "msg91"]).default("console"),
+    MSG91_AUTH_KEY: z.string().optional(),
+    MSG91_TEMPLATE_ID: z.string().optional(),
+    MSG91_SENDER_ID: z.string().optional(),
+    CRON_SECRET: z.string().min(16),
+  })
+  .superRefine((values, ctx) => {
+    if (values.NODE_ENV === "production") {
+      const requiredForProduction = [
+        "RAZORPAY_KEY_ID",
+        "RAZORPAY_KEY_SECRET",
+        "RAZORPAY_WEBHOOK_SECRET",
+        "CLOUDINARY_CLOUD_NAME",
+        "CLOUDINARY_API_KEY",
+        "CLOUDINARY_API_SECRET",
+      ] as const;
+
+      for (const key of requiredForProduction) {
+        if (!values[key]) {
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: `${key} is required in production`,
+          });
+        }
+      }
+
+      if (values.SMS_PROVIDER === "msg91") {
+        for (const key of ["MSG91_AUTH_KEY", "MSG91_TEMPLATE_ID", "MSG91_SENDER_ID"] as const) {
+          if (!values[key]) {
+            ctx.addIssue({
+              code: "custom",
+              path: [key],
+              message: `${key} is required in production when SMS_PROVIDER=msg91`,
+            });
+          }
+        }
+      }
+    }
+  });
+
+export type Env = z.infer<typeof envSchema>;
+
+let cachedEnv: Env | undefined;
+
+export function getEnv(): Env {
+  if (cachedEnv) return cachedEnv;
+
+  const parsed = envSchema.safeParse(process.env);
+  if (!parsed.success) {
+    const details = parsed.error.issues
+      .map((issue) => `${issue.path.join(".") || "root"}: ${issue.message}`)
+      .join("\n");
+    throw new Error(`Invalid environment variables:\n${details}`);
+  }
+
+  cachedEnv = parsed.data;
+  return cachedEnv;
+}
+
+export function resetEnvCache(): void {
+  cachedEnv = undefined;
+}

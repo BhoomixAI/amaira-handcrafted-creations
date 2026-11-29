@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amaira Handcraft Creation — shop and owner dashboard prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
+<style>
+body{margin:0;background:#FFF6F8}
+*{box-sizing:border-box}
+a{color:#C2255C}a:hover{color:#8E1A45}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:#2A1A33;background:#FFFFFF;border:1.5px solid #E3CBD5;border-radius:12px;padding:11px 13px;min-height:46px;width:100%}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;margin:3px 0 0;accent-color:#C2255C;flex:none}
+input[type=file]{border-style:dashed;padding:10px}
+:focus-visible{outline:3px solid #F4B13E;outline-offset:2px}
+.bp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#C2255C;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none}
+.bp:hover{background:#A51D4D;color:#FFFFFF}
+.bs{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #2A1A33;background:#FFFFFF;color:#2A1A33;font-weight:700;font-size:15px;text-decoration:none}
+.bs:hover{background:#FCEAF0;color:#2A1A33}
+.lnk{background:none;border:0;padding:8px 2px;min-height:44px;color:#2A1A33;font-weight:600;font-size:15px}
+.lnk:hover{color:#C2255C}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A3550}
+.ib{display:inline-flex;align-items:center;justify-content:center;position:relative;width:44px;height:44px;border-radius:999px;border:0;background:#FFFFFF;color:#2A1A33}
+.cnt{position:absolute;top:0;right:-2px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#C2255C;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.h{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-0.015em;margin:0;color:#2A1A33;line-height:1.08}
+.card{background:#FFFFFF;border:1px solid #F1DDE4;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.muted{color:#6B5A70}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.5; color: #2A1A33; background: #FFF6F8">
+
+<div style="background: #2A1A33; color: #FFFFFF; padding: 6px 20px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+<p style="margin: 0; font-size: 13px; color: #F3E6EC">Clickable prototype · every product, price, order and customer shown is demo data</p>
+<div role="group" aria-label="Switch view" style="display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: #43304F">
+<button onClick="{{goStore}}" aria-pressed="{{storePressed}}" style="border: 0; border-radius: 999px; padding: 0 16px; min-height: 44px; font-size: 13px; font-weight: 700; background: {{storeTabBg}}; color: {{storeTabFg}}">Customer website</button>
+<button onClick="{{goAdmin}}" aria-pressed="{{adminPressed}}" style="border: 0; border-radius: 999px; padding: 0 16px; min-height: 44px; font-size: 13px; font-weight: 700; background: {{adminTabBg}}; color: {{adminTabFg}}">Owner dashboard</button>
+</div>
+</div>
+</div>
+
+<sc-if value="{{isStore}}" hint-placeholder-val="{{true}}">
+<header style="border-bottom: 1px solid #F1DDE4; background: #FFF6F8">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px">
+<button onClick="{{goHome}}" aria-label="Amaira Handcraft Creation, home" style="display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 4px 0; color: #2A1A33; text-align: left">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="10" r="7" fill="#F49AB8"></circle><circle cx="29.5" cy="17" r="7" fill="#F7C1D4"></circle><circle cx="26" cy="28" r="7" fill="#F49AB8"></circle><circle cx="14" cy="28" r="7" fill="#F7C1D4"></circle><circle cx="10.5" cy="17" r="7" fill="#F49AB8"></circle><circle cx="20" cy="20" r="6" fill="#F4B13E"></circle></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.05"><span class="h" style="font-size: 25px; font-weight: 800">Amaira</span><span style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6B5A70">Handcraft Creation</span></span>
+</button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 20px">
+<button class="lnk" onClick="{{goHome}}">Home</button>
+<button class="lnk" onClick="{{goShop}}">Shop</button>
+<button class="lnk" onClick="{{goCustom}}">Custom gifts</button>
+<button class="lnk" onClick="{{goTrack}}">Track order</button>
+</nav>
+<div style="display: flex; gap: 6px">
+<button class="ib" onClick="{{goWish}}" aria-label="Wishlist, {{wishCount}} items">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"></path></svg>
+<sc-if value="{{hasWish}}" hint-placeholder-val="{{false}}"><span class="cnt">{{wishCount}}</span></sc-if>
+</button>
+<button class="ib" onClick="{{goCart}}" aria-label="Cart, {{cartCount}} items">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.2 12.5H6.7L5.5 8z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{false}}"><span class="cnt">{{cartCount}}</span></sc-if>
+</button>
+<button class="ib" onClick="{{goAccount}}" aria-label="My account">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+</button>
+</div>
+</div>
+</header>
+
+<main>
+<sc-if value="{{sHome}}" hint-placeholder-val="{{true}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 40px 20px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C2255C">Handmade in Delhi · crafts, cute finds &amp; gifting</p>
+<h1 class="h" style="font-size: clamp(42px, 6vw, 72px); font-weight: 800">A little shop full of happiness.</h1>
+<p class="muted" style="margin: 0; font-size: 18px; max-width: 500px">Forever-blooming pipe-cleaner flowers, charms, evil-eye hangings and little gifts, made by hand and packed with love. Same-day delivery within Delhi through Porter.*</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button class="bp" onClick="{{goShop}}">Shop the collection</button>
+<button class="bs" onClick="{{goCustom}}">Request a custom gift</button>
+</div>
+<p class="muted" style="margin: 0; font-size: 12px">*Subject to availability.</p>
+</div>
+<div style="flex: 1 1 360px; position: relative; height: 420px; min-width: 0">
+<div style="position: absolute; left: 0; top: 40px; width: 58%; height: 64%; border-radius: 28px; overflow: hidden; border: 6px solid #FFFFFF; transform: rotate(-4deg); box-shadow: 0 18px 40px rgba(90, 35, 70, 0.14)"><dc-import name="Art" kind="flower" bg="#FADCE6" label="Bouquet photo" hint-size="100%,100%"></dc-import></div>
+<div style="position: absolute; right: 0; top: 0; width: 46%; height: 46%; border-radius: 28px; overflow: hidden; border: 6px solid #FFFFFF; transform: rotate(5deg); box-shadow: 0 18px 40px rgba(90, 35, 70, 0.12)"><dc-import name="Art" kind="eye" bg="#DCEBFA" label="Evil-eye photo" hint-size="100%,100%"></dc-import></div>
+<div style="position: absolute; right: 6%; bottom: 0; width: 50%; height: 44%; border-radius: 28px; overflow: hidden; border: 6px solid #FFFFFF; transform: rotate(-2deg); box-shadow: 0 18px 40px rgba(90, 35, 70, 0.12)"><dc-import name="Art" kind="charm" bg="#FDF0C9" label="Charm photo" hint-size="100%,100%"></dc-import></div>
+<div style="position: absolute; left: 6%; bottom: 14px; width: 104px; height: 104px; border-radius: 999px; background: #F4B13E; color: #2A1A33; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.1; transform: rotate(-10deg)">Made<br>by hand</div>
+</div>
+</section>
+
+<section aria-label="Why shop with us" style="max-width: 1180px; margin: 0 auto; padding: 0 20px 36px">
+<div class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; padding: 18px 24px">
+<div style="display: flex; gap: 12px; align-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2255C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"></path></svg><span><strong>Handmade in small batches</strong><br><span class="muted" style="font-size: 14px">Every piece is shaped by hand</span></span></div>
+<div style="display: flex; gap: 12px; align-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2255C" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span><strong>Same-day in Delhi via Porter</strong><br><span class="muted" style="font-size: 14px">Subject to availability</span></span></div>
+<div style="display: flex; gap: 12px; align-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2255C" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4z"></path><path d="M3 7h18v4H3z"></path><path d="M12 7v13"></path><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zM12 7c2-4 6-4 6-1.5S14 7 12 7z"></path></svg><span><strong>Custom gifting on request</strong><br><span class="muted" style="font-size: 14px">Your colours, names and ideas</span></span></div>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 44px; display: flex; flex-direction: column; gap: 18px">
+<h2 class="h" style="font-size: 32px; font-weight: 800">Shop by category</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{catTiles}}" as="c" hint-placeholder-count="7">
+<button onClick="{{c.pick}}" class="card" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 10px; text-align: center; color: #2A1A33">
+<span style="position: relative; width: 76px; height: 76px; border-radius: 999px; overflow: hidden; display: block"><dc-import name="Art" kind="{{c.kind}}" bg="{{c.bg}}" hide-label="{{true}}" hint-size="76px,76px"></dc-import></span>
+<span style="font-weight: 700; font-size: 14px; line-height: 1.25">{{c.label}}</span>
+<span class="muted" style="font-size: 12px">{{c.countText}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 48px; display: flex; flex-direction: column; gap: 18px">
+<h2 class="h" style="font-size: 32px; font-weight: 800">Featured collections</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{collections}}" as="c" hint-placeholder-count="3">
+<button onClick="{{c.pick}}" style="position: relative; display: flex; align-items: flex-end; min-height: 260px; padding: 0; border: 0; border-radius: 24px; overflow: hidden; text-align: left; background: #FFFFFF">
+<dc-import name="Art" kind="{{c.kind}}" bg="{{c.bg}}" label="Collection photo" hint-size="100%,100%"></dc-import>
+<span style="position: relative; margin: 14px; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px; max-width: 80%">
+<span class="h" style="font-size: 22px; font-weight: 800">{{c.title}}</span>
+<span class="muted" style="font-size: 14px">{{c.sub}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 48px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 class="h" style="font-size: 32px; font-weight: 800">Bestsellers</h2>
+<button class="lnk" onClick="{{goShopPopular}}" style="color: #C2255C">See all products</button>
+</div>
+<div class="grid">
+<sc-for list="{{bestsellers}}" as="p" hint-placeholder-count="4"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,330px"></dc-import></sc-for>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 28px 32px; border-radius: 24px; background: #F4B13E; color: #2A1A33">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Special offer · demo</span>
+<span class="h" style="font-size: 30px; font-weight: 800">10% off with code HAPPY10</span>
+<span style="font-size: 15px">Apply it in your cart. Real offers are set by the owner in the dashboard.</span>
+</div>
+<button class="bs" onClick="{{goShop}}" style="border-color: #2A1A33">Shop now</button>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 48px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 class="h" style="font-size: 32px; font-weight: 800">New arrivals</h2>
+<button class="lnk" onClick="{{goShopLatest}}" style="color: #C2255C">See what's new</button>
+</div>
+<div class="grid">
+<sc-for list="{{newArrivals}}" as="p" hint-placeholder-count="4"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,330px"></dc-import></sc-for>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 48px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 320px; position: relative; height: 320px; border-radius: 28px; overflow: hidden"><dc-import name="Art" kind="decor" bg="#E8F3D8" label="Maker at work photo" hint-size="100%,100%"></dc-import></div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C2255C">Our story</p>
+<h2 class="h" style="font-size: 36px; font-weight: 800">Small things, made to make someone smile.</h2>
+<p class="muted" style="margin: 0; font-size: 16px">Amaira Handcraft Creation is a Delhi-based little shop of crafts, cute finds and gifting. Flowers that never wilt, charms for every bag, and gifts wrapped like they matter.</p>
+<p class="muted" style="margin: 0; font-size: 16px">[Owner to add: who makes the pieces, how the shop began, and what makes it special.]</p>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; padding: 36px; border-radius: 28px; background: #2A1A33; color: #FFFFFF">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 36px; font-weight: 800; color: #FFFFFF">Have a gift idea in mind?</h2>
+<p style="margin: 0; font-size: 16px; color: #F3E6EC">Pick the flowers, colours, names and wrapping. Share a reference picture and we'll make it for birthdays, anniversaries, festivals or just because.</p>
+<div><button class="bp" onClick="{{goCustom}}">Start a custom request</button></div>
+</div>
+<div style="flex: 1 1 360px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="padding: 18px; border-radius: 18px; background: #3D2A48"><span class="h" style="font-size: 28px; font-weight: 800; color: #F4B13E">1</span><p style="margin: 6px 0 0; font-size: 15px; color: #FFFFFF">Tell us your idea and share a reference image</p></div>
+<div style="padding: 18px; border-radius: 18px; background: #3D2A48"><span class="h" style="font-size: 28px; font-weight: 800; color: #F4B13E">2</span><p style="margin: 6px 0 0; font-size: 15px; color: #FFFFFF">We confirm the price and delivery date</p></div>
+<div style="padding: 18px; border-radius: 18px; background: #3D2A48"><span class="h" style="font-size: 28px; font-weight: 800; color: #F4B13E">3</span><p style="margin: 6px 0 0; font-size: 15px; color: #FFFFFF">We make it by hand and deliver it</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 20px 56px; display: flex; flex-direction: column; gap: 18px">
+<h2 class="h" style="font-size: 32px; font-weight: 800">Love notes from customers</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; color: #C2255C; letter-spacing: 2px" aria-hidden="true">★★★★★</span><p style="margin: 0">[Real customer review from Instagram goes here]</p><span class="muted" style="font-size: 13px; font-weight: 700">[Customer name] · [Product]</span></div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; color: #C2255C; letter-spacing: 2px" aria-hidden="true">★★★★★</span><p style="margin: 0">[Real customer review from Instagram goes here]</p><span class="muted" style="font-size: 13px; font-weight: 700">[Customer name] · [Product]</span></div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; color: #C2255C; letter-spacing: 2px" aria-hidden="true">★★★★★</span><p style="margin: 0">[Real customer review from Instagram goes here]</p><span class="muted" style="font-size: 13px; font-weight: 700">[Customer name] · [Product]</span></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{sShop}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px">
+<h1 class="h" style="font-size: 40px; font-weight: 800">Shop</h1>
+<span class="muted">{{shopCountText}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="flex: 999 1 280px"><input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search bouquets, keychains, evil-eye…" aria-label="Search products"></div>
+<div style="flex: 1 1 160px"><select value="{{maxPrice}}" onChange="{{onMaxPrice}}" aria-label="Price"><option value="any">Any price</option><option value="300">Under ₹300</option><option value="500">Under ₹500</option><option value="1000">Under ₹1,000</option></select></div>
+<div style="flex: 1 1 190px"><select value="{{sort}}" onChange="{{onSort}}" aria-label="Sort by"><option value="popular">Sort: Most popular</option><option value="latest">Sort: Latest arrivals</option><option value="low">Sort: Price, low to high</option><option value="high">Sort: Price, high to low</option></select></div>
+</div>
+<div role="group" aria-label="Category" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{catChips}}" as="c" hint-placeholder-count="8">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #2A1A33; font-size: 14px; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hasShop}}" hint-placeholder-val="{{true}}">
+<div class="grid">
+<sc-for list="{{shopList}}" as="p" hint-placeholder-count="8"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,330px"></dc-import></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noShop}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<p class="h" style="font-size: 24px; font-weight: 800">Nothing matches those filters</p>
+<p class="muted" style="margin: 0">Try another category or price, or ask us to make it for you.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center"><button class="bs" onClick="{{clearFilters}}">Clear filters</button><button class="bp" onClick="{{goCustom}}">Request a custom piece</button></div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{sProduct}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 20px 20px 56px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Breadcrumb" style="display: flex; gap: 8px; align-items: center; font-size: 14px"><button class="lnk" onClick="{{goShop}}" style="font-size: 14px">Shop</button><span class="muted" aria-hidden="true">/</span><button class="lnk" onClick="{{pd.openCat}}" style="font-size: 14px">{{pd.cat}}</button></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 28px; overflow: hidden"><dc-import name="Art" kind="{{pd.kind}}" bg="{{pd.mainBg}}" label="{{pd.mainLabel}}" hint-size="100%,100%"></dc-import></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{pd.thumbs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" aria-label="Show {{t.label}}" aria-pressed="{{t.pressed}}" style="position: relative; aspect-ratio: 1 / 1; padding: 0; border-radius: 16px; overflow: hidden; background: #FFFFFF; border: 2px solid {{t.border}}"><dc-import name="Art" kind="{{t.kind}}" bg="{{t.bg}}" hide-label="{{true}}" hint-size="100%,100%"></dc-import></button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C2255C">{{pd.cat}}</span>
+<h1 class="h" style="font-size: clamp(32px, 4vw, 44px); font-weight: 800">{{pd.name}}</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><span style="font-size: 28px; font-weight: 800">{{pd.priceText}}</span><span style="font-size: 14px; font-weight: 700; color: {{pd.stockColor}}">{{pd.stockLabel}}</span></div>
+<p class="muted" style="margin: 0; font-size: 16px">{{pd.desc}}</p>
+<sc-if value="{{pd.hasColors}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">Colour: {{pd.color}}</span>
+<div role="group" aria-label="Colour" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{pd.colors}}" as="c" hint-placeholder-count="3">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; background: #FFFFFF; color: #2A1A33; font-size: 14px; font-weight: 600; border: {{c.bw}} solid {{c.border}}"><span style="width: 24px; height: 24px; border-radius: 999px; border: 1px solid #D9C3CD; background: {{c.dot}}"></span>{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div role="group" aria-label="Quantity" style="display: flex; align-items: center; border: 1.5px solid #E3CBD5; border-radius: 999px; background: #FFFFFF">
+<button onClick="{{pd.dec}}" aria-label="Decrease quantity" style="width: 46px; height: 46px; border: 0; background: none; font-size: 20px; color: #2A1A33">−</button>
+<span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 700">{{pd.qty}}</span>
+<button onClick="{{pd.inc}}" aria-label="Increase quantity" style="width: 46px; height: 46px; border: 0; background: none; font-size: 20px; color: #2A1A33">+</button>
+</div>
+<sc-if value="{{pd.inStock}}" hint-placeholder-val="{{true}}"><button class="bp" onClick="{{pd.add}}" style="flex: 1 1 180px">Add to cart</button></sc-if>
+<sc-if value="{{pd.out}}" hint-placeholder-val="{{false}}"><button class="bp" disabled="{{true}}" style="flex: 1 1 180px; background: #E8DDE2; color: #4A3550; cursor: not-allowed">Out of stock</button></sc-if>
+<button class="bs" onClick="{{pd.toggleWish}}" aria-pressed="{{pd.wishPressed}}"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="fill: {{pd.heartFill}}; stroke: {{pd.heartStroke}}"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"></path></svg>{{pd.wishLabel}}</button>
+</div>
+<div class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; padding: 18px">
+<div><div class="muted" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em">Customisation</div><div style="font-weight: 600">{{pd.customText}}</div></div>
+<div><div class="muted" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em">Preparation time</div><div style="font-weight: 600">{{pd.prep}}</div></div>
+<div><div class="muted" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em">Delivery</div><div style="font-weight: 600">Same-day in Delhi via Porter*</div></div>
+</div>
+<p class="muted" style="margin: 0; font-size: 14px">Want something different? <button class="lnk" onClick="{{goCustom}}" style="color: #C2255C; font-size: 14px; min-height: 0; padding: 0">Send a custom request</button> or add a note at checkout.</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px">
+<h2 class="h" style="font-size: 28px; font-weight: 800">You may also like</h2>
+<div class="grid"><sc-for list="{{related}}" as="p" hint-placeholder-count="4"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,330px"></dc-import></sc-for></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{sCart}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h" style="font-size: 40px; font-weight: 800">Your cart</h1>
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<p class="h" style="font-size: 24px; font-weight: 800">Your cart is empty</p>
+<p class="muted" style="margin: 0">Find something that makes you smile.</p>
+<button class="bp" onClick="{{goShop}}">Start shopping</button>
+</div>
+</sc-if>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{cartLines}}" as="l" hint-placeholder-count="2">
+<div class="card" style="display: flex; flex-wrap: wrap; gap: 14px; padding: 14px; align-items: center">
+<button onClick="{{l.open}}" aria-label="View {{l.name}}" style="position: relative; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 14px; overflow: hidden; flex: none"><dc-import name="Art" kind="{{l.kind}}" bg="{{l.bg}}" hide-label="{{true}}" hint-size="84px,84px"></dc-import></button>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 700; font-size: 16px">{{l.name}}</span>
+<sc-if value="{{l.hasColor}}" hint-placeholder-val="{{false}}"><span class="muted" style="font-size: 14px">Colour: {{l.color}}</span></sc-if>
+<span class="muted" style="font-size: 14px">{{l.unitText}} each</span>
+</div>
+<div role="group" aria-label="Quantity for {{l.name}}" style="display: flex; align-items: center; border: 1.5px solid #E3CBD5; border-radius: 999px">
+<button onClick="{{l.dec}}" aria-label="Decrease quantity" style="width: 44px; height: 44px; border: 0; background: none; font-size: 18px; color: #2A1A33">−</button>
+<span style="min-width: 24px; text-align: center; font-weight: 700">{{l.qty}}</span>
+<button onClick="{{l.inc}}" aria-label="Increase quantity" style="width: 44px; height: 44px; border: 0; background: none; font-size: 18px; color: #2A1A33">+</button>
+</div>
+<span style="min-width: 72px; text-align: right; font-weight: 800">{{l.lineText}}</span>
+<button onClick="{{l.remove}}" class="lnk" aria-label="Remove {{l.name}}" style="color: #8E1F1F; font-size: 14px">Remove</button>
+</div>
+</sc-for>
+<div><button class="lnk" onClick="{{goShop}}" style="color: #C2255C">← Continue shopping</button></div>
+</div>
+<div class="card" style="flex: 1 1 320px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 22px; font-weight: 800">Order summary</h2>
+<div style="display: flex; gap: 8px"><div style="flex: 1 1 auto"><input type="text" value="{{coupon}}" onChange="{{onCoupon}}" placeholder="Coupon code" aria-label="Coupon code"></div><button class="bs" onClick="{{applyCoupon}}" style="min-height: 46px">Apply</button></div>
+<sc-if value="{{hasCouponMsg}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; font-size: 13px; font-weight: 600; color: {{couponColor}}">{{couponMsg}}</p></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span>{{t.subText}}</span></div>
+<sc-if value="{{t.hasDisc}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between; color: #1E6B33"><span>Discount (HAPPY10)</span><span>{{t.discText}}</span></div></sc-if>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Delivery · {{t.shipLabel}}</span><span>{{t.delText}}</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #F1DDE4; font-size: 18px; font-weight: 800"><span>Total</span><span>{{t.totalText}}</span></div>
+</div>
+<p class="muted" style="margin: 0; font-size: 13px">Demo charges: Porter same-day in Delhi ₹99, standard ₹60 (free over ₹999). Choose at checkout.</p>
+<button class="bp" onClick="{{goCheckout}}">Proceed to checkout</button>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{sCheckout}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<h1 class="h" style="font-size: 40px; font-weight: 800">Checkout</h1>
+<button class="bs" onClick="{{fillDemo}}" style="min-height: 44px; font-size: 14px">Fill demo details</button>
+</div>
+<p class="muted" style="margin: -8px 0 0">Checking out as a guest. <button class="lnk" onClick="{{goAccount}}" style="color: #C2255C; min-height: 0; padding: 0">Sign in</button> to save addresses and see your orders.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Contact</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<label class="fl">Full name<input type="text" value="{{fx.name.v}}" onChange="{{fx.name.on}}"></label>
+<label class="fl">Phone number<input type="tel" value="{{fx.phone.v}}" onChange="{{fx.phone.on}}" placeholder="10-digit mobile"></label>
+<label class="fl">Email<input type="email" value="{{fx.email.v}}" onChange="{{fx.email.on}}" placeholder="For your receipt"></label>
+</div>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Delivery address</h2>
+<label class="fl">Address<textarea value="{{fx.addr.v}}" onChange="{{fx.addr.on}}" placeholder="House / flat, street, area, landmark" style="min-height: 76px"></textarea></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<label class="fl">City<input type="text" value="{{fx.city.v}}" onChange="{{fx.city.on}}"></label>
+<label class="fl">PIN code<input type="text" value="{{fx.pin.v}}" onChange="{{fx.pin.on}}" placeholder="6 digits"></label>
+</div>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Delivery preference</h2>
+<label style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; cursor: pointer; border: 1.5px solid {{shipPorterBorder}}"><input type="radio" name="ship" checked="{{shipPorter}}" onChange="{{pickPorter}}"><span><strong>Same-day delivery via Porter · ₹99</strong><br><span class="muted" style="font-size: 14px">Within Delhi only, subject to availability</span></span></label>
+<label style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; cursor: pointer; border: 1.5px solid {{shipStdBorder}}"><input type="radio" name="ship" checked="{{shipStd}}" onChange="{{pickStd}}"><span><strong>Standard delivery · ₹60, free over ₹999</strong><br><span class="muted" style="font-size: 14px">Delhi NCR and beyond, 2–5 days</span></span></label>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Notes for the maker</h2>
+<label class="fl">Special instructions (optional)<textarea value="{{fx.notes.v}}" onChange="{{fx.notes.on}}" placeholder="e.g. Please make the bouquet in pink and white colours. It is a birthday gift."></textarea></label>
+<label class="fl">Reference image (optional)<input type="file" accept="image/*" onChange="{{onRef}}"></label>
+<sc-if value="{{hasRef}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #1E6B33; font-weight: 600">Attached: {{refName}}</span></sc-if>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Payment</h2>
+<label style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; cursor: pointer; border: 1.5px solid {{payRzBorder}}"><input type="radio" name="pay" checked="{{payRz}}" onChange="{{pickRz}}"><span><strong>Pay online with Razorpay</strong><br><span class="muted" style="font-size: 14px">UPI, cards, netbanking and wallets</span></span></label>
+<label style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; cursor: pointer; border: 1.5px solid {{payCodBorder}}"><input type="radio" name="pay" checked="{{payCod}}" onChange="{{pickCod}}"><span><strong>Cash on delivery</strong><br><span class="muted" style="font-size: 14px">Pay when your order arrives</span></span></label>
+</div>
+</div>
+<div class="card" style="flex: 1 1 320px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 22px; font-weight: 800">Your order</h2>
+<sc-for list="{{cartLines}}" as="l" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: center">
+<span style="position: relative; width: 52px; height: 52px; border-radius: 12px; overflow: hidden; flex: none; display: block"><dc-import name="Art" kind="{{l.kind}}" bg="{{l.bg}}" hide-label="{{true}}" hint-size="52px,52px"></dc-import></span>
+<span style="flex: 1 1 auto; font-size: 14px"><strong>{{l.name}}</strong><br><span class="muted">Qty {{l.qty}} {{l.colorShort}}</span></span>
+<span style="font-weight: 700">{{l.lineText}}</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #F1DDE4">
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span>{{t.subText}}</span></div>
+<sc-if value="{{t.hasDisc}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between; color: #1E6B33"><span>Discount</span><span>{{t.discText}}</span></div></sc-if>
+<div style="display: flex; justify-content: space-between"><span>Delivery</span><span>{{t.delText}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 800"><span>Total</span><span>{{t.totalText}}</span></div>
+</div>
+<sc-if value="{{hasCoErr}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; padding: 12px; border-radius: 12px; background: #F7DCDC; color: #8E1F1F; font-size: 14px; font-weight: 600">{{coErr}}</p></sc-if>
+<button class="bp" onClick="{{submitCheckout}}">{{placeLabel}}</button>
+<p class="muted" style="margin: 0; font-size: 12px">By placing the order you agree to the shop's terms and cancellation policy. [Owner to add policy link]</p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{sPlaced}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 640px; margin: 0 auto; padding: 48px 20px 64px">
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+<span style="width: 64px; height: 64px; border-radius: 999px; background: #D3EEDB; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#165C2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h1 class="h" style="font-size: 34px; font-weight: 800">Thank you! Your order is placed.</h1>
+<p style="margin: 0; font-size: 16px">Order <strong>{{po.id}}</strong> · {{po.totalText}}</p>
+<p class="muted" style="margin: 0">{{po.payText}}. You'll get an update as soon as the shop confirms it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center"><button class="bp" onClick="{{po.track}}">Track this order</button><button class="bs" onClick="{{goShop}}">Continue shopping</button></div>
+<p style="margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: #FFF1D6; color: #5C3900; font-size: 14px">Try it: switch to <strong>Owner dashboard → Orders</strong>, change this order's status, then come back to tracking.</p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{sTrack}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 860px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-direction: column; gap: 18px">
+<h1 class="h" style="font-size: 40px; font-weight: 800">Track your order</h1>
+<div role="group" aria-label="Your orders" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{trackChips}}" as="c" hint-placeholder-count="2">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #2A1A33; font-weight: 700; font-size: 14px; background: {{c.bg}}; color: {{c.fg}}">{{c.id}}</button>
+</sc-for>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<div><div class="h" style="font-size: 24px; font-weight: 800">{{tr.id}}</div><div class="muted" style="font-size: 14px">Placed {{tr.date}} · {{tr.totalText}}</div></div>
+<span style="padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: {{tr.pillBg}}; color: {{tr.pillFg}}">{{tr.status}}</span>
+</div>
+<sc-if value="{{trCancelled}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #F7DCDC; color: #8E1F1F; font-weight: 600">This order was cancelled. Any online payment is refunded to the original method.</p></sc-if>
+<sc-if value="{{trActive}}" hint-placeholder-val="{{true}}">
+<ol aria-label="Order progress" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="7">
+<li style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 22px">
+<span style="width: 20px; height: 20px; border-radius: 999px; border: 2.5px solid {{st.dotBorder}}; background: {{st.dotBg}}; flex: none"></span>
+<sc-if value="{{st.notLast}}" hint-placeholder-val="{{true}}"><span style="width: 2.5px; height: 26px; background: {{st.lineBg}}"></span></sc-if>
+</div>
+<div style="padding-bottom: 10px; line-height: 20px"><span style="font-weight: {{st.fw}}; color: {{st.fg}}">{{st.label}}</span><sc-if value="{{st.isCurrent}}" hint-placeholder-val="{{false}}"><span style="margin-left: 8px; font-size: 12px; font-weight: 700; color: #C2255C">Current</span></sc-if></div>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; padding-top: 14px; border-top: 1px solid #F1DDE4; font-size: 14px">
+<div><div class="muted" style="font-weight: 700">Items</div><div>{{tr.itemsText}}</div></div>
+<div><div class="muted" style="font-weight: 700">Payment</div><div>{{tr.payText}}</div></div>
+<div><div class="muted" style="font-weight: 700">Delivery</div><div>{{tr.shipText}}</div></div>
+</div>
+<sc-if value="{{tr.hasNotes}}" hint-placeholder-val="{{false}}"><div style="padding: 12px 14px; border-radius: 12px; background: #FFF6F8; font-size: 14px"><strong>Your note:</strong> {{tr.notes}}</div></sc-if>
+<sc-if value="{{canCancel}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button class="bs" onClick="{{requestCancel}}">Request cancellation</button><span class="muted" style="font-size: 13px">Possible until the order goes into processing.</span></div></sc-if>
+<sc-if value="{{tr.cancelReq}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FFF1D6; color: #5C3900; font-size: 14px; font-weight: 600">Cancellation requested. The shop will confirm shortly.</p></sc-if>
+</div>
+<p class="muted" style="margin: 0; font-size: 13px">This page updates on its own whenever the shop changes your order's status.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sAccount}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h" style="font-size: 40px; font-weight: 800">My account</h1>
+<sc-if value="{{signedOut}}" hint-placeholder-val="{{true}}">
+<div class="card" style="max-width: 460px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 22px; font-weight: 800">Sign in or create an account</h2>
+<p class="muted" style="margin: 0; font-size: 14px">Save addresses, keep your wishlist on every device and follow your orders. Accounts are optional: guest checkout always works.</p>
+<label class="fl">Phone number<input type="tel" placeholder="We'll send a one-time code"></label>
+<button class="bp" onClick="{{signIn}}">Continue as demo customer</button>
+</div>
+</sc-if>
+<sc-if value="{{signedIn}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span class="h" style="font-size: 22px; font-weight: 800">{{profileName}}</span>
+<span class="muted" style="font-size: 14px">{{profileContact}}</span>
+<div><button class="lnk" onClick="{{signOut}}" style="color: #C2255C">Sign out</button></div>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700">Saved address</span>
+<span class="muted" style="font-size: 14px; white-space: pre-line">{{savedAddr}}</span>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<span><strong>Wishlist</strong><br><span class="muted" style="font-size: 14px">{{wishCount}} saved items</span></span>
+<button class="bs" onClick="{{goWish}}" style="min-height: 44px">View</button>
+</div>
+</div>
+<div class="card" style="flex: 999 1 520px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 22px; font-weight: 800">Orders</h2>
+<sc-for list="{{myOrders}}" as="o" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 14px; border-radius: 16px; background: #FFF6F8">
+<div style="flex: 1 1 220px"><strong>{{o.id}}</strong> <span class="muted" style="font-size: 14px">· {{o.date}} · {{o.totalText}}</span><br><span class="muted" style="font-size: 14px">{{o.itemsText}}</span></div>
+<span style="padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{o.pillBg}}; color: {{o.pillFg}}">{{o.status}}</span>
+<span style="padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{o.payShortBg}}; color: {{o.payShortFg}}">{{o.payShort}}</span>
+<button class="bs" onClick="{{o.track}}" style="min-height: 44px">Track</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{sWish}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-direction: column; gap: 18px">
+<h1 class="h" style="font-size: 40px; font-weight: 800">Your wishlist</h1>
+<sc-if value="{{signedOut}}" hint-placeholder-val="{{true}}"><p class="muted" style="margin: 0">Saved on this device. <button class="lnk" onClick="{{goAccount}}" style="color: #C2255C; min-height: 0; padding: 0">Sign in</button> to keep it everywhere.</p></sc-if>
+<sc-if value="{{hasWish}}" hint-placeholder-val="{{false}}"><div class="grid"><sc-for list="{{wishList}}" as="p" hint-placeholder-count="3"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,330px"></dc-import></sc-for></div></sc-if>
+<sc-if value="{{wishEmpty}}" hint-placeholder-val="{{true}}">
+<div class="card" style="padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<p class="h" style="font-size: 24px; font-weight: 800">No favourites yet</p>
+<p class="muted" style="margin: 0">Tap the heart on anything you love to save it here.</p>
+<button class="bp" onClick="{{goShop}}">Browse the shop</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{sCustom}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C2255C">Custom orders</p>
+<h1 class="h" style="font-size: 40px; font-weight: 800">Let's make something just for them.</h1>
+<p class="muted" style="margin: 0; font-size: 16px">Bouquets in their favourite colours, name keychains, festive hampers, return gifts. Tell us what you have in mind and we'll reply with a price and date before anything is made.</p>
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span><strong>1.</strong> Send your request with a reference picture</span>
+<span><strong>2.</strong> We confirm the price and delivery date</span>
+<span><strong>3.</strong> You pay, we make it by hand and deliver</span>
+</div>
+</div>
+<div style="flex: 999 1 480px; min-width: 0">
+<sc-if value="{{crOpen}}" hint-placeholder-val="{{true}}">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<label class="fl">Your name<input type="text" value="{{cx.name.v}}" onChange="{{cx.name.on}}"></label>
+<label class="fl">Phone or WhatsApp<input type="tel" value="{{cx.phone.v}}" onChange="{{cx.phone.on}}" placeholder="10-digit mobile"></label>
+<label class="fl">Occasion<select value="{{cx.occasion.v}}" onChange="{{cx.occasion.on}}"><option value="Birthday">Birthday</option><option value="Anniversary">Anniversary</option><option value="Wedding">Wedding</option><option value="Festive">Festive</option><option value="Return gifts">Return gifts</option><option value="Corporate">Corporate</option><option value="Just because">Just because</option></select></label>
+<label class="fl">What would you like?<select value="{{cx.type.v}}" onChange="{{cx.type.on}}"><option value="Bouquet">Bouquet</option><option value="Keychain or charm">Keychain or charm</option><option value="Gift box or hamper">Gift box or hamper</option><option value="Home decor">Home decor</option><option value="Something else">Something else</option></select></label>
+<label class="fl">Colours<input type="text" value="{{cx.colours.v}}" onChange="{{cx.colours.on}}" placeholder="e.g. pink and white"></label>
+<label class="fl">Budget<input type="text" value="{{cx.budget.v}}" onChange="{{cx.budget.on}}" placeholder="e.g. ₹800–1,000"></label>
+<label class="fl">Needed by<input type="date" value="{{cx.date.v}}" onChange="{{cx.date.on}}"></label>
+<label class="fl">Quantity<input type="number" min="1" value="{{cx.qty.v}}" onChange="{{cx.qty.on}}"></label>
+</div>
+<label class="fl">Describe your idea<textarea value="{{cx.desc.v}}" onChange="{{cx.desc.on}}" placeholder="Names, message on the card, size, wrapping, anything that helps"></textarea></label>
+<label class="fl">Reference image (optional)<input type="file" accept="image/*" onChange="{{onCrRef}}"></label>
+<sc-if value="{{hasCrRef}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #1E6B33; font-weight: 600">Attached: {{crRefName}}</span></sc-if>
+<sc-if value="{{hasCrErr}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; padding: 12px; border-radius: 12px; background: #F7DCDC; color: #8E1F1F; font-size: 14px; font-weight: 600">{{crErr}}</p></sc-if>
+<div><button class="bp" onClick="{{submitCustom}}">Send request</button></div>
+</div>
+</sc-if>
+<sc-if value="{{crSent}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="width: 56px; height: 56px; border-radius: 999px; background: #D3EEDB; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#165C2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h2 class="h" style="font-size: 28px; font-weight: 800">Request {{crLastId}} sent!</h2>
+<p class="muted" style="margin: 0">We'll message you on WhatsApp or Instagram with a price and date. It now shows in the Owner dashboard under Custom requests.</p>
+<button class="bs" onClick="{{newCustom}}">Send another request</button>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+</main>
+
+<footer style="background: #2A1A33; color: #F3E6EC; margin-top: 8px">
+<div style="max-width: 1180px; margin: 0 auto; padding: 44px 20px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="h" style="font-size: 26px; font-weight: 800; color: #FFFFFF">Amaira</span>
+<span style="font-size: 14px">A little shop full of happiness. Crafts, cute finds and gifting from Delhi.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 700; color: #FFFFFF; margin-bottom: 6px">Shop</span>
+<button class="lnk" onClick="{{goShop}}" style="color: #F3E6EC; text-align: left">All products</button>
+<button class="lnk" onClick="{{goShopLatest}}" style="color: #F3E6EC; text-align: left">New arrivals</button>
+<button class="lnk" onClick="{{goCustom}}" style="color: #F3E6EC; text-align: left">Custom gifts</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 700; color: #FFFFFF; margin-bottom: 6px">Help</span>
+<button class="lnk" onClick="{{goTrack}}" style="color: #F3E6EC; text-align: left">Track your order</button>
+<span style="font-size: 14px; padding: 8px 0">Same-day delivery through Porter within Delhi, subject to availability</span>
+<span style="font-size: 14px">[Shipping, returns and cancellation policy]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 700; color: #FFFFFF">Say hello</span>
+<a href="https://www.instagram.com/amairahandcraft_creation/" style="color: #FFD4E2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>@amairahandcraft_creation</a>
+<span style="font-size: 14px">WhatsApp: [phone number]</span>
+<span style="font-size: 14px">Email: [email address]</span>
+</div>
+</div>
+<div style="max-width: 1180px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid #43304F; font-size: 13px">© Amaira Handcraft Creation · Delhi, India</div>
+</footer>
+</sc-if>
+
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #FBF7F9">
+<aside style="flex: 1 1 230px; background: #FFFFFF; border-right: 1px solid #F1DDE4; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 16px">
+<svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="10" r="7" fill="#F49AB8"></circle><circle cx="29.5" cy="17" r="7" fill="#F7C1D4"></circle><circle cx="26" cy="28" r="7" fill="#F49AB8"></circle><circle cx="14" cy="28" r="7" fill="#F7C1D4"></circle><circle cx="10.5" cy="17" r="7" fill="#F49AB8"></circle><circle cx="20" cy="20" r="6" fill="#F4B13E"></circle></svg>
+<span style="line-height: 1.15"><span class="h" style="font-size: 19px; font-weight: 800">Amaira</span><br><span class="muted" style="font-size: 12px; font-weight: 700">Owner dashboard</span></span>
+</div>
+<nav aria-label="Dashboard" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{adminNav}}" as="n" hint-placeholder-count="4">
+<button onClick="{{n.pick}}" aria-current="{{n.current}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; text-align: left; font-size: 15px; font-weight: 700; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}<sc-if value="{{n.hasCount}}" hint-placeholder-val="{{false}}"><span style="min-width: 24px; padding: 2px 8px; border-radius: 999px; background: #C2255C; color: #FFFFFF; font-size: 12px; text-align: center">{{n.count}}</span></sc-if></button>
+</sc-for>
+</nav>
+<div style="margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #FFF6F8; font-size: 13px" class="muted">Signed in as Owner (demo). Changes here show on the website instantly.</div>
+<button class="lnk" onClick="{{goStore}}" style="color: #C2255C; text-align: left; padding-left: 14px">View website →</button>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; padding: 28px 24px 56px; display: flex; flex-direction: column; gap: 22px">
+
+<sc-if value="{{aOverview}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div><h1 class="h" style="font-size: 34px; font-weight: 800">Overview</h1><p class="muted" style="margin: 4px 0 0">How the shop is doing. Demo figures, calculated from the orders and products in this prototype.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="6">
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 4px">
+<span class="muted" style="font-size: 13px; font-weight: 700">{{k.label}}</span>
+<span class="h" style="font-size: 30px; font-weight: 800">{{k.value}}</span>
+<span class="muted" style="font-size: 13px">{{k.sub}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{hasAlerts}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="2">
+<button onClick="{{a.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #F4B13E; background: #FFF1D6; color: #5C3900; font-weight: 700; font-size: 14px">{{a.text}} →</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div class="card" style="flex: 999 1 520px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 class="h" style="font-size: 20px; font-weight: 800">Recent orders</h2><button class="lnk" onClick="{{aGoOrders}}" style="color: #C2255C; font-size: 14px">All orders</button></div>
+<div style="overflow-x: auto">
+<div style="min-width: 560px; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1.4fr) 90px 150px 90px; gap: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em" class="muted"><span>Order</span><span>Customer</span><span>Total</span><span>Status</span><span>Payment</span></div>
+<sc-for list="{{recentOrders}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.openAdmin}}" style="display: grid; grid-template-columns: 110px minmax(0, 1.4fr) 90px 150px 90px; gap: 10px; align-items: center; min-height: 52px; padding: 6px 10px; border: 0; border-top: 1px solid #F1DDE4; background: #FFFFFF; text-align: left; font-size: 14px; color: #2A1A33">
+<strong>{{o.id}}</strong><span>{{o.customer}}</span><span>{{o.totalText}}</span>
+<span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{o.pillBg}}; color: {{o.pillFg}}">{{o.status}}</span></span>
+<span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{o.payShortBg}}; color: {{o.payShortFg}}">{{o.payShort}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Most wishlisted</h2>
+<sc-for list="{{mostWished}}" as="w" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span style="font-weight: 600">{{w.name}}</span><span class="muted">{{w.likes}}</span></div>
+<div style="height: 8px; border-radius: 999px; background: #F6EAEF"><div style="height: 8px; border-radius: 999px; background: #C2255C; width: {{w.barW}}"></div></div>
+</div>
+</sc-for>
+</div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Stock alerts</h2>
+<sc-for list="{{lowStock}}" as="ls" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>{{ls.name}}</span><span style="font-weight: 700; color: {{ls.color}}">{{ls.stockText}}</span></div>
+</sc-for>
+<button class="lnk" onClick="{{aGoProducts}}" style="color: #C2255C; font-size: 14px; text-align: left">Manage products</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{aOrders}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 34px; font-weight: 800">Orders</h1><p class="muted" style="margin: 4px 0 0">Pick an order to see its details and update its status.</p></div>
+<div role="group" aria-label="Filter orders" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ofChips}}" as="c" hint-placeholder-count="3">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #2A1A33; font-size: 14px; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{adminOrders}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.select}}" style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; text-align: left; font-size: 14px; color: #2A1A33; background: {{o.rowBg}}; border: 1.5px solid {{o.rowBorder}}">
+<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><strong>{{o.id}}</strong><span>{{o.totalText}}</span></span>
+<span class="muted">{{o.customer}} · {{o.date}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{o.pillBg}}; color: {{o.pillFg}}">{{o.status}}</span><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{o.payShortBg}}; color: {{o.payShortFg}}">{{o.payShort}}</span><sc-if value="{{o.cancelReq}}" hint-placeholder-val="{{false}}"><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #F7DCDC; color: #8E1F1F">Cancel requested</span></sc-if></span>
+</button>
+</sc-for>
+<sc-if value="{{noAdminOrders}}" hint-placeholder-val="{{false}}"><p class="muted" style="margin: 0; padding: 16px">No orders in this view.</p></sc-if>
+</div>
+<div class="card" style="flex: 999 1 460px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<div><div class="h" style="font-size: 26px; font-weight: 800">{{ad.id}}</div><div class="muted" style="font-size: 14px">Placed {{ad.date}}</div></div>
+<span style="padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: {{ad.pillBg}}; color: {{ad.pillFg}}">{{ad.status}}</span>
+</div>
+<sc-if value="{{ad.cancelReq}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; background: #F7DCDC">
+<span style="flex: 1 1 200px; color: #8E1F1F; font-weight: 700">The customer asked to cancel this order.</span>
+<button class="bp" onClick="{{ad.approveCancel}}" style="background: #8E1F1F; min-height: 44px">Approve cancellation</button>
+<button class="bs" onClick="{{ad.declineCancel}}" style="min-height: 44px">Decline</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 16px; border-radius: 16px; background: #FFF6F8">
+<label class="fl" style="flex: 1 1 220px">Order status<select value="{{ad.status}}" onChange="{{ad.onStatus}}"><option value="Order Placed">Order Placed</option><option value="Order Confirmed">Order Confirmed</option><option value="Processing">Processing</option><option value="Ready to Ship">Ready to Ship</option><option value="Shipped">Shipped</option><option value="Out for Delivery">Out for Delivery</option><option value="Delivered">Delivered</option><option value="Cancelled">Cancelled</option></select></label>
+<sc-if value="{{ad.canAdvance}}" hint-placeholder-val="{{true}}"><button class="bp" onClick="{{ad.advance}}">Move to {{ad.nextLabel}}</button></sc-if>
+<p class="muted" style="margin: 0; flex: 1 1 100%; font-size: 13px">The customer's tracking page updates as soon as you change this.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; font-size: 14px">
+<div><div class="muted" style="font-weight: 700">Customer</div><div>{{ad.customer}}</div><div>{{ad.phone}}</div><div>{{ad.city}}</div></div>
+<div><div class="muted" style="font-weight: 700">Delivery</div><div>{{ad.shipText}}</div></div>
+<div><div class="muted" style="font-weight: 700">Payment</div><div>{{ad.payText}}</div><sc-if value="{{ad.unpaidCod}}" hint-placeholder-val="{{false}}"><button class="lnk" onClick="{{ad.markPaid}}" style="color: #C2255C; font-size: 14px">Mark as paid</button></sc-if></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="muted" style="font-weight: 700; font-size: 14px">Items</span>
+<sc-for list="{{ad.items}}" as="i" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: center; font-size: 14px">
+<span style="position: relative; width: 48px; height: 48px; border-radius: 12px; overflow: hidden; flex: none; display: block"><dc-import name="Art" kind="{{i.kind}}" bg="{{i.bg}}" hide-label="{{true}}" hint-size="48px,48px"></dc-import></span>
+<span style="flex: 1 1 auto">{{i.text}}</span><strong>{{i.price}}</strong>
+</div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #F1DDE4; font-weight: 800"><span>Total</span><span>{{ad.totalText}}</span></div>
+</div>
+<sc-if value="{{ad.hasNotes}}" hint-placeholder-val="{{true}}"><div style="padding: 14px; border-radius: 14px; background: #FFF1D6; color: #5C3900; font-size: 14px"><strong>Customer note:</strong> {{ad.notes}}</div></sc-if>
+<sc-if value="{{ad.hasRef}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3550" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg>Reference image: {{ad.ref}}</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{aProducts}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 34px; font-weight: 800">Products</h1><p class="muted" style="margin: 4px 0 0">{{productSummary}} New categories appear in the shop automatically.</p></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 20px; font-weight: 800">Add a product</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end">
+<label class="fl">Product name<input type="text" value="{{nx.name.v}}" onChange="{{nx.name.on}}" placeholder="e.g. Rose bouquet"></label>
+<label class="fl">Category<input type="text" list="catlist" value="{{nx.cat.v}}" onChange="{{nx.cat.on}}" placeholder="Pick or type a new one"></label>
+<label class="fl">Price (₹)<input type="number" min="1" value="{{nx.price.v}}" onChange="{{nx.price.on}}"></label>
+<label class="fl">Stock<input type="number" min="0" value="{{nx.stock.v}}" onChange="{{nx.stock.on}}"></label>
+</div>
+<datalist id="catlist"><sc-for list="{{catsOnly}}" as="c" hint-placeholder-count="6"><option value="{{c.label}}"></option></sc-for></datalist>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px">
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{nx.custom.v}}" onChange="{{nx.custom.on}}">Customisable</label>
+<span class="muted" style="font-size: 13px">Photos, variants and descriptions are added in the full build (images stored on Cloudinary).</span>
+<button class="bp" onClick="{{addProduct}}" style="margin-left: auto">Add product</button>
+</div>
+<sc-if value="{{hasNpMsg}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; background: {{npMsgBg}}; color: {{npMsgFg}}">{{npMsg}}</p></sc-if>
+</div>
+<div class="card" style="padding: 8px 0; overflow-x: auto">
+<div style="min-width: 760px; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: minmax(220px, 2fr) minmax(140px, 1.3fr) 80px 150px 90px 60px; gap: 12px; padding: 10px 18px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em" class="muted"><span>Product</span><span>Category</span><span>Price</span><span>Stock</span><span>Wishlisted</span><span>Sold</span></div>
+<sc-for list="{{adminProducts}}" as="p" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: minmax(220px, 2fr) minmax(140px, 1.3fr) 80px 150px 90px 60px; gap: 12px; align-items: center; padding: 10px 18px; border-top: 1px solid #F1DDE4; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 12px"><span style="position: relative; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex: none; display: block"><dc-import name="Art" kind="{{p.kind}}" bg="{{p.bg}}" hide-label="{{true}}" hint-size="44px,44px"></dc-import></span><span style="font-weight: 600">{{p.name}}</span><sc-if value="{{p.isNew}}" hint-placeholder-val="{{false}}"><span style="padding: 2px 8px; border-radius: 999px; background: #2A1A33; color: #FFFFFF; font-size: 11px; font-weight: 700">New</span></sc-if></span>
+<span>{{p.cat}}</span>
+<span>{{p.priceText}}</span>
+<span style="display: flex; align-items: center; gap: 4px"><button onClick="{{p.dec}}" aria-label="Decrease stock of {{p.name}}" style="width: 36px; height: 36px; border-radius: 999px; border: 1.5px solid #E3CBD5; background: #FFFFFF; color: #2A1A33">−</button><span style="min-width: 30px; text-align: center; font-weight: 700; color: {{p.stockColor}}">{{p.stock}}</span><button onClick="{{p.inc}}" aria-label="Increase stock of {{p.name}}" style="width: 36px; height: 36px; border-radius: 999px; border: 1.5px solid #E3CBD5; background: #FFFFFF; color: #2A1A33">+</button></span>
+<span>{{p.likes}}</span>
+<span>{{p.sold}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{aRequests}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 34px; font-weight: 800">Custom requests</h1><p class="muted" style="margin: 4px 0 0">Requests sent from the Custom gifts form on the website.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
+<sc-for list="{{reqs}}" as="r" hint-placeholder-count="2">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><strong style="font-size: 16px">{{r.id}} · {{r.name}}</strong><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{r.pillBg}}; color: {{r.pillFg}}">{{r.status}}</span></div>
+<span class="muted">{{r.phone}} · sent {{r.sent}}</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div><div class="muted" style="font-size: 12px; font-weight: 700">Occasion</div>{{r.occasion}}</div>
+<div><div class="muted" style="font-size: 12px; font-weight: 700">Item</div>{{r.type}} × {{r.qty}}</div>
+<div><div class="muted" style="font-size: 12px; font-weight: 700">Colours</div>{{r.colours}}</div>
+<div><div class="muted" style="font-size: 12px; font-weight: 700">Budget · needed by</div>{{r.budget}} · {{r.date}}</div>
+</div>
+<p style="margin: 0; padding: 12px; border-radius: 12px; background: #FFF6F8">{{r.desc}}</p>
+<sc-if value="{{r.hasRef}}" hint-placeholder-val="{{false}}"><span class="muted">Reference image: {{r.ref}}</span></sc-if>
+<label class="fl">Status<select value="{{r.status}}" onChange="{{r.onStatus}}"><option value="New">New</option><option value="Quoted">Quoted</option><option value="Accepted">Accepted</option><option value="In progress">In progress</option><option value="Done">Done</option><option value="Declined">Declined</option></select></label>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{rzOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: fixed; inset: 0; z-index: 50; background: rgba(42, 26, 51, 0.6); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="dialog" aria-modal="true" aria-label="Razorpay test payment" style="width: 100%; max-width: 400px; padding: 26px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1C4F8A">Razorpay · test mode</span>
+<h2 class="h" style="font-size: 26px; font-weight: 800">Pay {{t.totalText}}</h2>
+<p class="muted" style="margin: 0; font-size: 14px">On the live site, Razorpay's secure window opens here for UPI, cards and netbanking. Nothing is charged in this prototype.</p>
+<button class="bp" onClick="{{rzSuccess}}">Simulate successful payment</button>
+<button class="bs" onClick="{{rzCancel}}">Cancel</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasFlash}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: #2A1A33; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 10px 30px rgba(42, 26, 51, 0.25)">{{flash}}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  init() {
+    const P = (id, name, cat, kind, bg, price, stock, likes, sold, added, isNew, custom, prep, colors, desc) => ({ id, name, cat, kind, bg, price, stock, likes, sold, added, isNew, custom, prep, colors, desc });
+    return {
+      mode: 'store', screen: 'home', adminTab: 'overview', ofilter: 'all',
+      pid: 'p1', color: 'Pink', qty: 1, img: 0,
+      cart: [], wish: [], wishAdds: 0,
+      cat: 'All', sort: 'popular', q: '', maxPrice: 'any',
+      coupon: '', couponOk: false, couponMsg: '',
+      f: { name: '', phone: '', email: '', addr: '', city: 'New Delhi', pin: '', notes: '', refName: '' },
+      ship: 'porter', pay: 'razorpay', coErr: '', rzOpen: false, placed: 0, lastId: '',
+      trackId: 'AHC-1042', adminOrder: 'AHC-1043', signedIn: false, flash: '',
+      np: { name: '', cat: '', price: '', stock: '', custom: false }, npMsg: '', npOk: false,
+      cr: { name: '', phone: '', occasion: 'Birthday', type: 'Bouquet', colours: '', budget: '', date: '', qty: '1', desc: '', ref: '' }, crErr: '', crSent: false, crN: 0, crLastId: '',
+      products: [
+        P('p1', 'Pipe-cleaner tulip bouquet', 'Flowers & Bouquets', 'flower', '#FADCE6', 450, 8, 42, 61, 3, false, true, '1–2 days', ['Pink', 'White', 'Lilac', 'Yellow'], 'Hand-twisted tulips that never wilt, wrapped in tissue and ribbon. Pick a colour mix here, or describe your own in the order note.'),
+        P('p2', 'Single sunflower stem', 'Flowers & Bouquets', 'flower', '#FDF0C9', 120, 25, 18, 40, 2, false, false, 'Ready to ship', [], 'One bright sunflower on a wrapped stem. A small hello for desks, cars and lockers.'),
+        P('p3', 'Evil-eye wall hanging', 'Evil Eye', 'eye', '#DCEBFA', 350, 5, 37, 33, 4, false, false, 'Ready to ship', ['Blue', 'Pastel'], 'A beaded evil-eye hanging with tassels for doorways, cars and new homes.'),
+        P('p4', 'Strawberry charm keychain', 'Keychains & Charms', 'charm', '#FBE1DC', 150, 14, 29, 52, 5, false, false, 'Ready to ship', [], 'A tiny handmade strawberry for keys, bags and pencil cases.'),
+        P('p5', 'Initial letter keychain', 'Keychains & Charms', 'charm', '#E7E0F7', 180, 20, 24, 45, 6, false, true, '2–3 days', ['Lilac', 'Pink', 'Mint'], 'Your initial, handmade with a little charm. Tell us the letter in the order note.'),
+        P('p6', 'Daisy hair clips, set of 2', 'Accessories', 'clip', '#D9F0E3', 199, 11, 15, 22, 8, true, false, 'Ready to ship', ['White', 'Yellow'], 'Two daisy snap clips for everyday cute.'),
+        P('p7', 'Diwali diya gift hamper', 'Festive', 'gift', '#FFE3C7', 899, 3, 21, 12, 9, true, true, '2–3 days', [], 'A festive hamper with diyas, a mini bouquet and a handwritten note. Seasonal.'),
+        P('p8', 'Pastel notebook set', 'Stationery', 'book', '#E1EEFC', 249, 0, 9, 17, 7, false, false, 'Ready to ship', [], 'Three pastel notebooks for lists, journals and doodles.'),
+        P('p9', 'Potted tulip desk decor', 'Home Decor', 'decor', '#E8F3D8', 399, 6, 19, 26, 10, true, false, '1 day', ['Pink', 'Peach'], 'A forever-tulip in a small pot. No watering, ever.'),
+        P('p10', 'Build-your-own gift box', 'Gifting', 'gift', '#F4E0EE', 599, 10, 33, 30, 1, false, true, '2–4 days', [], 'Pick a bouquet, a charm and a card, and we pack it beautifully. Starting price shown.')
+      ],
+      orders: [
+        { id: 'AHC-1043', customer: 'Kabir M. (demo)', phone: '98xxxxxx21', city: 'Noida', items: [{ pid: 'p7', qty: 1, color: '' }], status: 'Order Placed', pay: 'Razorpay', paid: true, ship: 'Standard', notes: 'Please add a card that says Happy Diwali, Nani!', ref: '', date: '27 Nov', cancelReq: false, mine: false, total: 959 },
+        { id: 'AHC-1042', customer: 'Demo customer', phone: '98765xxxxx', city: 'New Delhi', items: [{ pid: 'p1', qty: 1, color: 'Pink' }, { pid: 'p4', qty: 2, color: '' }], status: 'Order Confirmed', pay: 'Razorpay', paid: true, ship: 'Porter same-day', notes: 'Please make the bouquet in pink and white colours. It is a birthday gift.', ref: 'bouquet-idea.jpg', date: '27 Nov', cancelReq: false, mine: true, total: 849 },
+        { id: 'AHC-1041', customer: 'Aman K. (demo)', phone: '97xxxxxx45', city: 'New Delhi', items: [{ pid: 'p3', qty: 1, color: 'Blue' }], status: 'Processing', pay: 'COD', paid: false, ship: 'Porter same-day', notes: '', ref: '', date: '26 Nov', cancelReq: false, mine: false, total: 449 },
+        { id: 'AHC-1039', customer: 'Demo customer', phone: '98765xxxxx', city: 'New Delhi', items: [{ pid: 'p10', qty: 1, color: '' }, { pid: 'p2', qty: 3, color: '' }], status: 'Delivered', pay: 'Razorpay', paid: true, ship: 'Standard', notes: 'Add a card saying Happy Anniversary.', ref: '', date: '24 Nov', cancelReq: false, mine: true, total: 1019 }
+      ],
+      requests: [
+        { id: 'CR-07', name: 'Neha (demo)', phone: '99xxxxxx87', occasion: 'Anniversary', type: 'Bouquet', qty: '1', colours: 'Red and white', budget: '₹800–1,000', date: '5 Dec', desc: 'A big bouquet of red and white tulips with a small card that says 5 years.', ref: 'reference.jpg', status: 'New', sent: '26 Nov' }
+      ]
+    };
+  }
+  cur() { if (!this._i) this._i = this.init(); return Object.assign({}, this._i, this.state || {}); }
+  set(p) { this.setState(p); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  pById(id, s) { s = s || this.cur(); return s.products.find((p) => p.id === id); }
+  go(screen, extra) { this.set(Object.assign({ screen: screen, mode: 'store' }, extra || {})); try { window.scrollTo(0, 0); } catch (e) {} }
+  flash(m) { this.set({ flash: m }); clearTimeout(this._t); this._t = setTimeout(() => this.set({ flash: '' }), 2000); }
+  openP(id) { const p = this.pById(id); this.go('product', { pid: id, color: p && p.colors.length ? p.colors[0] : '', qty: 1, img: 0 }); }
+  toggleWish(id) {
+    const s = this.cur(); const has = s.wish.indexOf(id) >= 0;
+    const wish = has ? s.wish.filter((x) => x !== id) : s.wish.concat([id]);
+    const products = s.products.map((p) => p.id === id ? Object.assign({}, p, { likes: p.likes + (has ? -1 : 1) }) : p);
+    this.set({ wish: wish, products: products, wishAdds: s.wishAdds + (has ? 0 : 1) });
+    this.flash(has ? 'Removed from wishlist' : 'Saved to wishlist');
+  }
+  addToCart() {
+    const s = this.cur(); const p = this.pById(s.pid, s); if (!p || p.stock <= 0) return;
+    const key = p.id + '|' + (s.color || ''); const ex = s.cart.find((l) => l.key === key);
+    const cart = ex ? s.cart.map((l) => l.key === key ? Object.assign({}, l, { qty: Math.min(p.stock, l.qty + s.qty) }) : l) : s.cart.concat([{ key: key, pid: p.id, color: s.color || '', qty: Math.min(p.stock, s.qty) }]);
+    this.set({ cart: cart }); this.flash('Added to cart');
+  }
+  lineQty(key, d) {
+    const s = this.cur();
+    this.set({ cart: s.cart.map((l) => { if (l.key !== key) return l; const p = this.pById(l.pid, s); return Object.assign({}, l, { qty: Math.max(1, Math.min(p ? Math.max(1, p.stock) : 99, l.qty + d)) }); }) });
+  }
+  totals(s) {
+    const sub = s.cart.reduce((a, l) => { const p = this.pById(l.pid, s); return a + (p ? p.price * l.qty : 0); }, 0);
+    const disc = s.couponOk ? Math.round(sub * 0.1) : 0;
+    const del = sub === 0 ? 0 : (s.ship === 'porter' ? 99 : (sub >= 999 ? 0 : 60));
+    return { sub: sub, disc: disc, del: del, total: sub - disc + del };
+  }
+  applyCoupon() {
+    const s = this.cur(); const c = (s.coupon || '').trim().toUpperCase();
+    if (c === 'HAPPY10') this.set({ couponOk: true, couponMsg: 'HAPPY10 applied: 10% off (demo coupon).' });
+    else this.set({ couponOk: false, couponMsg: c ? 'That code isn’t valid. Try HAPPY10 (demo).' : 'Enter a code first.' });
+  }
+  setter(obj, k, errKey) {
+    return (e) => { const s = this.cur(); const o = Object.assign({}, s[obj]); o[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; const p = {}; p[obj] = o; if (errKey) p[errKey] = ''; this.set(p); };
+  }
+  fileSetter(obj, k) {
+    return (e) => { const file = e.target.files && e.target.files[0]; const s = this.cur(); const o = Object.assign({}, s[obj]); o[k] = file ? file.name : ''; const p = {}; p[obj] = o; this.set(p); };
+  }
+  checkoutErr(s) {
+    const f = s.f;
+    if (!f.name.trim()) return 'Please add your name.';
+    if (!/^\d{10}$/.test(f.phone.replace(/\D/g, '').slice(-10)) || f.phone.replace(/\D/g, '').length < 10) return 'Please add a 10-digit phone number.';
+    if (!f.addr.trim()) return 'Please add your delivery address.';
+    if (!/^\d{6}$/.test(f.pin.trim())) return 'Please add a 6-digit PIN code.';
+    if (s.ship === 'porter' && f.pin.trim().indexOf('11') !== 0) return 'Same-day Porter delivery is only available within Delhi (PIN codes starting with 11). Please choose standard delivery.';
+    return '';
+  }
+  submitCheckout() {
+    const s = this.cur(); if (!s.cart.length) { this.go('cart'); return; }
+    const err = this.checkoutErr(s); if (err) { this.set({ coErr: err }); return; }
+    if (s.pay === 'razorpay') this.set({ coErr: '', rzOpen: true }); else this.place(false);
+  }
+  place(paid) {
+    const s = this.cur(); const t = this.totals(s); const id = 'AHC-' + (1044 + s.placed);
+    const order = { id: id, customer: s.f.name.trim(), phone: s.f.phone, city: s.f.city, items: s.cart.map((l) => ({ pid: l.pid, qty: l.qty, color: l.color })), status: 'Order Placed', pay: s.pay === 'razorpay' ? 'Razorpay' : 'COD', paid: paid, ship: s.ship === 'porter' ? 'Porter same-day' : 'Standard', notes: s.f.notes.trim(), ref: s.f.refName, date: 'Today', cancelReq: false, mine: true, total: t.total };
+    const products = s.products.map((p) => { const q = s.cart.filter((l) => l.pid === p.id).reduce((a, l) => a + l.qty, 0); return q ? Object.assign({}, p, { stock: Math.max(0, p.stock - q), sold: p.sold + q }) : p; });
+    this.set({ orders: [order].concat(s.orders), products: products, cart: [], couponOk: false, coupon: '', couponMsg: '', rzOpen: false, placed: s.placed + 1, trackId: id, adminOrder: id, lastId: id, f: Object.assign({}, s.f, { notes: '', refName: '' }) });
+    this.go('placed');
+  }
+  patchOrder(id, patch) { const s = this.cur(); this.set({ orders: s.orders.map((o) => o.id === id ? Object.assign({}, o, patch) : o) }); }
+  setStatus(id, st) { const patch = { status: st }; if (st === 'Cancelled') patch.cancelReq = false; this.patchOrder(id, patch); this.flash(id + ' is now ' + st); }
+  stock(id, d) { const s = this.cur(); this.set({ products: s.products.map((p) => p.id === id ? Object.assign({}, p, { stock: Math.max(0, p.stock + d) }) : p) }); }
+  kindFor(c) {
+    c = c.toLowerCase();
+    if (/flower|bouquet|bloom|rose/.test(c)) return 'flower';
+    if (/key|charm/.test(c)) return 'charm';
+    if (/eye/.test(c)) return 'eye';
+    if (/gift|hamper|festive|diwali|rakhi/.test(c)) return 'gift';
+    if (/station|book|paper|pen/.test(c)) return 'book';
+    if (/access|clip|hair|jewel|fashion/.test(c)) return 'clip';
+    return 'decor';
+  }
+  addProduct() {
+    const s = this.cur(); const n = s.np; const price = Number(n.price); const stock = Number(n.stock);
+    let err = '';
+    if (!n.name.trim()) err = 'Add a product name.';
+    else if (!n.cat.trim()) err = 'Pick a category or type a new one.';
+    else if (!(price > 0)) err = 'Add a price above ₹0.';
+    else if (n.stock === '' || !(stock >= 0) || Math.floor(stock) !== stock) err = 'Add the stock as a whole number.';
+    if (err) { this.set({ npMsg: err, npOk: false }); return; }
+    const bgs = ['#FADCE6', '#FDF0C9', '#DCEBFA', '#D9F0E3', '#E7E0F7', '#FFE3C7'];
+    const maxAdded = s.products.reduce((a, p) => Math.max(a, p.added), 0);
+    const cat = n.cat.trim();
+    const p = { id: 'n' + Date.now(), name: n.name.trim(), cat: cat, kind: this.kindFor(cat + ' ' + n.name), bg: bgs[s.products.length % bgs.length], price: price, stock: stock, likes: 0, sold: 0, added: maxAdded + 1, isNew: true, custom: !!n.custom, prep: n.custom ? '2–3 days' : 'Ready to ship', colors: [], desc: 'New product added from the owner dashboard. The owner adds the description and photos here.' };
+    const isNewCat = !s.products.some((x) => x.cat.toLowerCase() === cat.toLowerCase());
+    this.set({ products: s.products.concat([p]), np: { name: '', cat: '', price: '', stock: '', custom: false }, npOk: true, npMsg: '“' + p.name + '” is live in the shop' + (isNewCat ? ', in a new category: ' + cat + '.' : '.') });
+  }
+  submitCustom() {
+    const s = this.cur(); const c = s.cr;
+    let err = '';
+    if (!c.name.trim()) err = 'Please add your name.';
+    else if (c.phone.replace(/\D/g, '').length < 10) err = 'Please add a 10-digit phone or WhatsApp number.';
+    else if (!c.desc.trim()) err = 'Tell us a little about your idea.';
+    if (err) { this.set({ crErr: err }); return; }
+    const id = 'CR-' + String(8 + s.crN).padStart(2, '0');
+    const req = { id: id, name: c.name.trim(), phone: c.phone, occasion: c.occasion, type: c.type, qty: c.qty || '1', colours: c.colours || 'Not specified', budget: c.budget || 'Open', date: c.date || 'Flexible', desc: c.desc.trim(), ref: c.ref, status: 'New', sent: 'Today' };
+    this.set({ requests: [req].concat(s.requests), crSent: true, crN: s.crN + 1, crLastId: id, crErr: '' });
+  }
+  renderVals() {
+    const s = this.cur();
+    const rupee = (n) => '₹' + Number(n).toLocaleString('en-IN');
+    const STAT = ['Order Placed', 'Order Confirmed', 'Processing', 'Ready to Ship', 'Shipped', 'Out for Delivery', 'Delivered'];
+    const PILL = { 'Order Placed': ['#EEE6FB', '#4B2A8C'], 'Order Confirmed': ['#E1EEFC', '#1C4F8A'], 'Processing': ['#FFF1D6', '#7A4B00'], 'Ready to Ship': ['#FFE7D6', '#8A3A00'], 'Shipped': ['#DDF3F0', '#0F5C52'], 'Out for Delivery': ['#E0F2E4', '#1E6B33'], 'Delivered': ['#D3EEDB', '#165C2C'], 'Cancelled': ['#F7DCDC', '#8E1F1F'], 'New': ['#FCE4EC', '#9C1B4B'], 'Quoted': ['#E1EEFC', '#1C4F8A'], 'Accepted': ['#D3EEDB', '#165C2C'], 'In progress': ['#FFF1D6', '#7A4B00'], 'Done': ['#E8E3EC', '#3D2A48'], 'Declined': ['#F7DCDC', '#8E1F1F'] };
+    const SW = { Pink: '#F4A7C0', White: '#FFFFFF', Lilac: '#C9B8EE', Yellow: '#F7D774', Blue: '#7FB2EE', Pastel: '#BFE3D9', Mint: '#B5E6CC', Peach: '#F9C9A8' };
+    const chip = (on) => ({ bg: on ? '#2A1A33' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2A1A33', pressed: on ? 'true' : 'false' });
+    const card = (p) => {
+      const wished = s.wish.indexOf(p.id) >= 0; const out = p.stock <= 0; const low = !out && p.stock <= 5;
+      const badge = p.isNew ? 'New' : (p.sold >= 45 ? 'Bestseller' : '');
+      return { id: p.id, name: p.name, cat: p.cat, kind: p.kind, bg: p.bg, priceText: rupee(p.price), out: out, inStock: !out, low: low,
+        stockLabel: out ? 'Out of stock' : (low ? 'Only ' + p.stock + ' left' : 'In stock'), stockColor: out ? '#8E1F1F' : (low ? '#8A3A00' : '#1E6B33'),
+        wished: wished, wishPressed: wished ? 'true' : 'false', wishAria: (wished ? 'Remove ' : 'Save ') + p.name + (wished ? ' from wishlist' : ' to wishlist'),
+        heartFill: wished ? '#C2255C' : 'none', heartStroke: wished ? '#C2255C' : '#2A1A33', badge: badge, hasBadge: !!badge, custom: p.custom,
+        open: () => this.openP(p.id), toggleWish: () => this.toggleWish(p.id) };
+    };
+    const itemsText = (o) => o.items.map((i) => { const p = this.pById(i.pid, s); return i.qty + ' × ' + (p ? p.name : 'Item') + (i.color ? ' (' + i.color + ')' : ''); }).join(', ');
+    const ov = (o) => {
+      const pl = PILL[o.status] || ['#EEEEEE', '#333333'];
+      return { id: o.id, customer: o.customer, phone: o.phone, city: o.city, date: o.date, status: o.status, pillBg: pl[0], pillFg: pl[1], itemsText: itemsText(o), totalText: rupee(o.total),
+        payText: o.pay === 'COD' ? (o.paid ? 'Cash on delivery, paid' : 'Cash on delivery, due at delivery') : (o.paid ? 'Paid online via Razorpay (test)' : 'Razorpay, payment pending'),
+        payShort: o.paid ? 'Paid' : (o.pay === 'COD' ? 'COD due' : 'Unpaid'), payShortBg: o.paid ? '#D3EEDB' : '#FFF1D6', payShortFg: o.paid ? '#165C2C' : '#7A4B00',
+        shipText: o.ship === 'Porter same-day' ? 'Porter same-day (Delhi)' : 'Standard delivery', notes: o.notes || '', hasNotes: !!o.notes, ref: o.ref || '', hasRef: !!o.ref,
+        cancelReq: !!o.cancelReq && o.status !== 'Cancelled',
+        track: () => this.go('track', { trackId: o.id }), openAdmin: () => this.set({ mode: 'admin', adminTab: 'orders', adminOrder: o.id }), select: () => this.set({ adminOrder: o.id }) };
+    };
+
+    const cats = Array.from(new Set(s.products.map((p) => p.cat)));
+    const q = (s.q || '').trim().toLowerCase();
+    const sorters = { popular: (a, b) => (b.sold + b.likes) - (a.sold + a.likes), latest: (a, b) => b.added - a.added, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price };
+    const shopList = s.products.filter((p) => (s.cat === 'All' || p.cat === s.cat) && (!q || (p.name + ' ' + p.cat).toLowerCase().indexOf(q) >= 0) && (s.maxPrice === 'any' || p.price <= Number(s.maxPrice))).sort(sorters[s.sort] || sorters.popular).map(card);
+    const goShop = (extra) => this.go('shop', Object.assign({ cat: 'All', q: '', maxPrice: 'any', sort: 'popular' }, extra || {}));
+
+    const p = this.pById(s.pid, s) || s.products[0];
+    const pc = card(p); const imgs = [p.bg, '#FFFFFF', '#F6EEF1', p.bg]; const img = s.img || 0;
+    const pd = Object.assign({}, pc, {
+      desc: p.desc, prep: p.prep, customText: p.custom ? 'Yes, add your wishes in the order note' : 'Not for this item', hasColors: p.colors.length > 0, color: s.color, qty: s.qty,
+      mainBg: imgs[img], mainLabel: 'Product photo ' + (img + 1),
+      thumbs: imgs.map((b, i) => ({ bg: b, kind: p.kind, label: 'photo ' + (i + 1), pick: () => this.set({ img: i }), border: i === img ? '#2A1A33' : '#F1DDE4', pressed: i === img ? 'true' : 'false' })),
+      colors: p.colors.map((c) => ({ label: c, dot: SW[c] || '#DDDDDD', pick: () => this.set({ color: c }), border: c === s.color ? '#2A1A33' : '#E3CBD5', bw: c === s.color ? '2px' : '1.5px', pressed: c === s.color ? 'true' : 'false' })),
+      inc: () => this.set({ qty: Math.min(Math.max(1, p.stock), s.qty + 1) }), dec: () => this.set({ qty: Math.max(1, s.qty - 1) }),
+      add: () => this.addToCart(), wishLabel: pc.wished ? 'Saved' : 'Save to wishlist', openCat: () => goShop({ cat: p.cat })
+    });
+    const related = s.products.filter((x) => x.id !== p.id && x.cat === p.cat).concat(s.products.filter((x) => x.id !== p.id && x.cat !== p.cat).sort(sorters.popular)).slice(0, 4).map(card);
+
+    const cartLines = s.cart.map((l) => { const lp = this.pById(l.pid, s); if (!lp) return null; return { key: l.key, name: lp.name, kind: lp.kind, bg: lp.bg, color: l.color, hasColor: !!l.color, colorShort: l.color ? '· ' + l.color : '', unitText: rupee(lp.price), qty: l.qty, lineText: rupee(lp.price * l.qty), inc: () => this.lineQty(l.key, 1), dec: () => this.lineQty(l.key, -1), remove: () => this.set({ cart: this.cur().cart.filter((x) => x.key !== l.key) }), open: () => this.openP(lp.id) }; }).filter(Boolean);
+    const tt = this.totals(s);
+    const t = { subText: rupee(tt.sub), hasDisc: tt.disc > 0, discText: '− ' + rupee(tt.disc), delText: tt.sub === 0 ? '—' : (tt.del === 0 ? 'Free' : rupee(tt.del)), shipLabel: s.ship === 'porter' ? 'Porter same-day' : 'Standard', totalText: rupee(tt.total) };
+    const cartCount = s.cart.reduce((a, l) => a + l.qty, 0);
+
+    const fx = {}; ['name', 'phone', 'email', 'addr', 'city', 'pin', 'notes'].forEach((k) => { fx[k] = { v: s.f[k], on: this.setter('f', k, 'coErr') }; });
+    const cx = {}; ['name', 'phone', 'occasion', 'type', 'colours', 'budget', 'date', 'qty', 'desc'].forEach((k) => { cx[k] = { v: s.cr[k], on: this.setter('cr', k, 'crErr') }; });
+    const nx = {}; ['name', 'cat', 'price', 'stock', 'custom'].forEach((k) => { nx[k] = { v: s.np[k], on: this.setter('np', k, 'npMsg') }; });
+
+    const myOrdersRaw = s.orders.filter((o) => o.mine);
+    const to = s.orders.find((o) => o.id === s.trackId) || myOrdersRaw[0] || s.orders[0];
+    const tIdx = STAT.indexOf(to.status); const trCancelled = to.status === 'Cancelled';
+    const steps = STAT.map((label, i) => { const done = !trCancelled && i <= tIdx; return { label: label, dotBg: done ? '#C2255C' : '#FFFFFF', dotBorder: done ? '#C2255C' : '#D9C3CD', lineBg: !trCancelled && i < tIdx ? '#C2255C' : '#EAD7DF', fw: i === tIdx ? '800' : '500', fg: done ? '#2A1A33' : '#6B5A70', isCurrent: i === tIdx && !trCancelled, notLast: i < STAT.length - 1 }; });
+    const po = ov(s.orders.find((o) => o.id === s.lastId) || s.orders[0]);
+
+    const live = s.orders.filter((o) => o.status !== 'Cancelled');
+    const revenue = live.filter((o) => o.paid).reduce((a, o) => a + o.total, 0);
+    const openN = live.filter((o) => o.status !== 'Delivered').length;
+    const codDue = live.filter((o) => o.pay === 'COD' && !o.paid);
+    const likesTotal = s.products.reduce((a, x) => a + x.likes, 0);
+    const lowStockRaw = s.products.filter((x) => x.stock <= 5).sort((a, b) => a.stock - b.stock);
+    const newReq = s.requests.filter((r) => r.status === 'New').length;
+    const cancelReqs = s.orders.filter((o) => o.cancelReq && o.status !== 'Cancelled');
+    const alerts = [];
+    if (cancelReqs.length) alerts.push({ text: cancelReqs.length + ' cancellation request' + (cancelReqs.length > 1 ? 's' : '') + ' to review', pick: () => this.set({ adminTab: 'orders', adminOrder: cancelReqs[0].id, ofilter: 'all' }) });
+    const placedN = s.orders.filter((o) => o.status === 'Order Placed').length;
+    if (placedN) alerts.push({ text: placedN + ' new order' + (placedN > 1 ? 's' : '') + ' to confirm', pick: () => this.set({ adminTab: 'orders', ofilter: 'open', adminOrder: s.orders.find((o) => o.status === 'Order Placed').id }) });
+    if (newReq) alerts.push({ text: newReq + ' new custom request' + (newReq > 1 ? 's' : ''), pick: () => this.set({ adminTab: 'requests' }) });
+    const maxL = Math.max(1, ...s.products.map((x) => x.likes));
+    const ofMatch = (o) => s.ofilter === 'all' || (s.ofilter === 'open' ? (o.status !== 'Delivered' && o.status !== 'Cancelled') : (o.status === 'Delivered' || o.status === 'Cancelled'));
+    const adminOrders = s.orders.filter(ofMatch).map((o) => Object.assign(ov(o), { rowBg: o.id === s.adminOrder ? '#FCEAF0' : '#FFFFFF', rowBorder: o.id === s.adminOrder ? '#C2255C' : '#F1DDE4' }));
+    const ao = s.orders.find((o) => o.id === s.adminOrder) || s.orders[0];
+    const aIdx = STAT.indexOf(ao.status);
+    const ad = Object.assign(ov(ao), {
+      items: ao.items.map((i) => { const ip = this.pById(i.pid, s); return { text: i.qty + ' × ' + (ip ? ip.name : 'Item') + (i.color ? ' · ' + i.color : ''), price: ip ? rupee(ip.price * i.qty) : '', kind: ip ? ip.kind : 'gift', bg: ip ? ip.bg : '#F4E0EE' }; }),
+      onStatus: (e) => this.setStatus(ao.id, e.target.value), canAdvance: aIdx >= 0 && aIdx < STAT.length - 1, nextLabel: aIdx >= 0 && aIdx < STAT.length - 1 ? STAT[aIdx + 1] : '',
+      advance: () => { if (aIdx >= 0 && aIdx < STAT.length - 1) this.setStatus(ao.id, STAT[aIdx + 1]); },
+      unpaidCod: ao.pay === 'COD' && !ao.paid && ao.status !== 'Cancelled', markPaid: () => this.patchOrder(ao.id, { paid: true }),
+      approveCancel: () => this.setStatus(ao.id, 'Cancelled'), declineCancel: () => this.patchOrder(ao.id, { cancelReq: false })
+    });
+
+    const savedAddr = s.f.addr ? s.f.addr + '\n' + s.f.city + (s.f.pin ? ' ' + s.f.pin : '') : 'No saved address yet. It is saved when you check out.';
+    const navItem = (key, label, count) => ({ label: label, count: count, hasCount: count > 0, pick: () => this.set({ adminTab: key }), bg: s.adminTab === key ? '#FCEAF0' : '#FFFFFF', fg: s.adminTab === key ? '#9C1B4B' : '#2A1A33', current: s.adminTab === key ? 'page' : 'false' });
+
+    return {
+      isStore: s.mode === 'store', isAdmin: s.mode === 'admin',
+      storePressed: s.mode === 'store' ? 'true' : 'false', adminPressed: s.mode === 'admin' ? 'true' : 'false',
+      storeTabBg: s.mode === 'store' ? '#FFFFFF' : '#43304F', storeTabFg: s.mode === 'store' ? '#2A1A33' : '#FFFFFF',
+      adminTabBg: s.mode === 'admin' ? '#FFFFFF' : '#43304F', adminTabFg: s.mode === 'admin' ? '#2A1A33' : '#FFFFFF',
+      goStore: () => { this.set({ mode: 'store' }); try { window.scrollTo(0, 0); } catch (e) {} }, goAdmin: () => { this.set({ mode: 'admin' }); try { window.scrollTo(0, 0); } catch (e) {} },
+      goHome: () => this.go('home'), goShop: () => goShop(), goShopPopular: () => goShop({ sort: 'popular' }), goShopLatest: () => goShop({ sort: 'latest' }),
+      goCart: () => this.go('cart'), goCheckout: () => this.go('checkout'), goAccount: () => this.go('account'), goWish: () => this.go('wish'), goTrack: () => this.go('track'), goCustom: () => this.go('custom'),
+      sHome: s.screen === 'home', sShop: s.screen === 'shop', sProduct: s.screen === 'product', sCart: s.screen === 'cart', sCheckout: s.screen === 'checkout', sPlaced: s.screen === 'placed', sTrack: s.screen === 'track', sAccount: s.screen === 'account', sWish: s.screen === 'wish', sCustom: s.screen === 'custom',
+      cartCount: cartCount, hasCart: cartCount > 0, cartEmpty: cartCount === 0, wishCount: s.wish.length, hasWish: s.wish.length > 0, wishEmpty: s.wish.length === 0,
+      catTiles: cats.map((c) => { const first = s.products.find((x) => x.cat === c); const n = s.products.filter((x) => x.cat === c).length; return { label: c, kind: first.kind, bg: first.bg, countText: n + (n === 1 ? ' item' : ' items'), pick: () => goShop({ cat: c }) }; }),
+      collections: [
+        { title: 'Forever flowers', sub: 'Bouquets and stems that never wilt', kind: 'flower', bg: '#FADCE6', pick: () => goShop({ cat: 'Flowers & Bouquets' }) },
+        { title: 'The festive edit', sub: 'Hampers and gifts for the season', kind: 'gift', bg: '#FFE3C7', pick: () => goShop({ cat: 'Festive' }) },
+        { title: 'Gifts under ₹500', sub: 'Little things, big smiles', kind: 'charm', bg: '#E7E0F7', pick: () => goShop({ maxPrice: '500' }) }
+      ],
+      bestsellers: s.products.slice().sort((a, b) => b.sold - a.sold).slice(0, 4).map(card),
+      newArrivals: s.products.slice().sort(sorters.latest).slice(0, 4).map(card),
+      q: s.q, sort: s.sort, maxPrice: s.maxPrice,
+      onQ: (e) => this.set({ q: e.target.value }), onSort: (e) => this.set({ sort: e.target.value }), onMaxPrice: (e) => this.set({ maxPrice: e.target.value }),
+      clearFilters: () => this.set({ cat: 'All', q: '', maxPrice: 'any' }),
+      catChips: ['All'].concat(cats).map((c) => Object.assign({ label: c, pick: () => this.set({ cat: c }) }, chip(c === s.cat))),
+      shopList: shopList, hasShop: shopList.length > 0, noShop: shopList.length === 0, shopCountText: shopList.length + (shopList.length === 1 ? ' product' : ' products'),
+      pd: pd, related: related,
+      cartLines: cartLines, t: t, coupon: s.coupon, onCoupon: (e) => this.set({ coupon: e.target.value }), applyCoupon: () => this.applyCoupon(),
+      hasCouponMsg: !!s.couponMsg, couponMsg: s.couponMsg, couponColor: s.couponOk ? '#1E6B33' : '#8E1F1F',
+      fx: fx, onRef: this.fileSetter('f', 'refName'), hasRef: !!s.f.refName, refName: s.f.refName,
+      fillDemo: () => this.set({ coErr: '', f: Object.assign({}, this.cur().f, { name: 'Demo customer', phone: '9876543210', email: 'demo@example.com', addr: '[Demo] House 12, Lajpat Nagar', city: 'New Delhi', pin: '110024' }) }),
+      shipPorter: s.ship === 'porter', shipStd: s.ship === 'standard', pickPorter: () => this.set({ ship: 'porter', coErr: '' }), pickStd: () => this.set({ ship: 'standard', coErr: '' }),
+      shipPorterBorder: s.ship === 'porter' ? '#C2255C' : '#F1DDE4', shipStdBorder: s.ship === 'standard' ? '#C2255C' : '#F1DDE4',
+      payRz: s.pay === 'razorpay', payCod: s.pay === 'cod', pickRz: () => this.set({ pay: 'razorpay' }), pickCod: () => this.set({ pay: 'cod' }),
+      payRzBorder: s.pay === 'razorpay' ? '#C2255C' : '#F1DDE4', payCodBorder: s.pay === 'cod' ? '#C2255C' : '#F1DDE4',
+      coErr: s.coErr, hasCoErr: !!s.coErr, submitCheckout: () => this.submitCheckout(),
+      placeLabel: s.pay === 'razorpay' ? 'Pay ' + t.totalText + ' with Razorpay' : 'Place order · pay ' + t.totalText + ' on delivery',
+      rzOpen: !!s.rzOpen, rzSuccess: () => this.place(true), rzCancel: () => this.set({ rzOpen: false, coErr: 'Payment was cancelled. Your cart is saved, so you can try again or choose cash on delivery.' }),
+      po: po,
+      trackChips: myOrdersRaw.map((o) => Object.assign({ id: o.id, pick: () => this.set({ trackId: o.id }) }, chip(o.id === to.id))),
+      tr: ov(to), steps: steps, trCancelled: trCancelled, trActive: !trCancelled,
+      canCancel: !trCancelled && tIdx >= 0 && tIdx <= 1 && !to.cancelReq, requestCancel: () => { this.patchOrder(to.id, { cancelReq: true }); this.flash('Cancellation requested'); },
+      signedIn: !!s.signedIn, signedOut: !s.signedIn,
+      signIn: () => this.set({ signedIn: true, f: Object.assign({}, this.cur().f, this.cur().f.name ? {} : { name: 'Demo customer', phone: '9876543210', email: 'demo@example.com', addr: '[Demo] House 12, Lajpat Nagar', city: 'New Delhi', pin: '110024' }) }),
+      signOut: () => this.set({ signedIn: false }),
+      profileName: s.f.name || 'Demo customer', profileContact: (s.f.phone || '9876543210') + ' · ' + (s.f.email || 'demo@example.com'), savedAddr: savedAddr,
+      myOrders: myOrdersRaw.map(ov),
+      wishList: s.wish.map((id) => this.pById(id, s)).filter(Boolean).map(card),
+      cx: cx, onCrRef: this.fileSetter('cr', 'ref'), hasCrRef: !!s.cr.ref, crRefName: s.cr.ref, crErr: s.crErr, hasCrErr: !!s.crErr,
+      crOpen: !s.crSent, crSent: !!s.crSent, crLastId: s.crLastId, submitCustom: () => this.submitCustom(),
+      newCustom: () => this.set({ crSent: false, cr: { name: s.cr.name, phone: s.cr.phone, occasion: 'Birthday', type: 'Bouquet', colours: '', budget: '', date: '', qty: '1', desc: '', ref: '' } }),
+      adminNav: [navItem('overview', 'Overview', 0), navItem('orders', 'Orders', openN), navItem('products', 'Products', 0), navItem('requests', 'Custom requests', newReq)],
+      aOverview: s.adminTab === 'overview', aOrders: s.adminTab === 'orders', aProducts: s.adminTab === 'products', aRequests: s.adminTab === 'requests',
+      aGoOrders: () => this.set({ adminTab: 'orders' }), aGoProducts: () => this.set({ adminTab: 'products' }),
+      kpis: [
+        { label: 'Revenue received', value: rupee(revenue), sub: 'Paid, not cancelled' },
+        { label: 'Orders', value: String(s.orders.length), sub: openN + ' still open' },
+        { label: 'COD to collect', value: rupee(codDue.reduce((a, o) => a + o.total, 0)), sub: codDue.length + (codDue.length === 1 ? ' order' : ' orders') },
+        { label: 'Wishlist saves', value: String(likesTotal), sub: '+' + s.wishAdds + ' in this session' },
+        { label: 'Low or out of stock', value: String(lowStockRaw.length), sub: '5 or fewer left' },
+        { label: 'Custom requests', value: String(s.requests.length), sub: newReq + ' new' }
+      ],
+      alerts: alerts, hasAlerts: alerts.length > 0,
+      recentOrders: s.orders.slice(0, 5).map(ov),
+      mostWished: s.products.slice().sort((a, b) => b.likes - a.likes).slice(0, 5).map((x) => ({ name: x.name, likes: x.likes, barW: Math.max(4, Math.round(x.likes / maxL * 100)) + '%' })),
+      lowStock: lowStockRaw.map((x) => ({ name: x.name, stockText: x.stock === 0 ? 'Out of stock' : x.stock + ' left', color: x.stock === 0 ? '#8E1F1F' : '#8A3A00' })),
+      ofChips: [['all', 'All'], ['open', 'Open'], ['done', 'Completed']].map((c) => Object.assign({ label: c[1], pick: () => this.set({ ofilter: c[0] }) }, chip(s.ofilter === c[0]))),
+      adminOrders: adminOrders, noAdminOrders: adminOrders.length === 0, ad: ad,
+      productSummary: s.products.length + ' products in ' + cats.length + ' categories.',
+      nx: nx, catsOnly: cats.map((c) => ({ label: c })), addProduct: () => this.addProduct(),
+      hasNpMsg: !!s.npMsg, npMsg: s.npMsg, npMsgBg: s.npOk ? '#D3EEDB' : '#F7DCDC', npMsgFg: s.npOk ? '#165C2C' : '#8E1F1F',
+      adminProducts: s.products.slice().sort((a, b) => b.added - a.added).map((x) => ({ name: x.name, cat: x.cat, kind: x.kind, bg: x.bg, priceText: rupee(x.price), stock: x.stock, stockColor: x.stock === 0 ? '#8E1F1F' : (x.stock <= 5 ? '#8A3A00' : '#2A1A33'), likes: x.likes, sold: x.sold, isNew: x.isNew, inc: () => this.stock(x.id, 1), dec: () => this.stock(x.id, -1) })),
+      reqs: s.requests.map((r) => { const pl = PILL[r.status] || ['#EEEEEE', '#333333']; return Object.assign({}, r, { pillBg: pl[0], pillFg: pl[1], hasRef: !!r.ref, onStatus: (e) => { const v = e.target.value; this.set({ requests: this.cur().requests.map((x) => x.id === r.id ? Object.assign({}, x, { status: v }) : x) }); } }); }),
+      flash: s.flash, hasFlash: !!s.flash
+    };
+  }
+}
+</script>
+</body>
+</html>
