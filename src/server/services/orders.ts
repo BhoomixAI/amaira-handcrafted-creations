@@ -116,10 +116,47 @@ export function serializeOrder(order: LoadedOrder) {
   };
 }
 
+export function serializeOrderForOwner(order: LoadedOrder) {
+  return {
+    ...serializeOrder(order),
+    customer: {
+      name: order.guestName,
+      phone: order.guestPhone,
+      email: order.guestEmail,
+    },
+    userId: order.userId,
+  };
+}
+
 export async function getOrderByNumber(orderNumber: string) {
   const order = await loadOrderByNumber(orderNumber.trim().toUpperCase());
   if (!order) throw notFound("Order not found");
   return order;
+}
+
+export async function getOwnedOrder(userId: string, orderNumber: string) {
+  const order = await loadOrderByNumber(orderNumber.trim().toUpperCase());
+  if (!order || order.userId !== userId) throw notFound("Order not found");
+  return serializeOrderForOwner(order);
+}
+
+export async function listUserOrders(userId: string, page: number, limit: number) {
+  const [orders, total] = await Promise.all([
+    prisma.order.findMany({
+      where: { userId },
+      orderBy: { placedAt: "desc" },
+      skip: (page - 1) * limit,
+      take: limit,
+      include: {
+        items: true,
+        statusHistory: { orderBy: { createdAt: "asc" } },
+        payments: { orderBy: { createdAt: "desc" } },
+      },
+    }),
+    prisma.order.count({ where: { userId } }),
+  ]);
+
+  return { orders: orders.map(serializeOrderForOwner), total };
 }
 
 export async function createOrder(input: CheckoutInput): Promise<{
