@@ -1,3 +1,4 @@
+import { Prisma } from "../../generated/prisma/client";
 import { prisma } from "../db";
 
 const defaults = {
@@ -24,7 +25,7 @@ const defaults = {
   createdAt: new Date(0),
 };
 
-export async function getStoreSettings() {
-  const settings = await prisma.storeSettings.findUnique({ where: { id: 1 } });
+export async function getStoreSettings(client: Prisma.TransactionClient = prisma) {
+  const settings = await client.storeSettings.findUnique({ where: { id: 1 } });
   return settings ?? defaults;
 }
