@@ -19,7 +19,7 @@ committed and typecheck, lint, test and format checks pass.
 - [x] 1.4 Product detail: gallery, variants, stock, cart/wishlist, related, reviews
 - [x] 1.5 Cart and wishlist
 - [x] 1.6 OTP sign-in with guest cart/wishlist merge
-- [ ] 1.7 Checkout: address, delivery, coupon, summary, Razorpay + COD
+- [x] 1.7 Checkout: address, delivery, coupon, summary, Razorpay + COD
 - [ ] 1.8 Order confirmation + track order
 - [ ] 1.9 My account: profile, addresses CRUD, orders + detail, cancellation request
 - [ ] 1.10 Custom gift request with signed uploads + confirmation
