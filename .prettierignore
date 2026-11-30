@@ -2,6 +2,7 @@ node_modules/
 .next/
 src/generated/
 design-prototype/
+next-env.d.ts
 coverage/
 package-lock.json
 *.md

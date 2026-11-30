@@ -5,8 +5,8 @@ committed and typecheck, lint, test and format checks pass.
 
 ## Phase 0 — Cleanup
 
-- [ ] 0.1 Remove the stray nested empty `.git` in `amaira-handcrafted-creations/`
-- [ ] 0.2 Add `.github/workflows/ci.yml` (install, prisma generate, typecheck, lint, test, format:check)
+- [x] 0.1 Remove the stray nested empty `.git` in `amaira-handcrafted-creations/`
+- [x] 0.2 Add `.github/workflows/ci.yml` (install, prisma generate, typecheck, lint, test, format:check)
 - [ ] 0.3 Fix view analytics dedupe to per visitor per day, with test
 - [ ] 0.4 Add Cloudinary `remotePatterns` to `next.config.ts`
 - [ ] 0.5 Document a local production build via `.env.production.local.example`
