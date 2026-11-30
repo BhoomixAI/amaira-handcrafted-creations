@@ -3,6 +3,7 @@ import {
   buildProductWhere,
   popularityScore,
   sortProducts,
+  viewDedupeKey,
   type PopularityCounts,
 } from "./catalogue";
 
@@ -49,6 +50,17 @@ describe("popularity", () => {
   it("weights sales, wishlists and views", () => {
     expect(popularityScore("a", counts)).toBe(18);
     expect(popularityScore("b", counts)).toBe(0);
+  });
+
+  it("dedupes views per visitor per day", () => {
+    const morning = new Date("2026-11-30T06:00:00.000Z");
+    const evening = new Date("2026-11-30T22:00:00.000Z");
+    const nextDay = new Date("2026-12-01T01:00:00.000Z");
+
+    expect(viewDedupeKey("visitor-1", morning)).toBe("view:visitor-1:2026-11-30");
+    expect(viewDedupeKey("visitor-1", evening)).toBe("view:visitor-1:2026-11-30");
+    expect(viewDedupeKey("visitor-1", nextDay)).toBe("view:visitor-1:2026-12-01");
+    expect(viewDedupeKey("visitor-2", morning)).not.toBe(viewDedupeKey("visitor-1", morning));
   });
 
   it("sorts by price, latest and popularity", () => {

@@ -6,6 +6,11 @@ import { prisma } from "../db";
 export const POPULARITY_WEIGHTS = { sale: 4, wishlist: 2, view: 1 } as const;
 export const VIEW_WINDOW_DAYS = 30;
 
+export function viewDedupeKey(visitorId: string, date: Date = new Date()): string {
+  const day = date.toISOString().slice(0, 10);
+  return `view:${visitorId}:${day}`;
+}
+
 export type ProductFilters = {
   category?: string;
   q?: string;
@@ -214,7 +219,7 @@ export async function recordProductView(productId: string, visitorId: string): P
         productId,
         type: "VIEW",
         visitorId,
-        dedupeKey: `view:${visitorId}`,
+        dedupeKey: viewDedupeKey(visitorId),
       },
     });
   } catch (error) {
