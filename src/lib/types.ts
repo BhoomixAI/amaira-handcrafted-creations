@@ -87,6 +87,7 @@ export type ProductListResponse = Paginated<Product>;
 export type ProductDetailResponse = {
   product: Product;
   related: Product[];
+  reviews: Review[];
 };
 
 export type CartItem = {

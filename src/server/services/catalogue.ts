@@ -253,10 +253,23 @@ export async function getProductBySlug(slug: string, visitorId?: string) {
 
   if (visitorId) await recordProductView(product.id, visitorId);
   const counts = await getPopularityCounts();
+  const reviews = await prisma.review.findMany({
+    where: { productId: product.id, isPublished: true },
+    orderBy: { createdAt: "desc" },
+    take: 10,
+  });
 
   return {
     product: serializeProduct(product, popularityScore(product.id, counts)),
     related: await getRelatedProducts(product, counts),
+    reviews: reviews.map((review) => ({
+      id: review.id,
+      name: review.name,
+      text: review.text,
+      rating: review.rating,
+      source: review.source,
+      createdAt: review.createdAt,
+    })),
   };
 }
 
