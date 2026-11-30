@@ -6,6 +6,7 @@ import { errorMessage } from "@/lib/api";
 import { formatPaise } from "@/lib/format";
 import type { WishlistDisplayItem } from "@/components/providers/wishlist";
 import { useWishlist } from "@/components/providers/wishlist";
+import { useAuth } from "@/components/providers/auth";
 import { useToast } from "@/components/providers/toast";
 import { Button, ButtonLink, Card, EmptyState, Skeleton } from "@/components/ui";
 import { ProductImage } from "@/components/product-image";
@@ -13,6 +14,7 @@ import styles from "./wishlist.module.css";
 
 export function WishlistView() {
   const { items, loading, toggle } = useWishlist();
+  const { user } = useAuth();
   const { toast } = useToast();
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -44,6 +46,16 @@ export function WishlistView() {
           </span>
         ) : null}
       </div>
+
+      {!user ? (
+        <p className="muted" style={{ fontSize: 14 }}>
+          Saved on this device.{" "}
+          <Link href="/signin?next=/wishlist" style={{ fontWeight: 700 }}>
+            Sign in
+          </Link>{" "}
+          to keep it everywhere.
+        </p>
+      ) : null}
 
       {loading && items.length === 0 ? (
         <div className={styles.grid} aria-busy="true">
