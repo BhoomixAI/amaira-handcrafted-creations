@@ -1,0 +1,224 @@
+.announcement {
+  background: var(--ink);
+  color: #f3e6ec;
+  font-size: 12.5px;
+  text-align: center;
+  padding: 6px 16px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 246, 248, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--ink);
+  text-align: left;
+  flex: none;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.logoSub {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0 18px;
+}
+
+.navLink {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: var(--rose);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--pill);
+  padding: 0 4px 0 12px;
+  min-height: 42px;
+  width: 210px;
+}
+
+.searchForm input {
+  border: 0;
+  outline: none;
+  min-height: 0;
+  padding: 6px 0;
+  background: transparent;
+  font-size: 14px;
+  width: 100%;
+}
+
+.searchForm:focus-within {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+}
+
+.searchButton {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--pill);
+}
+
+.searchButton:hover {
+  color: var(--rose);
+}
+
+.menuButton {
+  display: none;
+  border: 0;
+  background: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  border-radius: var(--pill);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(42, 26, 51, 0.55);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer {
+  width: min(86vw, 360px);
+  height: 100%;
+  background: var(--page);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  animation: drawerIn 0.2s ease;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawerNav a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.drawerSearch {
+  display: flex;
+  gap: 8px;
+}
+
+.drawerSearch input {
+  flex: 1;
+}
+
+@media (max-width: 920px) {
+  .nav,
+  .searchForm {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .logoName {
+    font-size: 22px;
+  }
+
+  .logoSub {
+    font-size: 9.5px;
+  }
+}
