@@ -75,6 +75,19 @@ npm run format
 npm run build
 ```
 
+### Local production build
+
+Production mode requires payment, Cloudinary and MSG91 env values. To verify `npm run build`
+without real accounts, use the dummy values in `.env.production.local.example`:
+
+```powershell
+Copy-Item .env.production.local.example .env.production.local
+npm run build
+Remove-Item .env.production.local
+```
+
+`.env.production.local` is gitignored. Never deploy it. Real values belong in Vercel.
+
 ## API overview
 
 - Public: `/api/home`, `/api/categories`, `/api/products`, `/api/products/[slug]`

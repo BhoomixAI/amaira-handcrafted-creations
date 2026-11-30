@@ -9,7 +9,7 @@ committed and typecheck, lint, test and format checks pass.
 - [x] 0.2 Add `.github/workflows/ci.yml` (install, prisma generate, typecheck, lint, test, format:check)
 - [x] 0.3 Fix view analytics dedupe to per visitor per day, with test
 - [x] 0.4 Add Cloudinary `remotePatterns` to `next.config.ts`
-- [ ] 0.5 Document a local production build via `.env.production.local.example`
+- [x] 0.5 Document a local production build via `.env.production.local.example`
 
 ## Phase 1 — Storefront
 
