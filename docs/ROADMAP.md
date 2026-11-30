@@ -14,7 +14,7 @@ committed and typecheck, lint, test and format checks pass.
 ## Phase 1 — Storefront
 
 - [x] 1.1 Foundation: tokens, `next/font`, `(store)` layout, header, mobile drawer, footer, UI primitives, typed API helper, `/dev/ui`
-- [ ] 1.2 Home page (all prototype sections from home API)
+- [x] 1.2 Home page (all prototype sections from home API)
 - [ ] 1.3 Shop/listing: category, search, sort, price, pagination, URL-synced state
 - [ ] 1.4 Product detail: gallery, variants, stock, cart/wishlist, related, reviews
 - [ ] 1.5 Cart and wishlist

@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
+import { HomeView } from "@/components/home/home-view";
+
+export const metadata: Metadata = {
+  title: "Amaira Handcraft Creation · handmade gifts from Delhi",
+  description:
+    "Forever-blooming pipe-cleaner flowers, charms, evil-eye hangings and little gifts, handmade in Delhi. Same-day delivery within Delhi through Porter, subject to availability.",
+};
+
 export default function HomePage() {
-  return (
-    <section className="container section">
-      <h1 className="page-title">A little shop full of happiness.</h1>
-      <p className="muted">Storefront under construction.</p>
-    </section>
-  );
+  return <HomeView />;
 }
