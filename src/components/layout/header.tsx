@@ -47,6 +47,10 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  if (pathname === "/") {
+    return null;
+  }
+
   function search(event: React.FormEvent) {
     event.preventDefault();
     const query = term.trim();
