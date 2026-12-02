@@ -7,6 +7,7 @@ Read this file before starting work. Tick items only when done. Keep it updated.
 - [x] **2. STYLING: replace Tailwind with CSS Modules** - Tailwind is NOT installed. Every page in `app/admin/**` and the static pages use Tailwind classes, so they render unstyled. Rewrite with CSS Modules + existing design tokens + `src/components/ui` primitives. Admin gets a proper sidebar layout. *(verified done on GitHub)*
 - [x] **3. Static pages into storefront + settings-driven content** - Move `app/about`, `contact`, `privacy`, `terms`, `shipping-policy` into `app/(store)/`. Add `/refund-policy`. Founder story, contact details and policies come from `getStoreSettings()` (placeholder text if empty). Update `sitemap.ts`. *(verified done on GitHub)*
 - [x] **4. (done in step 0)**
-- [ ] **5. Analytics page** - today/7d/30d orders and revenue in ₹ (`formatPaise`), pending orders, new custom requests, low stock, top products. Fix the mislabelled "Customers" card.
-- [ ] **6. neededBy date handling** - allow today and future dates by comparing calendar dates in Asia/Kolkata (not timestamps); store date-only. Add a test.
+- [x] **5. Analytics page** - today/7d/30d orders and revenue in ₹ (`formatPaise`), pending orders, new custom requests, low stock, top products. Fix the mislabelled "Customers" card.
+- [x] **6. neededBy date handling** - allow today and future dates by comparing calendar dates in Asia/Kolkata (not timestamps); store date-only. Add a test.
+
 

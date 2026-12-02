@@ -99,8 +99,8 @@ describe("custom requests", () => {
     expect((result as Record<string, unknown>).ownerNotes).toBeUndefined();
   });
 
-  it("rejects past neededBy dates", async () => {
-    const pastDate = new Date(Date.now() - 86400000);
+  it("rejects past neededBy dates by Asia/Kolkata calendar day", async () => {
+    const pastDate = new Date(Date.now() - 2 * 86400000);
     await expect(
       createCustomRequest({
         name: "Test Customer",
@@ -109,5 +109,25 @@ describe("custom requests", () => {
         neededBy: pastDate,
       }),
     ).rejects.toMatchObject({ status: 400 });
+  });
+
+  it("accepts today and stores neededBy as a date-only value", async () => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+    const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+    const todayStr = `${get("year")}-${get("month")}-${get("day")}`;
+
+    const result = await createCustomRequest({
+      name: "Test Customer",
+      phone: "9876543210",
+      description: "A handmade gift",
+      neededBy: new Date(`${todayStr}T12:30:00+05:30`),
+    });
+
+    expect(result.neededBy?.toISOString()).toBe(`${todayStr}T00:00:00.000Z`);
   });
 });

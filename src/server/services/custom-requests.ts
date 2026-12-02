@@ -61,13 +61,31 @@ export function serializePublicCustomRequest(request: LoadedCustomRequest) {
   };
 }
 
+function kolkataDateString(date: Date): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function normalizeNeededBy(value: Date): Date {
+  const dateStr = kolkataDateString(value);
+  const todayStr = kolkataDateString(new Date());
+  if (dateStr < todayStr) {
+    throw validationError("neededBy date cannot be in the past");
+  }
+  return new Date(`${dateStr}T00:00:00.000Z`);
+}
+
 export async function createCustomRequest(input: CreateCustomRequestInput) {
   const phone = normalisePhone(input.phone);
   if (!phone) throw validationError("Enter a valid phone number");
 
-  if (input.neededBy && new Date(input.neededBy) < new Date()) {
-    throw validationError("neededBy date must be in the future");
-  }
+  const neededBy = input.neededBy ? normalizeNeededBy(input.neededBy) : null;
 
   const imageUrls = input.imageUrls ?? [];
   if (imageUrls.some((url) => !isCloudinaryUrl(url))) {
@@ -93,7 +111,7 @@ export async function createCustomRequest(input: CreateCustomRequestInput) {
         colours: input.colours ?? null,
         budget: input.budgetPaise ?? null,
         budgetText: input.budgetText ?? null,
-        neededBy: input.neededBy ?? null,
+        neededBy,
         quantity: input.quantity ?? 1,
         description: input.description,
         images: {
