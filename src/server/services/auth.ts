@@ -22,15 +22,15 @@ function normalizePhone(raw: string): string {
   return phone;
 }
 
-function rateLimit(key: string, limit: number, windowMs: number): void {
-  if (!getRateLimiter().allow(key, limit, windowMs)) throw tooManyRequests();
+async function rateLimit(key: string, limit: number, windowMs: number): Promise<void> {
+  if (!(await getRateLimiter().allow(key, limit, windowMs))) throw tooManyRequests();
 }
 
 export async function sendOtp(rawPhone: string, ip: string): Promise<{ sent: true }> {
   const phone = normalizePhone(rawPhone);
 
-  rateLimit(`otp:send:phone:${phone}`, 3, 10 * 60 * 1000);
-  rateLimit(`otp:send:ip:${ip}`, 20, 10 * 60 * 1000);
+  await rateLimit(`otp:send:phone:${phone}`, 3, 10 * 60 * 1000);
+  await rateLimit(`otp:send:ip:${ip}`, 20, 10 * 60 * 1000);
 
   const code = generateOtpCode();
   await prisma.otpCode.create({
@@ -61,8 +61,8 @@ export async function verifyOtp(input: {
 }): Promise<{ user: ReturnType<typeof toPublicUser>; token: string }> {
   const phone = normalizePhone(input.phone);
 
-  rateLimit(`otp:verify:phone:${phone}`, 10, 10 * 60 * 1000);
-  rateLimit(`otp:verify:ip:${input.ip}`, 30, 10 * 60 * 1000);
+  await rateLimit(`otp:verify:phone:${phone}`, 10, 10 * 60 * 1000);
+  await rateLimit(`otp:verify:ip:${input.ip}`, 30, 10 * 60 * 1000);
 
   const outcome: VerifyOutcome = await prisma.$transaction(async (tx) => {
     const latest = await tx.otpCode.findFirst({
@@ -112,8 +112,8 @@ export async function loginAdmin(
 ): Promise<{ user: ReturnType<typeof toPublicUser>; token: string }> {
   const normalizedEmail = email.trim().toLowerCase();
 
-  rateLimit(`admin:login:ip:${ip}`, 10, 15 * 60 * 1000);
-  rateLimit(`admin:login:email:${normalizedEmail}`, 10, 15 * 60 * 1000);
+  await rateLimit(`admin:login:ip:${ip}`, 10, 15 * 60 * 1000);
+  await rateLimit(`admin:login:email:${normalizedEmail}`, 10, 15 * 60 * 1000);
 
   const admin = await prisma.user.findFirst({
     where: { email: normalizedEmail, role: "ADMIN" },
