@@ -47,7 +47,7 @@ committed and typecheck, lint, test and format checks pass.
 
 ## Phase 4 â€” Quality
 
-- [ ] 4.1 Playwright E2E: customer journey and admin status change
+- [ ] 4.1 Playwright E2E: customer journey and admin status change *(deferred)*
 - [ ] 4.2 Final pass + README update
 - [ ] 4.3 `docs/LAUNCH_CHECKLIST.md`
 

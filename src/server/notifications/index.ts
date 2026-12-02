@@ -36,5 +36,8 @@ export async function sendNotification(payload: {
 }
 
 export function notify(payload: Parameters<typeof sendNotification>[0]): void {
-  void sendNotification(payload);
+  const run = () => sendNotification(payload);
+  void import("next/server")
+    .then(({ after }) => after(run))
+    .catch(() => run());
 }

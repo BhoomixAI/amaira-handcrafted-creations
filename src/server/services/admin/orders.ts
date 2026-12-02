@@ -138,7 +138,10 @@ export async function recordRefund(orderNumber: string, actorId: string) {
   const order = await getOrderByNumber(orderNumber);
   if (!order.refundRequested) throw conflict("This order is not pending a refund");
 
-  const payment = order.payments[0];
+  const payment =
+    order.payments.find((p) => p.status === "PAID" && p.razorpayPaymentId) ??
+    order.payments.find((p) => p.status === "PAID") ??
+    order.payments[0];
   if (!payment) throw conflict("No payment record found for this order");
 
   // Idempotent: already refunded or refund in progress

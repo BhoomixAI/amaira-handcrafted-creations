@@ -16,7 +16,7 @@ export function notifyOrderPlaced(input: {
   });
   notify({
     phone: input.ownerPhone,
-    templateId: env.MSG91_TEMPLATE_ORDER_PLACED,
+    templateId: env.MSG91_TEMPLATE_OWNER_NEW_ORDER,
     variables: { order_number: input.orderNumber, total },
   });
 }

@@ -57,13 +57,32 @@ export function ReviewForm({ productId }: { productId: string }) {
         <strong>Write a review</strong>
         <label className="field">
           <span className="field__label">Rating</span>
-          <select className="field__input" value={rating} onChange={(e) => setRating(Number(e.target.value))}>
-            {[5, 4, 3, 2, 1].map((v) => <option key={v} value={v}>{v} star{v > 1 ? "s" : ""}</option>)}
+          <select
+            className="field__input"
+            value={rating}
+            onChange={(e) => setRating(Number(e.target.value))}
+          >
+            {[5, 4, 3, 2, 1].map((v) => (
+              <option key={v} value={v}>
+                {v} star{v > 1 ? "s" : ""}
+              </option>
+            ))}
           </select>
         </label>
-        <TextField label="Title (optional)" value={title} onChange={(e) => setTitle(e.target.value)} />
-        <TextAreaField label="Your review" required value={text} onChange={(e) => setText(e.target.value)} />
-        <Button type="submit" loading={busy}>Submit review</Button>
+        <TextField
+          label="Title (optional)"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <TextAreaField
+          label="Your review"
+          required
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <Button type="submit" loading={busy}>
+          Submit review
+        </Button>
       </form>
     </Card>
   );

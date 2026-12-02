@@ -110,14 +110,16 @@ Every `/api/admin/**` route calls `requireAdmin()` through `withAdmin()`. Custom
 
 ## Deployment
 
+See `docs/LAUNCH_CHECKLIST.md` for pre-launch placeholders, accounts, and manual tests.
+
 ### Vercel + Neon or Supabase
 
 1. Create a Postgres database on Neon or Supabase. Use the pooled URL for `DATABASE_URL` and the direct URL for `DIRECT_URL`.
-2. Add all environment variables to the Vercel project.
+2. Add all environment variables to the Vercel project, including MSG91 template IDs, Upstash, and `CRON_SECRET`.
 3. Keep the default build command `prisma generate && next build`.
 4. Apply migrations before the first release with `npx prisma migrate deploy --config prisma7.config.ts`.
-5. Seed demo data only once with `npx prisma db seed --config prisma7.config.ts`.
-6. Deploy the repository to Vercel.
+5. Seed demo data only once in non-production/staging as needed: `npx prisma db seed --config prisma7.config.ts`.
+6. Deploy the repository to Vercel and verify `/api/health` and cron execution.
 
 ### Razorpay
 

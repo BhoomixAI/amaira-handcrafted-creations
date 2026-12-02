@@ -56,7 +56,14 @@ function makeOrder(overrides: Record<string, unknown> = {}) {
     items: [],
     statusHistory: [],
     payments: [
-      { id: "p1", razorpayPaymentId: "pay_123", amount: 10000, refundId: null, refundStatus: null },
+      {
+        id: "p1",
+        razorpayPaymentId: "pay_123",
+        amount: 10000,
+        status: "PAID",
+        refundId: null,
+        refundStatus: null,
+      },
     ],
     ...overrides,
   };
@@ -98,6 +105,7 @@ describe("recordRefund", () => {
             id: "p1",
             razorpayPaymentId: "pay_123",
             amount: 10000,
+            status: "PAID",
             refundId: "rfnd_1",
             refundStatus: "PENDING",
           },
@@ -111,11 +119,75 @@ describe("recordRefund", () => {
     expect(result.refundStatus).toBe("PENDING");
   });
 
+  it("picks paid Razorpay payment when failed attempt exists", async () => {
+    const order = makeOrder({
+      payments: [
+        {
+          id: "p-failed",
+          razorpayPaymentId: "pay_old",
+          amount: 10000,
+          status: "FAILED",
+          refundId: null,
+          refundStatus: null,
+        },
+        {
+          id: "p-paid",
+          razorpayPaymentId: "pay_ok",
+          amount: 10000,
+          status: "PAID",
+          refundId: null,
+          refundStatus: null,
+        },
+      ],
+    });
+    const after = makeOrder({
+      payments: [
+        {
+          id: "p-failed",
+          razorpayPaymentId: "pay_old",
+          amount: 10000,
+          status: "FAILED",
+          refundId: null,
+          refundStatus: null,
+        },
+        {
+          id: "p-paid",
+          razorpayPaymentId: "pay_ok",
+          amount: 10000,
+          status: "PAID",
+          refundId: "rfnd_2",
+          refundStatus: "PENDING",
+        },
+      ],
+    });
+    mocks.getOrderByNumber.mockResolvedValueOnce(order).mockResolvedValueOnce(after);
+    mocks.createRazorpayRefund.mockResolvedValue({
+      id: "rfnd_2",
+      status: "pending",
+      amount: 10000,
+    });
+
+    await recordRefund("AHC-1001", "admin1");
+
+    expect(mocks.createRazorpayRefund).toHaveBeenCalledWith("pay_ok", 10000);
+    expect(mocks.tx.payment.update).toHaveBeenCalledWith({
+      where: { id: "p-paid" },
+      data: { refundId: "rfnd_2", refundStatus: "PENDING" },
+    });
+  });
+
   it("records COD refund manually", async () => {
     const order = makeOrder({
       paymentMethod: "COD",
       payments: [
-        { id: "p1", razorpayPaymentId: null, amount: 10000, refundId: null, refundStatus: null },
+        {
+          id: "p1",
+          razorpayPaymentId: null,
+          amount: 10000,
+          status: "PAID",
+          refundId: null,
+          refundStatus: null,
+        },
       ],
     });
     const after = makeOrder({
@@ -126,6 +198,7 @@ describe("recordRefund", () => {
           id: "p1",
           razorpayPaymentId: null,
           amount: 10000,
+          status: "PAID",
           refundId: null,
           refundStatus: "REFUNDED",
         },

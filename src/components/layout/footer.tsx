@@ -13,7 +13,8 @@ const helpLinks = [
   { href: "/track", label: "Track your order" },
   { href: "/shipping-policy", label: "Shipping & delivery" },
   { href: "/refund-policy", label: "Returns & cancellations" },
-  { href: "/shipping-policy", label: "Shipping policy" },
+  { href: "/privacy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms" },
   { href: "/contact", label: "Contact us" },
 ];
 

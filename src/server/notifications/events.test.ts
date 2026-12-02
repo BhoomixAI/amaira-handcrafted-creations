@@ -8,6 +8,7 @@ vi.mock("../env", () => ({
   getEnv: () => ({
     SMS_PROVIDER: "console",
     MSG91_TEMPLATE_ORDER_PLACED: "tpl-placed",
+    MSG91_TEMPLATE_OWNER_NEW_ORDER: "tpl-owner-order",
     MSG91_TEMPLATE_ORDER_STATUS: "tpl-status",
     MSG91_TEMPLATE_REFUND_PROCESSED: "tpl-refund",
     MSG91_TEMPLATE_CUSTOM_REQUEST_QUOTED: "tpl-quote",

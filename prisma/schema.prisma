@@ -84,6 +84,7 @@ model User {
   statusChanges  OrderStatusHistory[] @relation("StatusChangedBy")
   couponUsages   CouponUsage[]
   customRequests CustomRequest[]
+  reviews        Review[]
 }
 
 model Session {
@@ -493,13 +494,16 @@ model Review {
   text        String
   rating      Int
   productId   String?
+  userId      String?
   source      String?
   isPublished Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 
+  @@unique([productId, userId])
   @@index([isPublished, createdAt])
 }
 

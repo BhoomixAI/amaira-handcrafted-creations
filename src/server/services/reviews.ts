@@ -1,4 +1,5 @@
-﻿import { prisma } from "../db";
+﻿import { Prisma } from "@/generated/prisma/client";
+import { prisma } from "../db";
 import { conflict, notFound, validationError } from "../http/errors";
 
 export async function createCustomerReview(input: {
@@ -14,7 +15,10 @@ export async function createCustomerReview(input: {
   const text = input.text.trim();
   if (!text) throw validationError("Review text is required");
 
-  const product = await prisma.product.findUnique({ where: { id: input.productId }, select: { id: true, isActive: true } });
+  const product = await prisma.product.findUnique({
+    where: { id: input.productId },
+    select: { id: true, isActive: true },
+  });
   if (!product || !product.isActive) throw notFound("Product not found");
 
   const delivered = await prisma.orderItem.findFirst({
@@ -26,24 +30,36 @@ export async function createCustomerReview(input: {
   });
   if (!delivered) throw conflict("You can review this product after a delivered order");
 
-  const existing = await prisma.review.findFirst({ where: { productId: input.productId, userId: input.userId } });
+  const existing = await prisma.review.findFirst({
+    where: { productId: input.productId, userId: input.userId },
+  });
   if (existing) throw conflict("You have already reviewed this product");
 
-  const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { name: true, phone: true } });
-  const name = user?.name?.trim() || (user?.phone ? `Customer ${user.phone.slice(-4)}` : "Customer");
-
-  const review = await prisma.review.create({
-    data: {
-      productId: input.productId,
-      userId: input.userId,
-      name,
-      rating: input.rating,
-      title: input.title?.trim() || null,
-      text,
-      isPublished: false,
-    },
+  const user = await prisma.user.findUnique({
+    where: { id: input.userId },
+    select: { name: true, phone: true },
   });
-  return review;
+  const name =
+    user?.name?.trim() || (user?.phone ? `Customer ${user.phone.slice(-4)}` : "Customer");
+
+  try {
+    return await prisma.review.create({
+      data: {
+        productId: input.productId,
+        userId: input.userId,
+        name,
+        rating: input.rating,
+        title: input.title?.trim() || null,
+        text,
+        isPublished: false,
+      },
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      throw conflict("You have already reviewed this product");
+    }
+    throw error;
+  }
 }
 
 export async function getMyReviewEligibility(userId: string, productId: string) {
@@ -52,7 +68,15 @@ export async function getMyReviewEligibility(userId: string, productId: string) 
       where: { productId, order: { userId, status: "DELIVERED" } },
       select: { id: true },
     }),
-    prisma.review.findFirst({ where: { productId, userId }, select: { id: true, isPublished: true } }),
+    prisma.review.findFirst({
+      where: { productId, userId },
+      select: { id: true, isPublished: true },
+    }),
   ]);
-  return { canReview: Boolean(delivered) && !existing, hasReviewed: Boolean(existing), reviewId: existing?.id ?? null, isPublished: existing?.isPublished ?? false };
+  return {
+    canReview: Boolean(delivered) && !existing,
+    hasReviewed: Boolean(existing),
+    reviewId: existing?.id ?? null,
+    isPublished: existing?.isPublished ?? false,
+  };
 }
