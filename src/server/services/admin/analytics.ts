@@ -76,7 +76,9 @@ export async function getAnalytics() {
     })),
     topProducts: topSales.map((row) => ({
       productId: row.productId,
-      productName: row.productId ? (productNames.get(row.productId) ?? "Unknown product") : "Unknown",
+      productName: row.productId
+        ? (productNames.get(row.productId) ?? "Unknown product")
+        : "Unknown",
       unitsSold: row._sum.quantity ?? 0,
       revenuePaise: row._sum.lineTotal ?? 0,
     })),
