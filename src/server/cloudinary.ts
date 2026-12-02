@@ -30,7 +30,12 @@ export function buildCloudinarySignature(
   return createHash("sha1").update(`${toSign}${apiSecret}`).digest("hex");
 }
 
-export function createUploadSignature(rawFolder: string, rawPublicId?: string) {
+export function createUploadSignature(
+  rawFolder: string,
+  rawFormat?: string,
+  rawSize?: number,
+  rawPublicId?: string,
+) {
   if (!ALLOWED_FOLDERS.includes(rawFolder as UploadFolder)) {
     throw validationError("Invalid upload folder");
   }
@@ -39,9 +44,20 @@ export function createUploadSignature(rawFolder: string, rawPublicId?: string) {
   const suffix = rawPublicId?.trim() || randomUUID();
   if (!/^[a-zA-Z0-9/_-]{1,120}$/.test(suffix)) throw validationError("Invalid public ID");
 
+const format = rawFormat ?? "jpg";
+const allowedFormats = ["jpg", "png", "webp"];
+if (!allowedFormats.includes(format)) {
+    throw validationError("Invalid format. Allowed: jpg, png, webp");
+  }
+
+  const maxSize = rawSize ?? 5 * 1024 * 1024;
+  if (maxSize > 5 * 1024 * 1024) {
+    throw validationError("File size must not exceed 5MB");
+  }
+
   const publicId = `amaira/${folder}/${suffix}`;
   const timestamp = Math.floor(Date.now() / 1000);
-  const params = { folder: `amaira/${folder}`, public_id: publicId, timestamp };
+  const params = { folder: `amaira/${folder}`, public_id: publicId, timestamp, format };
   const signature = buildCloudinarySignature(params, config.apiSecret);
 
   return {
@@ -52,6 +68,8 @@ export function createUploadSignature(rawFolder: string, rawPublicId?: string) {
     publicId,
     signature,
     uploadUrl: `https://api.cloudinary.com/v1_1/${config.cloudName}/image/upload`,
+    format,
+    maxSize,
   };
 }
 

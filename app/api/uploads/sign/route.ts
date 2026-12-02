@@ -4,11 +4,13 @@ import { getSessionUser } from "@/server/auth/session";
 import { forbidden, tooManyRequests } from "@/server/http/errors";
 import { getClientIp } from "@/server/http/request";
 import { parseJson, withErrorHandling } from "@/server/http/route";
-import { createUploadSignature } from "@/server/cloudinary";
 import { getRateLimiter } from "@/server/rate-limit";
+import { createUploadSignature } from "@/server/cloudinary";
 
 const schema = z.object({
   folder: z.enum(["products", "custom-requests"]),
+  format: z.enum(["jpg", "png", "webp"]),
+  size: z.number().int().nonnegative().max(5 * 1024 * 1024),
   publicId: z.string().trim().min(1).max(120).optional(),
 });
 
@@ -26,6 +28,6 @@ export async function POST(request: NextRequest) {
       throw tooManyRequests();
     }
 
-    return createUploadSignature(body.folder, body.publicId);
+    return createUploadSignature(body.folder, body.format, body.size, body.publicId);
   });
 }

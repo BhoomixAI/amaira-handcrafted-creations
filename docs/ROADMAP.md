@@ -23,6 +23,10 @@ committed and typecheck, lint, test and format checks pass.
 - [x] 1.8 Order confirmation + track order
 - [x] 1.9 My account: profile, addresses CRUD, orders + detail, cancellation request
 - [ ] 1.10 Custom gift request with signed uploads + confirmation
+- [ ] 1.10b Remove hardcoded delivery text from cart and checkout. Show delivery fee, free-delivery threshold and serviceable pincodes from StoreSettings via the API, matching what the server actually charges.
+- [ ] 1.10c Remove hardcoded HAPPY10 from the home page. Either show an owner-chosen "featured coupon" from settings (hidden if none/expired) or remove the banner.
+- [ ] 1.11 Static pages and header/footer contact (phone, WhatsApp, email, Instagram), founder story and policies (shipping, returns, cancellation, privacy, terms) must read from StoreSettings, not hardcoded text. Add those fields to StoreSettings (migration), with placeholder defaults.
+- [ ] 2.6 (update) Admin Settings must let the owner edit all of the above (delivery, coupon, contact, story, policies).
 - [ ] 1.11 Static pages, 404/500, SEO metadata, sitemap, robots, Open Graph
 
 ## Phase 2 — Owner dashboard (`/admin`)

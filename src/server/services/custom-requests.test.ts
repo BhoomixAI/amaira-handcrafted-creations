@@ -36,7 +36,7 @@ beforeEach(() => {
     quantity: data.quantity,
     description: data.description,
     quotedPrice: null,
-    ownerNotes: null,
+    ownerNotes: data.ownerNotes ?? null,
     createdAt: new Date("2026-11-29T10:00:00Z"),
     updatedAt: new Date("2026-11-29T10:00:00Z"),
     images: [],
@@ -64,6 +64,30 @@ describe("custom requests", () => {
         phone: "9876543210",
         description: "A handmade gift for a birthday.",
         imageUrls: ["https://example.com/reference.jpg"],
+      }),
+    ).rejects.toMatchObject({ status: 400 });
+  });
+
+  it("ownerNotes is stripped from serialized public output", async () => {
+    const result = await createCustomRequest({
+      name: "Test Customer",
+      phone: "9876543210",
+      description: "A handmade gift",
+    });
+
+    // serializeCustomRequest no longer includes ownerNotes in public response
+    const hasOwnerNotes = "ownerNotes" in result;
+    expect(hasOwnerNotes).toBe(false);
+  });
+
+  it("rejects past neededBy dates", async () => {
+    const pastDate = new Date(Date.now() - 86400000);
+    await expect(
+      createCustomRequest({
+        name: "Test Customer",
+        phone: "9876543210",
+        description: "A handmade gift",
+        neededBy: pastDate,
       }),
     ).rejects.toMatchObject({ status: 400 });
   });

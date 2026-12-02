@@ -55,16 +55,20 @@ export function serializeCustomRequest(request: LoadedRequest) {
     quantity: request.quantity,
     description: request.description,
     quotedPricePaise: request.quotedPrice,
-    ownerNotes: request.ownerNotes,
     images: request.images.map((image) => ({ id: image.id, url: image.url })),
     createdAt: request.createdAt,
     updatedAt: request.updatedAt,
+    customerMessage: request.customerMessage,
   };
 }
 
 export async function createCustomRequest(input: CreateCustomRequestInput) {
   const phone = normalisePhone(input.phone);
   if (!phone) throw validationError("Enter a valid phone number");
+
+  if (input.neededBy && new Date(input.neededBy) < new Date()) {
+    throw validationError("neededBy date must be in the future");
+  }
 
   const imageUrls = input.imageUrls ?? [];
   if (imageUrls.some((url) => !isCloudinaryUrl(url))) {

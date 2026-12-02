@@ -330,6 +330,7 @@ model StoreSettings {
   shopEmail                     String?
   instagramUrl                  String?  @default("https://www.instagram.com/amairahandcraft_creation/")
   addressText                   String?
+  featuredCouponCode            String?  
   founderStory                  String?
   shippingPolicy                String?
   returnsPolicy                 String?
@@ -446,25 +447,26 @@ model WebhookEvent {
 }
 
 model CustomRequest {
-  id             String              @id @default(cuid())
-  requestNumber  String              @unique
-  userId         String?
-  name           String
-  phone          String
-  email          String?
-  occasion       String?
-  itemType       String?
-  colours        String?
-  budget         Int?
-  budgetText     String?
-  neededBy       DateTime?
-  quantity       Int                 @default(1)
-  description    String
-  status         CustomRequestStatus @default(NEW)
-  quotedPrice    Int?
-  ownerNotes     String?
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
+  id                String              @id @default(cuid())
+  requestNumber     String              @unique
+  userId            String?
+  name              String
+  phone             String
+  email             String?
+  occasion          String?
+  itemType          String?
+  colours           String?
+  budget            Int?
+  budgetText        String?
+  neededBy          DateTime?
+  quantity          Int                 @default(1)
+  description       String
+  status            CustomRequestStatus @default(NEW)
+  quotedPrice       Int?
+  ownerNotes        String?
+  customerMessage   String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
 
   user   User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
   images CustomRequestImage[]
