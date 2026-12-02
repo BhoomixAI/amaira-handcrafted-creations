@@ -44,9 +44,9 @@ export function createUploadSignature(
   const suffix = rawPublicId?.trim() || randomUUID();
   if (!/^[a-zA-Z0-9/_-]{1,120}$/.test(suffix)) throw validationError("Invalid public ID");
 
-const format = rawFormat ?? "jpg";
-const allowedFormats = ["jpg", "png", "webp"];
-if (!allowedFormats.includes(format)) {
+  const format = rawFormat ?? "jpg";
+  const allowedFormats = ["jpg", "png", "webp"];
+  if (!allowedFormats.includes(format)) {
     throw validationError("Invalid format. Allowed: jpg, png, webp");
   }
 

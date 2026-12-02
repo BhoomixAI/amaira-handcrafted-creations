@@ -10,7 +10,11 @@ import { createUploadSignature } from "@/server/cloudinary";
 const schema = z.object({
   folder: z.enum(["products", "custom-requests"]),
   format: z.enum(["jpg", "png", "webp"]),
-  size: z.number().int().nonnegative().max(5 * 1024 * 1024),
+  size: z
+    .number()
+    .int()
+    .nonnegative()
+    .max(5 * 1024 * 1024),
   publicId: z.string().trim().min(1).max(120).optional(),
 });
 

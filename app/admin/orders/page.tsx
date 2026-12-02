@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { useApi } from "@/lib/use-api";
 

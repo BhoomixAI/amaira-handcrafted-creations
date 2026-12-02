@@ -1,3 +1,5 @@
+"use client";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ButtonLink } from "@/components/ui";
@@ -12,9 +14,7 @@ export default function AdminLoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
@@ -78,7 +78,11 @@ export default function AdminLoginPage() {
             />
           </div>
 
-          <button type="submit" disabled={loading} className="w-full py-2 bg-indigo-600 text-white font-medium rounded-md">
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-2 bg-indigo-600 text-white font-medium rounded-md"
+          >
             {loading ? "Logging in..." : "Sign in"}
           </button>
         </form>

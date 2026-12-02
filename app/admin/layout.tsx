@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { useApi } from "@/lib/use-api";
 import { ButtonLink } from "@/components/ui";
@@ -59,15 +61,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         <div className="mt-2">
-          <ButtonLink href="/"
-            className="px-4 py-2 rounded-md border border-gray-300 text-sm"
-          >
+          <ButtonLink href="/" className="px-4 py-2 rounded-md border border-gray-300 text-sm">
             Back to store
           </ButtonLink>
-          <button
-            onClick={handleSignOut}
-            className="px-4 py-2 rounded-md text-sm text-red-600"
-          >
+          <button onClick={handleSignOut} className="px-4 py-2 rounded-md text-sm text-red-600">
             Sign Out
           </button>
         </div>
