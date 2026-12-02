@@ -16,6 +16,11 @@ const envSchema = z
     CLOUDINARY_API_KEY: z.string().optional(),
     CLOUDINARY_API_SECRET: z.string().optional(),
     SMS_PROVIDER: z.enum(["console", "msg91"]).default("console"),
+    DEMO_ALLOW_CONSOLE_SMS: z
+      .enum(["true", "false", "1", "0", ""])
+      .optional()
+      .default("false")
+      .transform((v) => v === "true" || v === "1"),
     MSG91_AUTH_KEY: z.string().optional(),
     MSG91_TEMPLATE_ID: z.string().optional(),
     MSG91_SENDER_ID: z.string().optional(),
@@ -49,7 +54,7 @@ const envSchema = z
         }
       }
 
-      if (values.SMS_PROVIDER === "console") {
+      if (values.SMS_PROVIDER === "console" && !values.DEMO_ALLOW_CONSOLE_SMS) {
         ctx.addIssue({
           code: "custom",
           path: ["SMS_PROVIDER"],
