@@ -197,6 +197,7 @@ CREATE TABLE "ProductEvent" (
     "userId" TEXT,
     "visitorId" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "dedupeKey" TEXT,
 
     CONSTRAINT "ProductEvent_pkey" PRIMARY KEY ("id")
 );
@@ -493,6 +494,9 @@ CREATE INDEX "WishlistItem_productId_idx" ON "WishlistItem"("productId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "WishlistItem_userId_productId_key" ON "WishlistItem"("userId", "productId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ProductEvent_productId_dedupeKey_key" ON "ProductEvent"("productId", "dedupeKey");
 
 -- CreateIndex
 CREATE INDEX "ProductEvent_productId_type_createdAt_idx" ON "ProductEvent"("productId", "type", "createdAt");
