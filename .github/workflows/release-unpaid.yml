@@ -1,0 +1,17 @@
+name: Release unpaid orders
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  release-unpaid:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.APP_URL != '' }}
+    steps:
+      - name: Call release-unpaid cron
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.APP_URL }}/api/cron/release-unpaid"
