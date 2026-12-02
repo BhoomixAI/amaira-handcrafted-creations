@@ -43,7 +43,7 @@ describe("environment validation", () => {
   });
 
   it("rejects console SMS in production unless demo flag set", () => {
-    process.env.NODE_ENV = "production";
+    (process.env as Record<string,string>).NODE_ENV = "production";
     process.env.SMS_PROVIDER = "console";
     process.env.DEMO_ALLOW_CONSOLE_SMS = "false";
     process.env.RAZORPAY_KEY_ID = "x";
