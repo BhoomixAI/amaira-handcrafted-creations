@@ -1,5 +1,6 @@
 import { prisma } from "../../db";
 import { conflict, validationError } from "../../http/errors";
+import { notifyOrderStatusChanged, notifyRefundProcessed } from "../../notifications/events";
 import { createRazorpayRefund } from "../../payments/razorpay";
 import {
   canTransitionOrderStatus,
@@ -57,7 +58,13 @@ export async function updateOrderStatus(
     await prisma.$transaction((tx) =>
       cancelOrder(tx, order.id, note ?? "Cancelled by owner", actorId),
     );
-    return serializeOrderForOwner(await getOrderByNumber(orderNumber));
+    const updated = await getOrderByNumber(orderNumber);
+    notifyOrderStatusChanged({
+      customerPhone: updated.guestPhone,
+      orderNumber: updated.orderNumber,
+      status: "CANCELLED",
+    });
+    return serializeOrderForOwner(updated);
   }
 
   if (!canTransitionOrderStatus(order.status, status)) {
@@ -77,7 +84,13 @@ export async function updateOrderStatus(
     });
   });
 
-  return serializeOrderForOwner(await getOrderByNumber(orderNumber));
+  const updated = await getOrderByNumber(orderNumber);
+  notifyOrderStatusChanged({
+    customerPhone: updated.guestPhone,
+    orderNumber: updated.orderNumber,
+    status,
+  });
+  return serializeOrderForOwner(updated);
 }
 
 export async function markCodPaid(orderNumber: string) {
@@ -189,7 +202,11 @@ export async function recordRefund(orderNumber: string, actorId: string) {
     });
   });
 
-  return serializeOrderForOwner(await getOrderByNumber(orderNumber));
+  const updated = await getOrderByNumber(orderNumber);
+  if (refundStatus === "REFUNDED") {
+    notifyRefundProcessed({ customerPhone: updated.guestPhone, orderNumber: updated.orderNumber });
+  }
+  return serializeOrderForOwner(updated);
 }
 
 export async function getAdminOrder(orderNumber: string) {

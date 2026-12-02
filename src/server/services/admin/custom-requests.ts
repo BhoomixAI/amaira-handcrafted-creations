@@ -1,5 +1,6 @@
 import { prisma } from "../../db";
 import { notFound, validationError } from "../../http/errors";
+import { notifyCustomRequestQuoted } from "../../notifications/events";
 import { CUSTOM_REQUEST_STATUS_LABELS, type LoadedCustomRequest } from "../custom-requests";
 
 function serializeAdminCustomRequest(request: LoadedCustomRequest) {
@@ -88,5 +89,12 @@ export async function updateCustomRequest(
     },
     include: { images: { orderBy: { createdAt: "asc" } } },
   });
+  if (updated.status === "QUOTED") {
+    notifyCustomRequestQuoted({
+      customerPhone: updated.phone,
+      requestNumber: updated.requestNumber,
+      quotedPricePaise: updated.quotedPrice,
+    });
+  }
   return serializeAdminCustomRequest(updated);
 }

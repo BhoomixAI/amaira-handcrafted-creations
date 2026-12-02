@@ -5,6 +5,7 @@ import { createRazorpayOrder } from "../payments/razorpay";
 import { calculatePricing, canUsePorterSameDay } from "../pricing";
 import { normalisePhone } from "../validation";
 import { prisma } from "../db";
+import { notifyOrderPlaced, notifyRefundProcessed } from "../notifications/events";
 import { resolveCartCoupon } from "./coupons";
 import { getStoreSettings } from "./settings";
 
@@ -307,7 +308,13 @@ export async function createOrder(input: CheckoutInput): Promise<{
     }
 
     await tx.cart.delete({ where: { id: cart.id } });
-    return { orderId: order.id, orderNumber, total: pricing.totalPaise, clamped };
+    return {
+      orderId: order.id,
+      orderNumber,
+      total: pricing.totalPaise,
+      clamped,
+      ownerPhone: settings.shopPhone,
+    };
   });
 
   let payment:
@@ -331,6 +338,12 @@ export async function createOrder(input: CheckoutInput): Promise<{
   }
 
   const order = await getOrderByNumber(outcome.orderNumber);
+  notifyOrderPlaced({
+    customerPhone: phone,
+    ownerPhone: outcome.ownerPhone,
+    orderNumber: outcome.orderNumber,
+    totalPaise: outcome.total,
+  });
   return { order: serializeOrder(order), payment, clamped: outcome.clamped };
 }
 
@@ -466,6 +479,7 @@ export async function markRefundProcessed(input: {
 }): Promise<void> {
   const payment = await prisma.payment.findFirst({
     where: { razorpayPaymentId: input.razorpayPaymentId },
+    include: { order: { select: { orderNumber: true, guestPhone: true } } },
   });
   if (!payment) return;
 
@@ -485,6 +499,11 @@ export async function markRefundProcessed(input: {
         note: `Razorpay refund processed (${input.refundId})`,
       },
     });
+  });
+
+  notifyRefundProcessed({
+    customerPhone: payment.order.guestPhone,
+    orderNumber: payment.order.orderNumber,
   });
 }
 

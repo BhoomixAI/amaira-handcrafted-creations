@@ -21,6 +21,10 @@ const envSchema = z
     MSG91_SENDER_ID: z.string().optional(),
     UPSTASH_REDIS_REST_URL: z.string().url().optional(),
     UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+    MSG91_TEMPLATE_ORDER_PLACED: z.string().optional(),
+    MSG91_TEMPLATE_ORDER_STATUS: z.string().optional(),
+    MSG91_TEMPLATE_REFUND_PROCESSED: z.string().optional(),
+    MSG91_TEMPLATE_CUSTOM_REQUEST_QUOTED: z.string().optional(),
     CRON_SECRET: z.string().min(16),
   })
   .superRefine((values, ctx) => {
