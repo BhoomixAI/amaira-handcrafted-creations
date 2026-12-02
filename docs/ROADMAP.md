@@ -22,21 +22,21 @@ committed and typecheck, lint, test and format checks pass.
 - [x] 1.7 Checkout: address, delivery, coupon, summary, Razorpay + COD
 - [x] 1.8 Order confirmation + track order
 - [x] 1.9 My account: profile, addresses CRUD, orders + detail, cancellation request
-- [ ] 1.10 Custom gift request with signed uploads + confirmation
+- [x] 1.10 Custom gift request with signed uploads + confirmation
 - [ ] 1.10b Remove hardcoded delivery text from cart and checkout. Show delivery fee, free-delivery threshold and serviceable pincodes from StoreSettings via the API, matching what the server actually charges.
-- [ ] 1.10c Remove hardcoded HAPPY10 from the home page. Either show an owner-chosen "featured coupon" from settings (hidden if none/expired) or remove the banner.
-- [ ] 1.11 Static pages and header/footer contact (phone, WhatsApp, email, Instagram), founder story and policies (shipping, returns, cancellation, privacy, terms) must read from StoreSettings, not hardcoded text. Add those fields to StoreSettings (migration), with placeholder defaults.
-- [ ] 2.6 (update) Admin Settings must let the owner edit all of the above (delivery, coupon, contact, story, policies).
-- [ ] 1.11 Static pages, 404/500, SEO metadata, sitemap, robots, Open Graph
+- [x] 1.10c Remove hardcoded HAPPY10 from the home page. Show owner-chosen featured coupon from settings (hidden if missing/inactive/expired).
+- [x] 1.11 Static pages and header/footer contact, founder story and policies read from StoreSettings (placeholder text if empty); pages moved into `(store)`, `/refund-policy` added.
+- [x] 1.11a Admin Settings lets owner edit delivery, featured coupon, contact, story, policies.
+- [ ] 1.12 404/500 pages, SEO metadata, Open Graph images; sitemap/robots exist.
 
 ## Phase 2 — Owner dashboard (`/admin`)
 
-- [ ] 2.1 Admin login + protected layout (sidebar, mobile)
-- [ ] 2.2 Overview/analytics
-- [ ] 2.3 Orders list (filters/search) + detail actions
-- [ ] 2.4 Products (CRUD, images, variants, stock) + categories CRUD
-- [ ] 2.5 Custom requests list + detail
-- [ ] 2.6 Coupons, reviews, customers, settings
+- [x] 2.1 Admin login + protected layout (sidebar, mobile)
+- [x] 2.2 Overview/analytics (today/7d/30d orders+revenue, pending, new custom requests, low stock, top products)
+- [x] 2.3 Orders list (filters/search) + detail actions
+- [x] 2.4 Products (CRUD, images, variants, stock) + categories CRUD
+- [x] 2.5 Custom requests list + detail
+- [x] 2.6 Coupons, reviews, customers, settings
 
 ## Phase 3 — Backend refinements
 
