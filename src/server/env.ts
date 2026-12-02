@@ -27,6 +27,7 @@ const envSchema = z
     MSG91_SENDER_ID: z.string().optional(),
     MESSAGECENTRAL_CUSTOMER_ID: z.string().optional(),
     MESSAGECENTRAL_AUTH_KEY: z.string().optional(),
+    MESSAGECENTRAL_AUTH_TOKEN: z.string().optional(),
     UPSTASH_REDIS_REST_URL: z.string().url().optional(),
     UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
     MSG91_TEMPLATE_ORDER_PLACED: z.string().optional(),
@@ -78,7 +79,7 @@ const envSchema = z
       }
 
       if (values.OTP_PROVIDER === "messagecentral") {
-        for (const key of ["MESSAGECENTRAL_CUSTOMER_ID", "MESSAGECENTRAL_AUTH_KEY"] as const) {
+        for (const key of ["MESSAGECENTRAL_CUSTOMER_ID", "MESSAGECENTRAL_AUTH_TOKEN"] as const) {
           if (!values[key]) {
             ctx.addIssue({
               code: "custom",
