@@ -43,7 +43,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <ButtonLink href="/" className="px-4 py-2 rounded-md border border-gray-300 text-sm">
             Back to store
           </ButtonLink>
-          <button onClick={async () => await fetch("/api/auth/logout", { method: "POST" })} className="px-4 py-2 rounded-md text-sm text-red-600">
+          <button
+            onClick={async () => await fetch("/api/auth/logout", { method: "POST" })}
+            className="px-4 py-2 rounded-md text-sm text-red-600"
+          >
             Sign Out
           </button>
         </div>

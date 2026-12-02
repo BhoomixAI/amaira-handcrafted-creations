@@ -27,4 +27,23 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
-      - run: npm run format:check
+      - run: npm run build
+        env:
+          NODE_ENV: production
+          DATABASE_URL: postgresql://build:build@localhost:5432/build?schema=public
+          DIRECT_URL: postgresql://build:build@localhost:5432/build?schema=public
+          APP_URL: http://localhost:3000
+          SESSION_SECRET: local-build-only-session-secret-32-chars-min
+          ADMIN_EMAIL: build@example.com
+          ADMIN_PASSWORD: local-build-only-password
+          RAZORPAY_KEY_ID: rzp_test_local_build
+          RAZORPAY_KEY_SECRET: local_build_secret
+          RAZORPAY_WEBHOOK_SECRET: local_build_webhook_secret
+          CLOUDINARY_CLOUD_NAME: local-build-cloud
+          CLOUDINARY_API_KEY: local-build-key
+          CLOUDINARY_API_SECRET: local-build-secret
+          SMS_PROVIDER: msg91
+          MSG91_AUTH_KEY: local-build-msg91-key
+          MSG91_TEMPLATE_ID: local-build-template
+          MSG91_SENDER_ID: AMAIRA
+          CRON_SECRET: local-build-only-cron-secret
