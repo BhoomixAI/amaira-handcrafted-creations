@@ -105,6 +105,7 @@ model OtpCode {
   id         String    @id @default(cuid())
   phone      String
   codeHash   String
+  providerId String?
   expiresAt  DateTime
   attempts   Int       @default(0)
   consumedAt DateTime?

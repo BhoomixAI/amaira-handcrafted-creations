@@ -43,7 +43,7 @@ describe("environment validation", () => {
   });
 
   it("rejects console SMS in production unless demo flag set", () => {
-    (process.env as Record<string,string>).NODE_ENV = "production";
+    (process.env as Record<string, string>).NODE_ENV = "production";
     process.env.SMS_PROVIDER = "console";
     process.env.DEMO_ALLOW_CONSOLE_SMS = "false";
     process.env.RAZORPAY_KEY_ID = "x";
@@ -58,5 +58,25 @@ describe("environment validation", () => {
     process.env.DEMO_ALLOW_CONSOLE_SMS = "true";
     resetEnvCache();
     expect(getEnv().SMS_PROVIDER).toBe("console");
+  });
+
+  it("allows messagecentral OTP in production without MSG91/demo flag", () => {
+    (process.env as Record<string, string>).NODE_ENV = "production";
+    process.env.SMS_PROVIDER = "msg91";
+    process.env.OTP_PROVIDER = "messagecentral";
+    process.env.MSG91_AUTH_KEY = "x";
+    process.env.MSG91_TEMPLATE_ID = "x";
+    process.env.MSG91_SENDER_ID = "x";
+    process.env.MESSAGECENTRAL_CUSTOMER_ID = "c";
+    process.env.MESSAGECENTRAL_AUTH_KEY = "k";
+    process.env.RAZORPAY_KEY_ID = "x";
+    process.env.RAZORPAY_KEY_SECRET = "x";
+    process.env.RAZORPAY_WEBHOOK_SECRET = "x";
+    process.env.CLOUDINARY_CLOUD_NAME = "x";
+    process.env.CLOUDINARY_API_KEY = "x";
+    process.env.CLOUDINARY_API_SECRET = "x";
+    process.env.DEMO_ALLOW_CONSOLE_SMS = "false";
+    resetEnvCache();
+    expect(getEnv().OTP_PROVIDER).toBe("messagecentral");
   });
 });

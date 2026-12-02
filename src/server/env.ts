@@ -16,6 +16,7 @@ const envSchema = z
     CLOUDINARY_API_KEY: z.string().optional(),
     CLOUDINARY_API_SECRET: z.string().optional(),
     SMS_PROVIDER: z.enum(["console", "msg91"]).default("console"),
+    OTP_PROVIDER: z.enum(["console", "msg91", "messagecentral"]).default("console"),
     DEMO_ALLOW_CONSOLE_SMS: z
       .enum(["true", "false", "1", "0", ""])
       .optional()
@@ -24,6 +25,8 @@ const envSchema = z
     MSG91_AUTH_KEY: z.string().optional(),
     MSG91_TEMPLATE_ID: z.string().optional(),
     MSG91_SENDER_ID: z.string().optional(),
+    MESSAGECENTRAL_CUSTOMER_ID: z.string().optional(),
+    MESSAGECENTRAL_AUTH_KEY: z.string().optional(),
     UPSTASH_REDIS_REST_URL: z.string().url().optional(),
     UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
     MSG91_TEMPLATE_ORDER_PLACED: z.string().optional(),
@@ -69,6 +72,18 @@ const envSchema = z
               code: "custom",
               path: [key],
               message: `${key} is required in production when SMS_PROVIDER=msg91`,
+            });
+          }
+        }
+      }
+
+      if (values.OTP_PROVIDER === "messagecentral") {
+        for (const key of ["MESSAGECENTRAL_CUSTOMER_ID", "MESSAGECENTRAL_AUTH_KEY"] as const) {
+          if (!values[key]) {
+            ctx.addIssue({
+              code: "custom",
+              path: [key],
+              message: `${key} is required when OTP_PROVIDER=messagecentral`,
             });
           }
         }

@@ -33,16 +33,16 @@ export async function sendOtp(rawPhone: string, ip: string): Promise<{ sent: tru
   await rateLimit(`otp:send:ip:${ip}`, 20, 10 * 60 * 1000);
 
   const code = generateOtpCode();
-  await prisma.otpCode.create({
-    data: {
-      phone,
-      codeHash: hashOtp(phone, code),
-      expiresAt: new Date(Date.now() + OTP_TTL_MS),
-    },
-  });
-
   try {
-    await getOtpProvider().send(phone, code);
+    const sent = await getOtpProvider().send(phone, code);
+    await prisma.otpCode.create({
+      data: {
+        phone,
+        codeHash: hashOtp(phone, code),
+        providerId: sent && "providerId" in sent ? (sent.providerId ?? null) : null,
+        expiresAt: new Date(Date.now() + OTP_TTL_MS),
+      },
+    });
   } catch {
     throw internalError("Could not send OTP. Please try again");
   }
@@ -79,7 +79,11 @@ export async function verifyOtp(input: {
       return { ok: false, error: "Invalid or expired OTP" };
     }
 
-    if (!constantTimeEqual(latest.codeHash, hashOtp(phone, input.code))) {
+    const provider = getOtpProvider();
+    const valid = provider.verify
+      ? await provider.verify({ phone, code: input.code, providerId: latest.providerId })
+      : constantTimeEqual(latest.codeHash, hashOtp(phone, input.code));
+    if (!valid) {
       await tx.otpCode.update({
         where: { id: latest.id },
         data: { attempts: { increment: 1 } },

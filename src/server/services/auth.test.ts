@@ -15,6 +15,7 @@ const otpProvider = {
   send: vi.fn(async (...args: [string, string]) => {
     void args;
   }),
+  verify: undefined as undefined | ((input: { phone: string; code: string; providerId?: string | null }) => Promise<boolean>),
 };
 
 vi.mock("../auth/otp", () => ({ getOtpProvider: vi.fn(() => otpProvider) }));
@@ -56,6 +57,7 @@ let otpRecord: OtpRecord;
 
 beforeEach(() => {
   vi.clearAllMocks();
+  otpProvider.verify = undefined;
   resetRateLimiterForTests();
   otpRecord = {
     id: "otp-1",
