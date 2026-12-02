@@ -43,6 +43,8 @@ type Order = {
   totalPaise: number;
   couponCode: string | null;
   refundRequested: boolean;
+  refundId?: string | null;
+  refundStatus?: string | null;
   cancelRequestedAt: string | null;
   placedAt: string;
   items: OrderItem[];
@@ -193,6 +195,23 @@ export default function OrdersDetailPage() {
                 {order.paymentStatus}
               </Badge>
             </p>
+            {order.refundStatus ? (
+              <p className={styles.text}>
+                Refund:{" "}
+                <Badge
+                  tone={
+                    order.refundStatus === "REFUNDED"
+                      ? "green"
+                      : order.refundStatus === "FAILED"
+                        ? "red"
+                        : "amber"
+                  }
+                >
+                  {order.refundStatus}
+                </Badge>
+                {order.refundId ? ` (${order.refundId})` : ""}
+              </p>
+            ) : null}
             <p className={styles.text}>Placed: {new Date(order.placedAt).toLocaleString()}</p>
             <p className={styles.text}>Total: ₹{paiseToRupees(order.totalPaise)}</p>
             <p className={styles.text}>Subtotal: ₹{paiseToRupees(order.subtotalPaise)}</p>

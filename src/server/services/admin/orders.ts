@@ -1,5 +1,6 @@
 import { prisma } from "../../db";
 import { conflict, validationError } from "../../http/errors";
+import { createRazorpayRefund } from "../../payments/razorpay";
 import {
   canTransitionOrderStatus,
   cancelOrder,
@@ -122,33 +123,72 @@ export async function declineCancellation(orderNumber: string, actorId: string, 
 
 export async function recordRefund(orderNumber: string, actorId: string) {
   const order = await getOrderByNumber(orderNumber);
-  if (
-    order.paymentMethod !== "RAZORPAY" ||
-    order.paymentStatus !== "PAID" ||
-    !order.refundRequested
-  ) {
-    throw conflict("This order is not pending a refund");
+  if (!order.refundRequested) throw conflict("This order is not pending a refund");
+
+  const payment = order.payments[0];
+  if (!payment) throw conflict("No payment record found for this order");
+
+  // Idempotent: already refunded or refund in progress
+  if (payment.refundStatus === "REFUNDED" || order.paymentStatus === "REFUNDED") {
+    return serializeOrderForOwner(await getOrderByNumber(orderNumber));
+  }
+  if (payment.refundStatus === "PENDING" && payment.refundId) {
+    return serializeOrderForOwner(await getOrderByNumber(orderNumber));
   }
 
+  // COD: manual refund recording
+  if (order.paymentMethod === "COD") {
+    if (order.paymentStatus !== "PAID") throw conflict("COD order is not paid");
+    await prisma.$transaction(async (tx) => {
+      await tx.order.update({ where: { id: order.id }, data: { paymentStatus: "REFUNDED" } });
+      await tx.payment.updateMany({
+        where: { orderId: order.id },
+        data: { refundStatus: "REFUNDED" },
+      });
+      await tx.orderStatusHistory.create({
+        data: {
+          orderId: order.id,
+          fromStatus: order.status as never,
+          toStatus: order.status as never,
+          changedBy: actorId,
+          note: "COD refund recorded by owner",
+        },
+      });
+    });
+    return serializeOrderForOwner(await getOrderByNumber(orderNumber));
+  }
+
+  // Razorpay: call Refunds API
+  if (order.paymentMethod !== "RAZORPAY" || order.paymentStatus !== "PAID") {
+    throw conflict("This order is not eligible for a Razorpay refund");
+  }
+  if (!payment.razorpayPaymentId) throw conflict("Missing Razorpay payment ID");
+
+  const refund = await createRazorpayRefund(payment.razorpayPaymentId, payment.amount);
+  const refundStatus = refund.status === "processed" ? "REFUNDED" : "PENDING";
+
   await prisma.$transaction(async (tx) => {
-    await tx.order.update({
-      where: { id: order.id },
-      data: { paymentStatus: "REFUNDED" },
+    await tx.payment.update({
+      where: { id: payment.id },
+      data: { refundId: refund.id, refundStatus },
     });
-    await tx.payment.updateMany({
-      where: { orderId: order.id },
-      data: { refundStatus: "REFUNDED" },
-    });
+    if (refundStatus === "REFUNDED") {
+      await tx.order.update({ where: { id: order.id }, data: { paymentStatus: "REFUNDED" } });
+    }
     await tx.orderStatusHistory.create({
       data: {
         orderId: order.id,
         fromStatus: order.status as never,
         toStatus: order.status as never,
         changedBy: actorId,
-        note: "Refund recorded by owner",
+        note:
+          refundStatus === "REFUNDED"
+            ? `Razorpay refund processed (${refund.id})`
+            : `Razorpay refund initiated (${refund.id})`,
       },
     });
   });
+
   return serializeOrderForOwner(await getOrderByNumber(orderNumber));
 }
 

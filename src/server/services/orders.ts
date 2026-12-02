@@ -117,8 +117,11 @@ export function serializeOrder(order: LoadedOrder) {
 }
 
 export function serializeOrderForOwner(order: LoadedOrder) {
+  const latestPayment = order.payments[0];
   return {
     ...serializeOrder(order),
+    refundId: latestPayment?.refundId ?? null,
+    refundStatus: latestPayment?.refundStatus ?? null,
     customer: {
       name: order.guestName,
       phone: order.guestPhone,
@@ -452,6 +455,64 @@ export async function markPaymentFailed(razorpayOrderId: string, rawEvent?: Pris
     await tx.order.update({
       where: { id: payment.orderId },
       data: { paymentStatus: "FAILED" },
+    });
+  });
+}
+
+export async function markRefundProcessed(input: {
+  razorpayPaymentId: string;
+  refundId: string;
+  rawEvent?: Prisma.InputJsonValue;
+}): Promise<void> {
+  const payment = await prisma.payment.findFirst({
+    where: { razorpayPaymentId: input.razorpayPaymentId },
+  });
+  if (!payment) return;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.payment.update({
+      where: { id: payment.id },
+      data: { refundId: input.refundId, refundStatus: "REFUNDED", rawWebhookEvent: input.rawEvent },
+    });
+    await tx.order.update({
+      where: { id: payment.orderId },
+      data: { paymentStatus: "REFUNDED" },
+    });
+    await tx.orderStatusHistory.create({
+      data: {
+        orderId: payment.orderId,
+        toStatus: "CANCELLED",
+        note: `Razorpay refund processed (${input.refundId})`,
+      },
+    });
+  });
+}
+
+export async function markRefundFailed(input: {
+  razorpayPaymentId: string;
+  refundId?: string;
+  rawEvent?: Prisma.InputJsonValue;
+}): Promise<void> {
+  const payment = await prisma.payment.findFirst({
+    where: { razorpayPaymentId: input.razorpayPaymentId },
+  });
+  if (!payment) return;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.payment.update({
+      where: { id: payment.id },
+      data: {
+        refundId: input.refundId ?? payment.refundId,
+        refundStatus: "FAILED",
+        rawWebhookEvent: input.rawEvent,
+      },
+    });
+    await tx.orderStatusHistory.create({
+      data: {
+        orderId: payment.orderId,
+        toStatus: "CANCELLED",
+        note: `Razorpay refund failed${input.refundId ? ` (${input.refundId})` : ""}`,
+      },
     });
   });
 }

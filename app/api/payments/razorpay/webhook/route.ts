@@ -8,6 +8,8 @@ import { prisma } from "@/server/db";
 import {
   markPaymentFailed,
   markPaymentPaid,
+  markRefundFailed,
+  markRefundProcessed,
   requireRazorpayConfigured,
 } from "@/server/services/orders";
 
@@ -16,6 +18,7 @@ type WebhookBody = {
   payload?: {
     payment?: { entity?: { id?: string; order_id?: string } };
     order?: { entity?: { id?: string } };
+    refund?: { entity?: { id?: string; payment_id?: string; status?: string } };
   };
 };
 
@@ -54,8 +57,9 @@ export async function POST(request: NextRequest) {
 
     const paymentEntity = event.payload?.payment?.entity;
     const orderEntity = event.payload?.order?.entity;
+    const refundEntity = event.payload?.refund?.entity;
     const razorpayOrderId = paymentEntity?.order_id ?? orderEntity?.id;
-    const razorpayPaymentId = paymentEntity?.id;
+    const razorpayPaymentId = paymentEntity?.id ?? refundEntity?.payment_id;
 
     if (
       (event.event === "payment.captured" || event.event === "order.paid") &&
@@ -65,6 +69,18 @@ export async function POST(request: NextRequest) {
       await markPaymentPaid({ razorpayOrderId, razorpayPaymentId, rawEvent: payload });
     } else if (event.event === "payment.failed" && razorpayOrderId) {
       await markPaymentFailed(razorpayOrderId, payload);
+    } else if (event.event === "refund.processed" && razorpayPaymentId && refundEntity?.id) {
+      await markRefundProcessed({
+        razorpayPaymentId,
+        refundId: refundEntity.id,
+        rawEvent: payload,
+      });
+    } else if (event.event === "refund.failed" && razorpayPaymentId) {
+      await markRefundFailed({
+        razorpayPaymentId,
+        refundId: refundEntity?.id,
+        rawEvent: payload,
+      });
     }
 
     return { received: true };
