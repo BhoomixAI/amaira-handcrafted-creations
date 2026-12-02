@@ -12,13 +12,14 @@ vi.mock("../../env", async (importOriginal) => {
   };
 });
 
-import { messageCentralOtpProvider } from "./messagecentral-provider";
+import { messageCentralOtpProvider, resetMessageCentralTokenCache } from "./messagecentral-provider";
 
 const originalFetch = global.fetch;
 
 afterEach(() => {
   global.fetch = originalFetch;
   resetEnvCache();
+  resetMessageCentralTokenCache();
   vi.restoreAllMocks();
 });
 
@@ -54,5 +55,20 @@ describe("messageCentralOtpProvider", () => {
     });
 
     expect(ok).toBe(true);
+  });
+
+  it("surfaces Message Central error details without secrets", async () => {
+    global.fetch = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "auth-token" }) })
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 400,
+        json: async () => ({ responseCode: 511, message: "INVALID_COUNTRY_CODE" }),
+      }) as unknown as typeof fetch;
+
+    await expect(messageCentralOtpProvider.send("9876543210", "123456")).rejects.toThrow(
+      "Message Central send failed (status=400 responseCode=511 message=INVALID_COUNTRY_CODE)",
+    );
   });
 });

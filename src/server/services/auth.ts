@@ -43,7 +43,9 @@ export async function sendOtp(rawPhone: string, ip: string): Promise<{ sent: tru
         expiresAt: new Date(Date.now() + OTP_TTL_MS),
       },
     });
-  } catch {
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "unknown_error";
+    console.error("[otp/send]", { provider: getOtpProvider().name, detail });
     throw internalError("Could not send OTP. Please try again");
   }
 
