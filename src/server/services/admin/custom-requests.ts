@@ -1,6 +1,35 @@
 import { prisma } from "../../db";
 import { notFound, validationError } from "../../http/errors";
-import { CUSTOM_REQUEST_STATUS_LABELS, serializeCustomRequest } from "../custom-requests";
+import {
+  CUSTOM_REQUEST_STATUS_LABELS,
+  type LoadedCustomRequest,
+} from "../custom-requests";
+
+function serializeAdminCustomRequest(request: LoadedCustomRequest) {
+  return {
+    id: request.id,
+    requestNumber: request.requestNumber,
+    status: request.status,
+    statusLabel: CUSTOM_REQUEST_STATUS_LABELS[request.status] ?? request.status,
+    name: request.name,
+    phone: request.phone,
+    email: request.email,
+    occasion: request.occasion,
+    itemType: request.itemType,
+    colours: request.colours,
+    budgetPaise: request.budget,
+    budgetText: request.budgetText,
+    neededBy: request.neededBy,
+    quantity: request.quantity,
+    description: request.description,
+    quotedPricePaise: request.quotedPrice,
+    ownerNotes: request.ownerNotes,
+    images: request.images.map((image) => ({ id: image.id, url: image.url })),
+    createdAt: request.createdAt,
+    updatedAt: request.updatedAt,
+    customerMessage: request.customerMessage,
+  };
+}
 
 export async function listCustomRequests(
   page: number,
@@ -31,7 +60,7 @@ export async function listCustomRequests(
     prisma.customRequest.count({ where }),
   ]);
 
-  return { requests: requests.map(serializeCustomRequest), total };
+  return { requests: requests.map(serializeAdminCustomRequest), total };
 }
 
 export async function getAdminCustomRequest(requestNumber: string) {
@@ -40,7 +69,7 @@ export async function getAdminCustomRequest(requestNumber: string) {
     include: { images: { orderBy: { createdAt: "asc" } } },
   });
   if (!request) throw notFound("Custom request not found");
-  return serializeCustomRequest(request);
+  return serializeAdminCustomRequest(request);
 }
 
 export async function updateCustomRequest(
@@ -62,5 +91,5 @@ export async function updateCustomRequest(
     },
     include: { images: { orderBy: { createdAt: "asc" } } },
   });
-  return serializeCustomRequest(updated);
+  return serializeAdminCustomRequest(updated);
 }

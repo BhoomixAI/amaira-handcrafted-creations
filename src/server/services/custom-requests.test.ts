@@ -4,13 +4,13 @@ vi.mock("../db", () => {
   const prisma = {
     $transaction: vi.fn(async (callback: (tx: unknown) => unknown) => callback(prisma)),
     customRequestNumberSequence: { update: vi.fn() },
-    customRequest: { create: vi.fn() },
+    customRequest: { create: vi.fn(), findUnique: vi.fn() },
   };
   return { prisma };
 });
 
 import { prisma } from "../db";
-import { createCustomRequest } from "./custom-requests";
+import { createCustomRequest, getTrackableRequest } from "./custom-requests";
 
 const sequenceUpdate = prisma.customRequestNumberSequence.update as unknown as ReturnType<
   typeof vi.fn
@@ -68,16 +68,35 @@ describe("custom requests", () => {
     ).rejects.toMatchObject({ status: 400 });
   });
 
-  it("ownerNotes is stripped from serialized public output", async () => {
-    const result = await createCustomRequest({
+  it("does not expose ownerNotes from the public tracking lookup", async () => {
+    const findUnique = prisma.customRequest.findUnique as unknown as ReturnType<typeof vi.fn>;
+    findUnique.mockResolvedValue({
+      id: "request-1",
+      requestNumber: "CR-08",
+      status: "QUOTED",
       name: "Test Customer",
       phone: "9876543210",
+      email: null,
+      occasion: null,
+      itemType: null,
+      colours: null,
+      budget: null,
+      budgetText: null,
+      neededBy: null,
+      quantity: 1,
       description: "A handmade gift",
+      quotedPrice: 45000,
+      ownerNotes: "Private owner note",
+      customerMessage: null,
+      createdAt: new Date("2026-11-29T10:00:00Z"),
+      updatedAt: new Date("2026-11-29T10:00:00Z"),
+      images: [],
     });
 
-    // serializeCustomRequest no longer includes ownerNotes in public response
-    const hasOwnerNotes = "ownerNotes" in result;
-    expect(hasOwnerNotes).toBe(false);
+    const result = await getTrackableRequest("CR-08", "9876543210");
+
+    expect("ownerNotes" in result).toBe(false);
+    expect((result as Record<string, unknown>).ownerNotes).toBeUndefined();
   });
 
   it("rejects past neededBy dates", async () => {

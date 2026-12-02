@@ -15,7 +15,6 @@ type TrackedRequest = {
   itemType: string | null;
   description: string;
   quotedPricePaise: number | null;
-  ownerNotes: string | null;
   images: Array<{ id: string; url: string }>;
 };
 
@@ -107,7 +106,6 @@ export default function CustomTrackPage() {
             {request.quotedPricePaise !== null && (
               <p className="mt-2">Quote: ₹{(request.quotedPricePaise / 100).toFixed(2)}</p>
             )}
-            {request.ownerNotes && <p className="mt-2">Note: {request.ownerNotes}</p>}
             {request.images.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {request.images.map((image) => (

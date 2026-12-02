@@ -35,9 +35,9 @@ async function loadRequestByNumber(requestNumber: string) {
   });
 }
 
-type LoadedRequest = NonNullable<Awaited<ReturnType<typeof loadRequestByNumber>>>;
+export type LoadedCustomRequest = NonNullable<Awaited<ReturnType<typeof loadRequestByNumber>>>;
 
-export function serializeCustomRequest(request: LoadedRequest) {
+export function serializePublicCustomRequest(request: LoadedCustomRequest) {
   return {
     id: request.id,
     requestNumber: request.requestNumber,
@@ -55,11 +55,9 @@ export function serializeCustomRequest(request: LoadedRequest) {
     quantity: request.quantity,
     description: request.description,
     quotedPricePaise: request.quotedPrice,
-    ownerNotes: request.ownerNotes,
     images: request.images.map((image) => ({ id: image.id, url: image.url })),
     createdAt: request.createdAt,
     updatedAt: request.updatedAt,
-    customerMessage: request.customerMessage,
   };
 }
 
@@ -107,7 +105,7 @@ export async function createCustomRequest(input: CreateCustomRequestInput) {
     return request;
   });
 
-  return serializeCustomRequest(result);
+  return serializePublicCustomRequest(result);
 }
 
 export async function getTrackableRequest(requestNumber: string, phone: string) {
@@ -116,5 +114,5 @@ export async function getTrackableRequest(requestNumber: string, phone: string) 
   if (!request || !normalized || normalisePhone(request.phone) !== normalized) {
     throw notFound("Custom request not found");
   }
-  return serializeCustomRequest(request);
+  return serializePublicCustomRequest(request);
 }
