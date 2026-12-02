@@ -1,3 +1,4 @@
+import "server-only";
 import { Prisma } from "../../generated/prisma/client";
 import { prisma } from "../db";
 
@@ -21,6 +22,7 @@ const defaults = {
   shippingPolicy: null as string | null,
   returnsPolicy: null as string | null,
   cancellationPolicy: null as string | null,
+  featuredCouponCode: null as string | null,
   updatedAt: new Date(0),
   createdAt: new Date(0),
 };
@@ -28,4 +30,8 @@ const defaults = {
 export async function getStoreSettings(client: Prisma.TransactionClient = prisma) {
   const settings = await client.storeSettings.findUnique({ where: { id: 1 } });
   return settings ?? defaults;
+}
+
+export async function updateStoreSettings(client: Prisma.TransactionClient = prisma) {
+  return client.storeSettings.update({ where: { id: 1 }, data: {} });
 }

@@ -55,6 +55,7 @@ export function serializeCustomRequest(request: LoadedRequest) {
     quantity: request.quantity,
     description: request.description,
     quotedPricePaise: request.quotedPrice,
+    ownerNotes: request.ownerNotes,
     images: request.images.map((image) => ({ id: image.id, url: image.url })),
     createdAt: request.createdAt,
     updatedAt: request.updatedAt,

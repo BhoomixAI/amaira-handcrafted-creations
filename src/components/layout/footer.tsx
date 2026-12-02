@@ -6,12 +6,14 @@ const shopLinks = [
   { href: "/shop?sort=latest", label: "New arrivals" },
   { href: "/custom", label: "Custom gifts" },
   { href: "/wishlist", label: "Wishlist" },
+  { href: "/about", label: "About" },
 ];
 
 const helpLinks = [
   { href: "/track", label: "Track your order" },
   { href: "/shipping", label: "Shipping & delivery" },
   { href: "/refund-policy", label: "Returns & cancellations" },
+  { href: "/shipping-policy", label: "Shipping policy" },
   { href: "/contact", label: "Contact us" },
 ];
 

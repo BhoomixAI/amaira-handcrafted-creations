@@ -71,8 +71,7 @@ export function clearCartCookie(response: NextResponse): void {
   });
 }
 
-export async function getSessionUser(request: NextRequest): Promise<User | null> {
-  const token = request.cookies.get(SESSION_COOKIE)?.value;
+export async function getSessionUserFromToken(token: string | undefined): Promise<User | null> {
   if (!token || token.length > 200) return null;
 
   const session = await prisma.session.findUnique({
@@ -82,6 +81,10 @@ export async function getSessionUser(request: NextRequest): Promise<User | null>
 
   if (!session || session.expiresAt <= new Date()) return null;
   return session.user;
+}
+
+export async function getSessionUser(request: NextRequest): Promise<User | null> {
+  return getSessionUserFromToken(request.cookies.get(SESSION_COOKIE)?.value);
 }
 
 export async function requireUser(request: NextRequest): Promise<User> {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { HomeData, Product, Review } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
+import { useEffect, useState } from "react";
 import { ButtonLink, Card, ErrorState, Skeleton } from "@/components/ui";
 import { GiftIcon, SparkleIcon, TruckIcon } from "@/components/icons";
 import { ProductCard, ProductGridSkeleton } from "@/components/product-card";
@@ -118,6 +119,18 @@ function PlaceholderReview() {
 
 export function HomeView() {
   const { data, error, loading, refresh } = useApi<HomeData>("/api/home");
+  const [featuredCoupon, setFeaturedCoupon] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/settings")
+      .then((res) => res.json())
+      .then((settings) => {
+        if (settings.featuredCouponCode) {
+          setFeaturedCoupon(settings.featuredCouponCode);
+        }
+      })
+      .catch(() => setFeaturedCoupon(null));
+  }, []);
 
   if (loading) return <HomeSkeleton />;
   if (error || !data) {
@@ -250,20 +263,22 @@ export function HomeView() {
         </section>
       ) : null}
 
-      <section style={{ paddingBottom: 48 }} aria-label="Special offer">
-        <div className={styles.offer}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span className={styles.offerKicker}>Special offer · demo</span>
-            <span className={styles.offerTitle}>10% off with code DEMO10</span>
-            <span className={styles.offerText}>
-              Apply it in your cart. Real offers are set by the owner in the dashboard.
-            </span>
+      {featuredCoupon ? (
+        <section style={{ paddingBottom: 48 }} aria-label="Special offer">
+          <div className={styles.offer}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              <span className={styles.offerKicker}>Special offer</span>
+              <span className={styles.offerTitle}>10% off with code {featuredCoupon}</span>
+              <span className={styles.offerText}>
+                Apply it in your cart.
+              </span>
+            </div>
+            <ButtonLink href="/shop" variant="secondary">
+              Shop now
+            </ButtonLink>
           </div>
-          <ButtonLink href="/shop" variant="secondary">
-            Shop now
-          </ButtonLink>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {newArrivals.length ? (
         <section style={{ paddingBottom: 48 }} aria-labelledby="home-new">

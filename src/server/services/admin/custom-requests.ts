@@ -34,6 +34,15 @@ export async function listCustomRequests(
   return { requests: requests.map(serializeCustomRequest), total };
 }
 
+export async function getAdminCustomRequest(requestNumber: string) {
+  const request = await prisma.customRequest.findUnique({
+    where: { requestNumber },
+    include: { images: { orderBy: { createdAt: "asc" } } },
+  });
+  if (!request) throw notFound("Custom request not found");
+  return serializeCustomRequest(request);
+}
+
 export async function updateCustomRequest(
   requestNumber: string,
   input: { status?: string; quotedPricePaise?: number | null; ownerNotes?: string },

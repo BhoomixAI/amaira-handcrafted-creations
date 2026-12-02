@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { notFound } from "next/navigation";
 import {
   Badge,
   Button,
@@ -18,6 +19,8 @@ import {
 import { useToast } from "@/components/providers/toast";
 
 export default function UiShowcasePage() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   const { toast } = useToast();
   const [name, setName] = useState("");
 

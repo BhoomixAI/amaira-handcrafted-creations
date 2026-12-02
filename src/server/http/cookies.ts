@@ -1,10 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { CART_COOKIE, SESSION_COOKIE, VISITOR_COOKIE } from "@/lib/cookies";
 
-export const VISITOR_COOKIE = "ahc_visitor";
-export const CART_COOKIE = "ahc_cart";
-export const SESSION_COOKIE = "ahc_session";
+export { CART_COOKIE, SESSION_COOKIE, VISITOR_COOKIE };
 
 const visitorIdSchema = z.string().uuid();
 const cartTokenSchema = z.string().uuid();

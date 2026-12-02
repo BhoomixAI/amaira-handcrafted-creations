@@ -1,44 +1,33 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ButtonLink } from "@/components/ui";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
-  });
-
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
     try {
-      fetch("/api/auth/admin/login", {
+      const result = await fetch("/api/auth/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.ok) {
-            router.push("/admin");
-          }
-        })
-        .catch(() => {
-          setError("Login failed");
-        });
+        body: JSON.stringify({ email, password }),
+      }).then((res) => res.json());
+
+      if (result.ok) {
+        router.push("/admin/analytics");
+      } else {
+        setError(result.error || "Login failed");
+      }
     } catch {
       setError("Login failed");
     } finally {
@@ -49,7 +38,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
       <div className="bg-white rounded-lg p-8 shadow-md max-w-md w-full">
-        <h2 className="text-2xl font-bold mb-6 text-center">Admin Login</h2>
+        <h2 className="text-2xl font-bold mb-6">Admin Login</h2>
 
         {error && <p className="text-red-600 mb-4">{error}</p>}
 
@@ -59,8 +48,8 @@ export default function AdminLoginPage() {
             <input
               name="email"
               type="email"
-              value={form.email}
-              onChange={handleInputChange}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@amaira-handcraft.com"
               required
             />
@@ -71,8 +60,8 @@ export default function AdminLoginPage() {
             <input
               name="password"
               type="password"
-              value={form.password}
-              onChange={handleInputChange}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••"
               required
             />
