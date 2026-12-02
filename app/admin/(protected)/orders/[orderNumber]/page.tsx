@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import Link from "next/link";
 
 import { adminFetch, paiseToRupees } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Badge, Button, ButtonLink, SelectField, TextField } from "@/components/ui";
 
 type OrderItem = {
   id: string;
@@ -158,134 +159,138 @@ export default function OrdersDetailPage() {
     }
   }
 
-  if (loading) return <main className="p-6">Loading order...</main>;
-  if (!order) return <main className="p-6">{message || "Order not found."}</main>;
+  if (loading)
+    return (
+      <div className={styles.page}>
+        <p className={styles.mutedText}>Loading order...</p>
+      </div>
+    );
+  if (!order)
+    return (
+      <div className={styles.page}>
+        <p className={styles.mutedText}>{message || "Order not found."}</p>
+      </div>
+    );
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <Link href="/admin/orders" className="text-sm underline">
+    <div className={styles.page}>
+      <ButtonLink variant="quiet" size="sm" href="/admin/orders">
         Back to orders
-      </Link>
-      <h1 className="mb-2 mt-3 text-2xl font-bold">Order {order.orderNumber}</h1>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+      </ButtonLink>
+      <h1 className={styles.pageTitle}>Order {order.orderNumber}</h1>
+      {message && <p className={styles.message}>{message}</p>}
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <section className="rounded border bg-white p-4">
-          <h2 className="mb-2 font-semibold">Order</h2>
-          <p>Status: {order.statusLabel}</p>
-          <p>Payment: {order.paymentMethod} / {order.paymentStatus}</p>
-          <p>Placed: {new Date(order.placedAt).toLocaleString()}</p>
-          <p>Total: ₹{paiseToRupees(order.totalPaise)}</p>
-          <p>Subtotal: ₹{paiseToRupees(order.subtotalPaise)}</p>
-          <p>Discount: ₹{paiseToRupees(order.discountPaise)}</p>
-          <p>Delivery: ₹{paiseToRupees(order.deliveryFeePaise)}</p>
-          {order.couponCode && <p>Coupon: {order.couponCode}</p>}
+      <div className={`${styles.grid} ${styles.gridTwo}`}>
+        <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>Order</h2>
+          <div className={styles.rows}>
+            <p className={styles.text}>
+              Status: <Badge tone="amber">{order.statusLabel}</Badge>
+            </p>
+            <p className={styles.text}>
+              Payment: {order.paymentMethod} / <Badge tone={order.paymentStatus === "PAID" ? "green" : "amber"}>{order.paymentStatus}</Badge>
+            </p>
+            <p className={styles.text}>Placed: {new Date(order.placedAt).toLocaleString()}</p>
+            <p className={styles.text}>Total: ₹{paiseToRupees(order.totalPaise)}</p>
+            <p className={styles.text}>Subtotal: ₹{paiseToRupees(order.subtotalPaise)}</p>
+            <p className={styles.text}>Discount: ₹{paiseToRupees(order.discountPaise)}</p>
+            <p className={styles.text}>Delivery: ₹{paiseToRupees(order.deliveryFeePaise)}</p>
+            {order.couponCode && <p className={styles.text}>Coupon: {order.couponCode}</p>}
+          </div>
         </section>
 
-        <section className="rounded border bg-white p-4">
-          <h2 className="mb-2 font-semibold">Customer</h2>
-          <p>{order.customer.name}</p>
-          <p>{order.customer.phone}</p>
-          <p>{order.customer.email || "No email"}</p>
-          {order.shippingAddress && (
-            <p className="mt-2 text-sm">
-              {[
-                order.shippingAddress.line1,
-                order.shippingAddress.line2,
-                order.shippingAddress.landmark,
-                order.shippingAddress.city,
-                order.shippingAddress.state,
-                order.shippingAddress.pincode,
-              ]
-                .filter(Boolean)
-                .join(", ")}
-            </p>
-          )}
+        <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>Customer</h2>
+          <div className={styles.rows}>
+            <p className={styles.text}>{order.customer.name}</p>
+            <p className={styles.text}>{order.customer.phone}</p>
+            <p className={styles.text}>{order.customer.email || "No email"}</p>
+            {order.shippingAddress && (
+              <p className={styles.smallText}>
+                {[
+                  order.shippingAddress.line1,
+                  order.shippingAddress.line2,
+                  order.shippingAddress.landmark,
+                  order.shippingAddress.city,
+                  order.shippingAddress.state,
+                  order.shippingAddress.pincode,
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+              </p>
+            )}
+          </div>
         </section>
       </div>
 
-      <section className="mt-4 rounded border bg-white p-4">
-        <h2 className="mb-2 font-semibold">Actions</h2>
-        <div className="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
-          <label>
-            New status
-            <select
-              className="mt-1 w-full rounded border p-2"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
-            >
-              {statuses.map((value) => (
-                <option key={value} value={value}>
-                  {value.replaceAll("_", " ")}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Note
-            <input
-              className="mt-1 w-full rounded border p-2"
-              value={note}
-              onChange={(event) => setNote(event.target.value)}
-            />
-          </label>
-          <button className="self-end rounded bg-black px-4 py-2 text-white" onClick={() => void changeStatus()}>
-            Update status
-          </button>
+      <section className={styles.panel}>
+        <h2 className={styles.panelTitle}>Actions</h2>
+        <div className={`${styles.grid} ${styles.gridThree}`}>
+          <SelectField label="New status" value={status} onChange={(event) => setStatus(event.target.value)}>
+            {statuses.map((value) => (
+              <option key={value} value={value}>
+                {value.replaceAll("_", " ")}
+              </option>
+            ))}
+          </SelectField>
+          <TextField label="Note" value={note} onChange={(event) => setNote(event.target.value)} />
+          <div className={styles.actions}>
+            <Button onClick={() => void changeStatus()}>Update status</Button>
+          </div>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className={styles.actions}>
           {order.paymentMethod === "COD" && order.paymentStatus !== "PAID" && (
-            <button className="rounded border px-3 py-1 text-sm" onClick={() => void markCodPaid()}>
+            <Button variant="quiet" size="sm" onClick={() => void markCodPaid()}>
               Mark COD paid
-            </button>
+            </Button>
           )}
           {order.cancelRequestedAt && (
             <>
-              <button
-                className="rounded border px-3 py-1 text-sm"
-                onClick={() => void handleCancellation("approve")}
-              >
+              <Button variant="quiet" size="sm" onClick={() => void handleCancellation("approve")}>
                 Approve cancellation
-              </button>
-              <button
-                className="rounded border px-3 py-1 text-sm"
-                onClick={() => void handleCancellation("decline")}
-              >
+              </Button>
+              <Button variant="quiet" size="sm" onClick={() => void handleCancellation("decline")}>
                 Decline cancellation
-              </button>
+              </Button>
             </>
           )}
           {order.refundRequested && (
-            <button className="rounded border px-3 py-1 text-sm" onClick={() => void recordRefund()}>
+            <Button variant="quiet" size="sm" onClick={() => void recordRefund()}>
               Record refund
-            </button>
+            </Button>
           )}
         </div>
       </section>
 
-      <section className="mt-4 rounded border bg-white p-4">
-        <h2 className="mb-2 font-semibold">Items</h2>
-        {order.items.map((item) => (
-          <div key={item.id} className="border-b py-2 last:border-0">
-            <p>{item.productName}{item.variantName ? ` · ${item.variantName}` : ""}</p>
-            <p className="text-sm">
-              {item.quantity} × ₹{paiseToRupees(item.unitPricePaise)} = ₹
-              {paiseToRupees(item.lineTotalPaise)}
-            </p>
-          </div>
-        ))}
+      <section className={styles.panel}>
+        <h2 className={styles.panelTitle}>Items</h2>
+        <div className={styles.rows}>
+          {order.items.map((item) => (
+            <div key={item.id} className={styles.dividerRow}>
+              <p className={styles.text}>
+                {item.productName}
+                {item.variantName ? ` · ${item.variantName}` : ""}
+              </p>
+              <p className={styles.smallText}>
+                {item.quantity} × ₹{paiseToRupees(item.unitPricePaise)} = ₹
+                {paiseToRupees(item.lineTotalPaise)}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <section className="mt-4 rounded border bg-white p-4">
-        <h2 className="mb-2 font-semibold">Status history</h2>
-        {order.statusHistory.map((entry, index) => (
-          <p key={index} className="text-sm">
-            {entry.toLabel}
-            {entry.note ? ` — ${entry.note}` : ""} ·{" "}
-            {new Date(entry.createdAt).toLocaleString()}
-          </p>
-        ))}
+      <section className={styles.panel}>
+        <h2 className={styles.panelTitle}>Status history</h2>
+        <div className={styles.rows}>
+          {order.statusHistory.map((entry, index) => (
+            <p key={index} className={styles.smallText}>
+              {entry.toLabel}
+              {entry.note ? ` — ${entry.note}` : ""} · {new Date(entry.createdAt).toLocaleString()}
+            </p>
+          ))}
+        </div>
       </section>
-    </main>
+    </div>
   );
 }

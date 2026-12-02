@@ -1,21 +1,10 @@
-import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { AdminNav } from "@/components/admin/admin-nav";
+import styles from "@/components/admin/admin.module.css";
 import { SESSION_COOKIE } from "@/lib/cookies";
 import { getSessionUserFromToken } from "@/server/auth/session";
-
-const navItems = [
-  { href: "/admin/analytics", label: "Analytics" },
-  { href: "/admin/products", label: "Products" },
-  { href: "/admin/categories", label: "Categories" },
-  { href: "/admin/coupons", label: "Coupons" },
-  { href: "/admin/orders", label: "Orders" },
-  { href: "/admin/custom-requests", label: "Custom requests" },
-  { href: "/admin/customers", label: "Customers" },
-  { href: "/admin/reviews", label: "Reviews" },
-  { href: "/admin/settings", label: "Settings" },
-];
 
 export default async function ProtectedAdminLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
@@ -26,18 +15,15 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 p-4">
-          <strong className="mr-2">Amaira admin</strong>
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded px-2 py-1 text-sm hover:bg-gray-100">
-              {item.label}
-            </Link>
-          ))}
+    <div className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <div className={styles.brand}>
+          Amaira admin
+          <span>Handcraft Creation</span>
         </div>
-      </header>
-      {children}
+        <AdminNav />
+      </aside>
+      <main className={styles.content}>{children}</main>
     </div>
   );
 }

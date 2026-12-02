@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import Link from "next/link";
 
 import { adminFetch, paiseToRupees, rupeesToPaise } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Button, ButtonLink, SelectField, TextAreaField, TextField } from "@/components/ui";
 
 type CustomRequest = {
   id: string;
@@ -86,96 +87,101 @@ export default function CustomRequestsDetailPage() {
     }
   }
 
-  if (loading) return <main className="p-6">Loading custom request...</main>;
-  if (!request) return <main className="p-6">{message || "Custom request not found."}</main>;
+  if (loading)
+    return (
+      <div className={styles.page}>
+        <p className={styles.mutedText}>Loading custom request...</p>
+      </div>
+    );
+  if (!request)
+    return (
+      <div className={styles.page}>
+        <p className={styles.mutedText}>{message || "Custom request not found."}</p>
+      </div>
+    );
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <Link href="/admin/custom-requests" className="text-sm underline">
+    <div className={styles.page}>
+      <ButtonLink variant="quiet" size="sm" href="/admin/custom-requests">
         Back to custom requests
-      </Link>
-      <h1 className="mb-2 mt-3 text-2xl font-bold">Custom request {request.requestNumber}</h1>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+      </ButtonLink>
+      <h1 className={styles.pageTitle}>Custom request {request.requestNumber}</h1>
+      {message && <p className={styles.message}>{message}</p>}
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <section className="rounded border bg-white p-4">
-          <h2 className="mb-2 font-semibold">Customer</h2>
-          <p>{request.name}</p>
-          <p>{request.phone}</p>
-          <p>{request.email || "No email"}</p>
-          <p className="mt-2 text-sm">
-            Submitted {new Date(request.createdAt).toLocaleString()}
-          </p>
+      <div className={`${styles.grid} ${styles.gridTwo}`}>
+        <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>Customer</h2>
+          <div className={styles.rows}>
+            <p className={styles.text}>{request.name}</p>
+            <p className={styles.text}>{request.phone}</p>
+            <p className={styles.text}>{request.email || "No email"}</p>
+            <p className={styles.smallText}>
+              Submitted {new Date(request.createdAt).toLocaleString()}
+            </p>
+          </div>
         </section>
-        <section className="rounded border bg-white p-4">
-          <h2 className="mb-2 font-semibold">Request</h2>
-          <p>Quantity: {request.quantity}</p>
-          {request.occasion && <p>Occasion: {request.occasion}</p>}
-          {request.itemType && <p>Item: {request.itemType}</p>}
-          {request.colours && <p>Colours: {request.colours}</p>}
-          {request.budgetPaise !== null && (
-            <p>Budget: ₹{paiseToRupees(request.budgetPaise)}</p>
-          )}
-          {request.budgetText && <p>Budget note: {request.budgetText}</p>}
-          {request.neededBy && (
-            <p>Needed by: {new Date(request.neededBy).toLocaleDateString()}</p>
-          )}
-          <p className="mt-2 text-sm">{request.description}</p>
+        <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>Request</h2>
+          <div className={styles.rows}>
+            <p className={styles.text}>Quantity: {request.quantity}</p>
+            {request.occasion && <p className={styles.text}>Occasion: {request.occasion}</p>}
+            {request.itemType && <p className={styles.text}>Item: {request.itemType}</p>}
+            {request.colours && <p className={styles.text}>Colours: {request.colours}</p>}
+            {request.budgetPaise !== null && (
+              <p className={styles.text}>Budget: ₹{paiseToRupees(request.budgetPaise)}</p>
+            )}
+            {request.budgetText && <p className={styles.text}>Budget note: {request.budgetText}</p>}
+            {request.neededBy && (
+              <p className={styles.text}>
+                Needed by: {new Date(request.neededBy).toLocaleDateString()}
+              </p>
+            )}
+            <p className={styles.smallText}>{request.description}</p>
+          </div>
         </section>
       </div>
 
-      <section className="mt-4 rounded border bg-white p-4">
-        <h2 className="mb-2 font-semibold">Owner actions</h2>
-        <div className="grid gap-3 md:grid-cols-3">
-          <label>
-            Status
-            <select
-              className="mt-1 w-full rounded border p-2"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
-            >
-              {statuses.map((value) => (
-                <option key={value} value={value}>
-                  {value.replaceAll("_", " ")}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Quoted price (₹)
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              className="mt-1 w-full rounded border p-2"
-              value={quotedPrice}
-              onChange={(event) => setQuotedPrice(event.target.value)}
-            />
-          </label>
-          <button className="self-end rounded bg-black px-4 py-2 text-white" onClick={() => void handleSave()}>
-            Save
-          </button>
-        </div>
-        <label className="mt-3 block">
-          Owner notes
-          <textarea
-            className="mt-1 w-full rounded border p-2"
-            value={ownerNotes}
-            onChange={(event) => setOwnerNotes(event.target.value)}
+      <section className={styles.panel}>
+        <h2 className={styles.panelTitle}>Owner actions</h2>
+        <div className={`${styles.grid} ${styles.gridThree}`}>
+          <SelectField label="Status" value={status} onChange={(event) => setStatus(event.target.value)}>
+            {statuses.map((value) => (
+              <option key={value} value={value}>
+                {value.replaceAll("_", " ")}
+              </option>
+            ))}
+          </SelectField>
+          <TextField
+            label="Quoted price (₹)"
+            type="number"
+            min="0"
+            step="0.01"
+            value={quotedPrice}
+            onChange={(event) => setQuotedPrice(event.target.value)}
           />
-        </label>
+          <div className={styles.actions}>
+            <Button onClick={() => void handleSave()}>Save</Button>
+          </div>
+        </div>
+        <TextAreaField
+          label="Owner notes"
+          value={ownerNotes}
+          onChange={(event) => setOwnerNotes(event.target.value)}
+        />
       </section>
 
       {request.images.length > 0 && (
-        <section className="mt-4 rounded border bg-white p-4">
-          <h2 className="mb-2 font-semibold">Reference images</h2>
-          <div className="flex flex-wrap gap-2">
+        <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>Reference images</h2>
+          <div className={styles.imageGrid}>
             {request.images.map((image) => (
-              <img key={image.id} src={image.url} alt="" className="h-32 w-32 rounded object-cover" />
+              <div key={image.id} className={styles.imageWrap}>
+                <img src={image.url} alt="" className={styles.thumb} />
+              </div>
             ))}
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

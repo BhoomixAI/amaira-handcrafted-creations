@@ -3,6 +3,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 
 import { adminFetch, paiseToRupees, rupeesToPaise } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Badge, Button, Card, SelectField, TextAreaField, TextField } from "@/components/ui";
 
 type Coupon = {
   id: string;
@@ -145,169 +147,140 @@ export default function CouponsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Coupons</h1>
-        <button
-          className="rounded bg-black px-4 py-2 text-white"
-          onClick={() => setForm({ ...emptyForm })}
-        >
-          New coupon
-        </button>
+    <div className={styles.page}>
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>Coupons</h1>
+        <Button onClick={() => setForm({ ...emptyForm })}>New coupon</Button>
       </div>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+      {message && <p className={styles.message}>{message}</p>}
 
       {form && (
-        <form onSubmit={handleSubmit} className="mb-6 grid gap-3 rounded border bg-white p-4">
-          <h2 className="text-lg font-semibold">{form.id ? "Edit coupon" : "New coupon"}</h2>
-          <div className="grid gap-3 md:grid-cols-2">
-            <label>
-              Code
-              <input
+        <form onSubmit={handleSubmit} className={styles.panel}>
+          <h2 className={styles.panelTitle}>{form.id ? "Edit coupon" : "New coupon"}</h2>
+          <div className={styles.fields}>
+            <div className={`${styles.grid} ${styles.gridTwo}`}>
+              <TextField
+                label="Code"
                 required
-                className="mt-1 w-full rounded border p-2"
                 value={form.code}
                 onChange={(event) => update("code", event.target.value.toUpperCase())}
               />
-            </label>
-            <label>
-              Type
-              <select
-                className="mt-1 w-full rounded border p-2"
+              <SelectField
+                label="Type"
                 value={form.type}
                 onChange={(event) => update("type", event.target.value as "PERCENT" | "FLAT")}
               >
                 <option value="PERCENT">Percent</option>
                 <option value="FLAT">Flat amount</option>
-              </select>
-            </label>
-          </div>
-          <label>
-            Description
-            <textarea
-              className="mt-1 w-full rounded border p-2"
+              </SelectField>
+            </div>
+            <TextAreaField
+              label="Description"
               value={form.description}
               onChange={(event) => update("description", event.target.value)}
             />
-          </label>
-          <div className="grid gap-3 md:grid-cols-3">
-            <label>
-              {form.type === "PERCENT" ? "Percent off" : "Amount off (₹)"}
-              <input
+            <div className={`${styles.grid} ${styles.gridThree}`}>
+              <TextField
+                label={form.type === "PERCENT" ? "Percent off" : "Amount off (₹)"}
                 required
                 type="number"
                 min="0"
                 step="0.01"
-                className="mt-1 w-full rounded border p-2"
                 value={form.value}
                 onChange={(event) => update("value", event.target.value)}
               />
-            </label>
-            <label>
-              Min order (₹)
-              <input
+              <TextField
+                label="Min order (₹)"
                 type="number"
                 min="0"
                 step="0.01"
-                className="mt-1 w-full rounded border p-2"
                 value={form.minOrderRupees}
                 onChange={(event) => update("minOrderRupees", event.target.value)}
               />
-            </label>
-            <label>
-              Max discount (₹)
-              <input
+              <TextField
+                label="Max discount (₹)"
                 type="number"
                 min="0"
                 step="0.01"
-                className="mt-1 w-full rounded border p-2"
                 value={form.maxDiscountRupees}
                 onChange={(event) => update("maxDiscountRupees", event.target.value)}
               />
-            </label>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            <label>
-              Starts at
-              <input
+            </div>
+            <div className={`${styles.grid} ${styles.gridTwo}`}>
+              <TextField
+                label="Starts at"
                 type="datetime-local"
-                className="mt-1 w-full rounded border p-2"
                 value={form.startsAt}
                 onChange={(event) => update("startsAt", event.target.value)}
               />
-            </label>
-            <label>
-              Ends at
-              <input
+              <TextField
+                label="Ends at"
                 type="datetime-local"
-                className="mt-1 w-full rounded border p-2"
                 value={form.endsAt}
                 onChange={(event) => update("endsAt", event.target.value)}
               />
-            </label>
-          </div>
-          <div className="grid gap-3 md:grid-cols-3">
-            <label>
-              Usage limit
-              <input
+            </div>
+            <div className={`${styles.grid} ${styles.gridThree}`}>
+              <TextField
+                label="Usage limit"
                 type="number"
                 min="1"
-                className="mt-1 w-full rounded border p-2"
                 value={form.usageLimit}
                 onChange={(event) => update("usageLimit", event.target.value)}
               />
-            </label>
-            <label>
-              Per customer limit
-              <input
+              <TextField
+                label="Per customer limit"
                 type="number"
                 min="1"
-                className="mt-1 w-full rounded border p-2"
                 value={form.perCustomerLimit}
                 onChange={(event) => update("perCustomerLimit", event.target.value)}
               />
-            </label>
-            <label className="flex items-center gap-2 self-end">
-              <input
-                type="checkbox"
-                checked={form.isActive}
-                onChange={(event) => update("isActive", event.target.checked)}
-              />
-              Active
-            </label>
-          </div>
-          <div className="flex gap-2">
-            <button type="submit" className="rounded bg-black px-4 py-2 text-white">
-              {form.id ? "Save changes" : "Create coupon"}
-            </button>
-            <button type="button" className="rounded border px-4 py-2" onClick={() => setForm(null)}>
-              Close
-            </button>
+              <div className={styles.checks}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={form.isActive}
+                    onChange={(event) => update("isActive", event.target.checked)}
+                  />
+                  Active
+                </label>
+              </div>
+            </div>
+            <div className={styles.actions}>
+              <Button type="submit">{form.id ? "Save changes" : "Create coupon"}</Button>
+              <Button type="button" variant="quiet" onClick={() => setForm(null)}>
+                Close
+              </Button>
+            </div>
           </div>
         </form>
       )}
 
       {loading ? (
-        <p>Loading coupons...</p>
+        <p className={styles.mutedText}>Loading coupons...</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className={`${styles.grid} ${styles.gridTwo}`}>
           {coupons.map((coupon) => (
-            <article key={coupon.id} className="rounded border bg-white p-4">
-              <h3 className="font-semibold">{coupon.code}</h3>
-              <p className="text-sm text-gray-600">{coupon.description || "No description"}</p>
-              <p className="mt-1">
+            <Card key={coupon.id} className={styles.card}>
+              <h3 className={styles.cardTitle}>{coupon.code}</h3>
+              <p className={styles.mutedText}>{coupon.description || "No description"}</p>
+              <p className={styles.text}>
                 {valueLabel(coupon)}
                 {coupon.minOrderValuePaise > 0 &&
                   ` above ₹${paiseToRupees(coupon.minOrderValuePaise)}`}
                 {coupon.maxDiscountPaise !== null &&
                   ` max ₹${paiseToRupees(coupon.maxDiscountPaise)}`}
               </p>
-              <p className="text-sm">
-                {coupon.usageCount} uses · {coupon.isActive ? "Active" : "Inactive"}
+              <p className={styles.smallText}>
+                {coupon.usageCount} uses ·{" "}
+                <Badge tone={coupon.isActive ? "green" : "rose"}>
+                  {coupon.isActive ? "Active" : "Inactive"}
+                </Badge>
               </p>
-              <div className="mt-3 flex gap-2">
-                <button
-                  className="rounded border px-3 py-1 text-sm"
+              <div className={styles.actions}>
+                <Button
+                  variant="quiet"
+                  size="sm"
                   onClick={() =>
                     setForm({
                       id: coupon.id,
@@ -335,18 +308,15 @@ export default function CouponsPage() {
                   }
                 >
                   Edit
-                </button>
-                <button
-                  className="rounded border px-3 py-1 text-sm text-red-600"
-                  onClick={() => void handleDelete(coupon)}
-                >
+                </Button>
+                <Button variant="danger" size="sm" onClick={() => void handleDelete(coupon)}>
                   Delete
-                </button>
+                </Button>
               </div>
-            </article>
+            </Card>
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

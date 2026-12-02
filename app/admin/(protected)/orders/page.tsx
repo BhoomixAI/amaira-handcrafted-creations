@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { adminFetch, paiseToRupees } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Badge, SelectField } from "@/components/ui";
 
 type Order = {
   orderNumber: string;
@@ -54,12 +56,12 @@ export default function OrdersPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <h1 className="mb-4 text-2xl font-bold">Orders</h1>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
-      <div className="mb-4 flex gap-2">
-        <select
-          className="rounded border p-2"
+    <div className={styles.page}>
+      <h1 className={styles.pageTitle}>Orders</h1>
+      {message && <p className={styles.message}>{message}</p>}
+      <div className={styles.toolbar}>
+        <SelectField
+          label="Status"
           value={status}
           onChange={(event) => {
             setStatus(event.target.value);
@@ -71,35 +73,35 @@ export default function OrdersPage() {
               {value ? value.replaceAll("_", " ") : "All statuses"}
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
       {loading ? (
-        <p>Loading orders...</p>
+        <p className={styles.mutedText}>Loading orders...</p>
       ) : orders.length === 0 ? (
-        <p>No orders found.</p>
+        <p className={styles.mutedText}>No orders found.</p>
       ) : (
-        <div className="grid gap-3">
+        <div className={styles.rows}>
           {orders.map((order) => (
             <Link
               key={order.orderNumber}
               href={`/admin/orders/${order.orderNumber}`}
-              className="rounded border bg-white p-4 hover:border-black"
+              className={`${styles.card} ${styles.cardHover}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className={styles.rowBetween}>
                 <strong>{order.orderNumber}</strong>
-                <span className="text-sm">{order.statusLabel}</span>
+                <Badge tone="amber">{order.statusLabel}</Badge>
               </div>
-              <p className="text-sm">
+              <p className={styles.text}>
                 {order.customer.name} · {order.customer.phone}
               </p>
-              <p className="text-sm">
-                ₹{paiseToRupees(order.totalPaise)} · {order.paymentMethod} /{" "}
-                {order.paymentStatus} · {new Date(order.placedAt).toLocaleString()}
+              <p className={styles.text}>
+                ₹{paiseToRupees(order.totalPaise)} · {order.paymentMethod} / {order.paymentStatus} ·{" "}
+                {new Date(order.placedAt).toLocaleString()}
               </p>
             </Link>
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

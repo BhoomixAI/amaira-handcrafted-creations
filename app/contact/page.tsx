@@ -1,43 +1,44 @@
-import Link from "next/link";
+import { Badge, ButtonLink, Card } from "@/components/ui";
+import styles from "@/components/content/content.module.css";
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <h1 className="text-3xl font-bold mb-6">Contact Us</h1>
-      <p className="text-lg mb-8">
+    <div className={styles.page}>
+      <h1 className={styles.title}>Contact Us</h1>
+      <p className={styles.intro}>
         Have a question or want to get in touch? We&apos;d love to hear from you.
       </p>
-      <div className="grid md:grid-cols-3 gap-6 mb-8">
-        <div>
+      <div className={`${styles.grid} ${styles.contactGrid}`}>
+        <Card className={styles.card}>
           <h4>Address</h4>
-          <p>Delhi, India</p>
-        </div>
-        <div>
+          <p className={styles.note}>Delhi, India</p>
+        </Card>
+        <Card className={styles.card}>
           <h4>Phone</h4>
-          <p>+91 98765 43210</p>
-        </div>
-        <div>
+          <p className={styles.note}>+91 98765 43210</p>
+        </Card>
+        <Card className={styles.card}>
           <h4>Email</h4>
-          <p>info@amairahandcraft.com</p>
-        </div>
+          <p className={styles.note}>info@amairahandcraft.com</p>
+        </Card>
       </div>
-      <div className="mt-8">
-        <p className="font-medium">Say hello on social</p>
-        <div style={{ display: "flex", gap: 16, marginTop: 8 }}>
+      <section className={styles.section}>
+        <p>
+          <Badge tone="rose">Say hello on social</Badge>
+        </p>
+        <div className={styles.linkRow}>
           <a
             href="https://www.instagram.com/amairahandcraft_creation/"
             target="_blank"
             rel="noreferrer"
-            style={{ color: "#f3e6ec", textDecoration: "none" }}
+            className={styles.socialLink}
           >
             @amairahandcraft_creation
           </a>
         </div>
-      </div>
-      <div className="mt-8">
-        <Link href="/shop" className="btn-primary">
-          Visit our shop
-        </Link>
+      </section>
+      <div className={styles.actions}>
+        <ButtonLink href="/shop">Visit our shop</ButtonLink>
       </div>
     </div>
   );

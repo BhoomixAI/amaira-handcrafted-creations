@@ -1,8 +1,9 @@
 "use client";
 
-import { SiteHeader } from "@/components/layout/header";
-import { SiteFooter } from "@/components/layout/footer";
 import { useState } from "react";
+
+import styles from "@/components/content/content.module.css";
+import { Button, Card, TextField } from "@/components/ui";
 
 export default function CustomRequestPage() {
   const [name, setName] = useState("");
@@ -37,83 +38,60 @@ export default function CustomRequestPage() {
   };
 
   return (
-    <div>
-      <SiteHeader />
-      <main style={{ padding: "2rem" }}>
-        <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
-          <h3>Start a custom gift request</h3>
-
-          <div>
-            <label>Your name</label>
-            <input
-              name="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your full name"
-              required
-            />
-          </div>
-
-          <div>
-            <label>Phone number</label>
-            <input
-              name="phone"
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91 98765 43210"
-              required
-            />
-          </div>
-
-          <div>
-            <label>Email (optional)</label>
-            <input
-              name="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-            />
-          </div>
-
-          <div>
-            <label>Occasion</label>
-            <input
-              name="occasion"
-              type="text"
-              value={occasion}
-              onChange={(e) => setOccasion(e.target.value)}
-              placeholder="Birthday, Anniversary, Festival, etc."
-            />
-          </div>
-
-          <div>
-            <label>Item type</label>
-            <input
-              name="itemType"
-              type="text"
-              value={itemType}
-              onChange={(e) => setItemType(e.target.value)}
-              placeholder="e.g. Bouquet, Keychain, Evil Eye hanging"
-            />
-          </div>
-
-          <div>
-            <label>Needed by</label>
-            <input
-              name="neededBy"
-              type="date"
-              value={neededBy}
-              onChange={(e) => setNeededBy(e.target.value)}
-              min={new Date().toISOString().split("T")[0]}
-            />
-          </div>
-
-          <button type="submit">Submit request</button>
+    <main className={styles.page}>
+      <h1 className={styles.title}>Start a custom gift request</h1>
+      <Card className={styles.prose}>
+        <form onSubmit={handleSubmit} className={styles.section}>
+          <TextField
+            label="Your name"
+            name="name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Your full name"
+            required
+          />
+          <TextField
+            label="Phone number"
+            name="phone"
+            type="tel"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            placeholder="+91 98765 43210"
+            required
+          />
+          <TextField
+            label="Email (optional)"
+            name="email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+          />
+          <TextField
+            label="Occasion"
+            name="occasion"
+            value={occasion}
+            onChange={(event) => setOccasion(event.target.value)}
+            placeholder="Birthday, Anniversary, Festival, etc."
+          />
+          <TextField
+            label="Item type"
+            name="itemType"
+            value={itemType}
+            onChange={(event) => setItemType(event.target.value)}
+            placeholder="e.g. Bouquet, Keychain, Evil Eye hanging"
+          />
+          <TextField
+            label="Needed by"
+            name="neededBy"
+            type="date"
+            value={neededBy}
+            onChange={(event) => setNeededBy(event.target.value)}
+            min={new Date().toISOString().split("T")[0]}
+          />
+          <Button type="submit">Submit request</Button>
         </form>
-      </main>
-      <SiteFooter />
-    </div>
+      </Card>
+    </main>
   );
 }

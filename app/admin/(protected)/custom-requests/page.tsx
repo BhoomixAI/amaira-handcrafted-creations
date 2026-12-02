@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { adminFetch } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Badge, Button, SelectField, TextField } from "@/components/ui";
 
 type CustomRequest = {
   requestNumber: string;
@@ -47,24 +49,24 @@ export default function CustomRequestsPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <h1 className="mb-4 text-2xl font-bold">Custom requests</h1>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+    <div className={styles.page}>
+      <h1 className={styles.pageTitle}>Custom requests</h1>
+      {message && <p className={styles.message}>{message}</p>}
       <form
-        className="mb-4 flex flex-wrap gap-2"
+        className={styles.toolbar}
         onSubmit={(event) => {
           event.preventDefault();
           void load();
         }}
       >
-        <input
-          className="min-w-48 flex-1 rounded border p-2"
+        <TextField
+          label="Search"
           placeholder="Search request number, name or phone"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <select
-          className="rounded border p-2"
+        <SelectField
+          label="Status"
           value={status}
           onChange={(event) => {
             setStatus(event.target.value);
@@ -76,36 +78,34 @@ export default function CustomRequestsPage() {
               {value ? value.replaceAll("_", " ") : "All statuses"}
             </option>
           ))}
-        </select>
-        <button className="rounded bg-black px-4 py-2 text-white" type="submit">
-          Search
-        </button>
+        </SelectField>
+        <Button type="submit">Search</Button>
       </form>
       {loading ? (
-        <p>Loading custom requests...</p>
+        <p className={styles.mutedText}>Loading custom requests...</p>
       ) : requests.length === 0 ? (
-        <p>No custom requests found.</p>
+        <p className={styles.mutedText}>No custom requests found.</p>
       ) : (
-        <div className="grid gap-3">
+        <div className={styles.rows}>
           {requests.map((request) => (
             <Link
               key={request.requestNumber}
               href={`/admin/custom-requests/${request.requestNumber}`}
-              className="rounded border bg-white p-4 hover:border-black"
+              className={`${styles.card} ${styles.cardHover}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className={styles.rowBetween}>
                 <strong>{request.requestNumber}</strong>
-                <span className="text-sm">{request.statusLabel}</span>
+                <Badge tone="amber">{request.statusLabel}</Badge>
               </div>
-              <p className="text-sm">
+              <p className={styles.text}>
                 {request.name} · {request.phone}
                 {request.itemType ? ` · ${request.itemType}` : ""}
               </p>
-              <p className="text-sm">{new Date(request.createdAt).toLocaleString()}</p>
+              <p className={styles.smallText}>{new Date(request.createdAt).toLocaleString()}</p>
             </Link>
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

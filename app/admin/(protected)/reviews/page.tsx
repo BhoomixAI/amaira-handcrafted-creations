@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 
 import { adminFetch } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Badge, Button, Card } from "@/components/ui";
 
 type Review = {
   id: string;
@@ -63,45 +65,41 @@ export default function ReviewsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <h1 className="mb-4 text-2xl font-bold">Reviews</h1>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+    <div className={styles.page}>
+      <h1 className={styles.pageTitle}>Reviews</h1>
+      {message && <p className={styles.message}>{message}</p>}
       {loading ? (
-        <p>Loading reviews...</p>
+        <p className={styles.mutedText}>Loading reviews...</p>
       ) : reviews.length === 0 ? (
-        <p>No reviews yet.</p>
+        <p className={styles.mutedText}>No reviews yet.</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className={`${styles.grid} ${styles.gridTwo}`}>
           {reviews.map((review) => (
-            <article key={review.id} className="rounded border bg-white p-4">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h3 className="font-semibold">{review.name}</h3>
-                <span className="text-sm">{review.rating}/5</span>
+            <Card key={review.id} className={styles.card}>
+              <div className={styles.rowBetween}>
+                <h3 className={styles.cardTitle}>{review.name}</h3>
+                <Badge tone="amber">{review.rating}/5</Badge>
               </div>
-              <p className="text-sm">{review.text}</p>
-              <p className="mt-2 text-xs text-gray-600">
+              <p className={styles.text}>{review.text}</p>
+              <p className={styles.smallText}>
                 {review.product ? review.product.name : "Store review"} ·{" "}
                 {new Date(review.createdAt).toLocaleDateString()} ·{" "}
-                {review.isPublished ? "Published" : "Hidden"}
+                <Badge tone={review.isPublished ? "green" : "rose"}>
+                  {review.isPublished ? "Published" : "Hidden"}
+                </Badge>
               </p>
-              <div className="mt-3 flex gap-2">
-                <button
-                  className="rounded border px-3 py-1 text-sm"
-                  onClick={() => void togglePublished(review)}
-                >
+              <div className={styles.actions}>
+                <Button variant="quiet" size="sm" onClick={() => void togglePublished(review)}>
                   {review.isPublished ? "Unpublish" : "Publish"}
-                </button>
-                <button
-                  className="rounded border px-3 py-1 text-sm text-red-600"
-                  onClick={() => void handleDelete(review)}
-                >
+                </Button>
+                <Button variant="danger" size="sm" onClick={() => void handleDelete(review)}>
                   Delete
-                </button>
+                </Button>
               </div>
-            </article>
+            </Card>
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

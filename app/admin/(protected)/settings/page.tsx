@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 
+import styles from "@/components/admin/admin.module.css";
+import { Button, TextAreaField, TextField } from "@/components/ui";
+
 type Settings = {
   porterSameDayFee: number;
   standardFee: number;
@@ -78,35 +81,135 @@ export default function AdminSettingsPage() {
     setSaving(false);
   }
 
-  if (loading) return <main style={{ padding: 24 }}>Loading settings…</main>;
+  if (loading)
+    return (
+      <main className={styles.page}>
+        <p className={styles.text}>Loading settings…</p>
+      </main>
+    );
 
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) =>
     setSettings((s) => ({ ...s, [k]: v }));
 
   return (
-    <main style={{ padding: 24, maxWidth: 900, margin: "0 auto" }}>
-      <h1>Store settings</h1>
-      {msg && <p>{msg}</p>}
-      <form onSubmit={save} style={{ display: "grid", gap: 12 }}>
-        <label>Shop name<input value={settings.shopName} onChange={(e) => set("shopName", e.target.value)} /></label>
-        <label>Shop phone<input value={settings.shopPhone ?? ""} onChange={(e) => set("shopPhone", e.target.value || null)} /></label>
-        <label>WhatsApp<input value={settings.whatsappNumber ?? ""} onChange={(e) => set("whatsappNumber", e.target.value || null)} /></label>
-        <label>Shop email<input value={settings.shopEmail ?? ""} onChange={(e) => set("shopEmail", e.target.value)} /></label>
-        <label>Instagram URL<input value={settings.instagramUrl ?? ""} onChange={(e) => set("instagramUrl", e.target.value)} /></label>
-        <label>Address<textarea value={settings.addressText ?? ""} onChange={(e) => set("addressText", e.target.value || null)} /></label>
-        <label>Founder story<textarea value={settings.founderStory ?? ""} onChange={(e) => set("founderStory", e.target.value || null)} /></label>
-        <label>Shipping policy<textarea value={settings.shippingPolicy ?? ""} onChange={(e) => set("shippingPolicy", e.target.value || null)} /></label>
-        <label>Returns policy<textarea value={settings.returnsPolicy ?? ""} onChange={(e) => set("returnsPolicy", e.target.value || null)} /></label>
-        <label>Cancellation policy<textarea value={settings.cancellationPolicy ?? ""} onChange={(e) => set("cancellationPolicy", e.target.value || null)} /></label>
-        <label>Porter same-day fee (paise)<input type="number" value={settings.porterSameDayFee} onChange={(e) => set("porterSameDayFee", Number(e.target.value))} /></label>
-        <label>Standard fee (paise)<input type="number" value={settings.standardFee} onChange={(e) => set("standardFee", Number(e.target.value))} /></label>
-        <label>Free standard delivery above (paise)<input type="number" value={settings.freeStandardDeliveryAbove} onChange={(e) => set("freeStandardDeliveryAbove", Number(e.target.value))} /></label>
-        <label>Porter pincode prefixes (comma separated)<input value={settings.porterAllowedPincodePrefixes.join(",")} onChange={(e) => set("porterAllowedPincodePrefixes", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} /></label>
-        <label><input type="checkbox" checked={settings.codEnabled} onChange={(e) => set("codEnabled", e.target.checked)} /> COD enabled</label>
-        <label>COD max order value (paise, blank = no limit)<input type="number" value={settings.codMaxOrderValue ?? ""} onChange={(e) => set("codMaxOrderValue", e.target.value === "" ? null : Number(e.target.value))} /></label>
-        <label><input type="checkbox" checked={settings.razorpayEnabled} onChange={(e) => set("razorpayEnabled", e.target.checked)} /> Razorpay enabled</label>
-        <label>Auto-cancel unpaid after (minutes)<input type="number" value={settings.autoCancelUnpaidAfterMinutes} onChange={(e) => set("autoCancelUnpaidAfterMinutes", Number(e.target.value))} /></label>
-        <button type="submit" disabled={saving}>{saving ? "Saving…" : "Save settings"}</button>
+    <main className={styles.page}>
+      <h1 className={styles.pageTitle}>Store settings</h1>
+      {msg && <p className={styles.message}>{msg}</p>}
+      <form onSubmit={save} className={styles.fields}>
+        <TextField
+          label="Shop name"
+          value={settings.shopName}
+          onChange={(e) => set("shopName", e.target.value)}
+        />
+        <TextField
+          label="Shop phone"
+          value={settings.shopPhone ?? ""}
+          onChange={(e) => set("shopPhone", e.target.value || null)}
+        />
+        <TextField
+          label="WhatsApp"
+          value={settings.whatsappNumber ?? ""}
+          onChange={(e) => set("whatsappNumber", e.target.value || null)}
+        />
+        <TextField
+          label="Shop email"
+          value={settings.shopEmail ?? ""}
+          onChange={(e) => set("shopEmail", e.target.value)}
+        />
+        <TextField
+          label="Instagram URL"
+          value={settings.instagramUrl ?? ""}
+          onChange={(e) => set("instagramUrl", e.target.value)}
+        />
+        <TextAreaField
+          label="Address"
+          value={settings.addressText ?? ""}
+          onChange={(e) => set("addressText", e.target.value || null)}
+        />
+        <TextAreaField
+          label="Founder story"
+          value={settings.founderStory ?? ""}
+          onChange={(e) => set("founderStory", e.target.value || null)}
+        />
+        <TextAreaField
+          label="Shipping policy"
+          value={settings.shippingPolicy ?? ""}
+          onChange={(e) => set("shippingPolicy", e.target.value || null)}
+        />
+        <TextAreaField
+          label="Returns policy"
+          value={settings.returnsPolicy ?? ""}
+          onChange={(e) => set("returnsPolicy", e.target.value || null)}
+        />
+        <TextAreaField
+          label="Cancellation policy"
+          value={settings.cancellationPolicy ?? ""}
+          onChange={(e) => set("cancellationPolicy", e.target.value || null)}
+        />
+        <TextField
+          label="Porter same-day fee (paise)"
+          type="number"
+          value={settings.porterSameDayFee}
+          onChange={(e) => set("porterSameDayFee", Number(e.target.value))}
+        />
+        <TextField
+          label="Standard fee (paise)"
+          type="number"
+          value={settings.standardFee}
+          onChange={(e) => set("standardFee", Number(e.target.value))}
+        />
+        <TextField
+          label="Free standard delivery above (paise)"
+          type="number"
+          value={settings.freeStandardDeliveryAbove}
+          onChange={(e) => set("freeStandardDeliveryAbove", Number(e.target.value))}
+        />
+        <TextField
+          label="Porter pincode prefixes (comma separated)"
+          value={settings.porterAllowedPincodePrefixes.join(",")}
+          onChange={(e) =>
+            set(
+              "porterAllowedPincodePrefixes",
+              e.target.value
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean),
+            )
+          }
+        />
+        <label>
+          <input
+            type="checkbox"
+            checked={settings.codEnabled}
+            onChange={(e) => set("codEnabled", e.target.checked)}
+          />{" "}
+          COD enabled
+        </label>
+        <TextField
+          label="COD max order value (paise, blank = no limit)"
+          type="number"
+          value={settings.codMaxOrderValue ?? ""}
+          onChange={(e) =>
+            set("codMaxOrderValue", e.target.value === "" ? null : Number(e.target.value))
+          }
+        />
+        <label>
+          <input
+            type="checkbox"
+            checked={settings.razorpayEnabled}
+            onChange={(e) => set("razorpayEnabled", e.target.checked)}
+          />{" "}
+          Razorpay enabled
+        </label>
+        <TextField
+          label="Auto-cancel unpaid after (minutes)"
+          type="number"
+          value={settings.autoCancelUnpaidAfterMinutes}
+          onChange={(e) => set("autoCancelUnpaidAfterMinutes", Number(e.target.value))}
+        />
+        <Button type="submit" disabled={saving}>
+          {saving ? "Saving…" : "Save settings"}
+        </Button>
       </form>
     </main>
   );

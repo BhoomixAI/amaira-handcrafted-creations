@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-import { SiteFooter } from "@/components/layout/footer";
-import { SiteHeader } from "@/components/layout/header";
+import styles from "@/components/content/content.module.css";
+import { Button, Card, TextField } from "@/components/ui";
 
 type TrackedRequest = {
   requestNumber: string;
@@ -58,74 +58,67 @@ export default function CustomTrackPage() {
   }
 
   return (
-    <div>
-      <SiteHeader />
-      <main className="mx-auto max-w-xl p-6">
-        <h1 className="text-2xl font-bold">Track your custom request</h1>
-        <p className="mt-2 text-sm text-gray-600">
-          Enter your request number and the phone number used when you submitted it.
-        </p>
+    <main className={styles.page}>
+      <h1 className={styles.title}>Track your custom request</h1>
+      <p className={styles.intro}>
+        Enter your request number and the phone number used when you submitted it.
+      </p>
 
-        <form onSubmit={handleTrack} className="mt-6 grid gap-3">
-          <label>
-            Request number
-            <input
-              required
-              className="mt-1 w-full rounded border p-2"
-              value={requestNumber}
-              onChange={(event) => setRequestNumber(event.target.value.toUpperCase())}
-              placeholder="CR-01"
-            />
-          </label>
-          <label>
-            Phone
-            <input
-              required
-              type="tel"
-              className="mt-1 w-full rounded border p-2"
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              placeholder="+91 98765 43210"
-            />
-          </label>
-          <button type="submit" disabled={loading} className="rounded bg-black px-4 py-2 text-white">
-            {loading ? "Checking..." : "Track request"}
-          </button>
+      <Card className={styles.prose}>
+        <form onSubmit={handleTrack} className={styles.section}>
+          <TextField
+            label="Request number"
+            value={requestNumber}
+            onChange={(event) => setRequestNumber(event.target.value.toUpperCase())}
+            placeholder="CR-01"
+            required
+          />
+          <TextField
+            label="Phone"
+            type="tel"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            placeholder="+91 98765 43210"
+            required
+          />
+          <Button type="submit" loading={loading}>
+            Track request
+          </Button>
         </form>
+      </Card>
 
-        {message && <p className="mt-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+      {message && <p className={styles.note}>{message}</p>}
 
-        {request && (
-          <section className="mt-6 rounded border bg-white p-4">
-            <h2 className="text-lg font-semibold">{request.requestNumber}</h2>
-            <p>Status: {request.statusLabel}</p>
-            <p>Name: {request.name}</p>
-            <p>Phone: {request.phone}</p>
-            {request.itemType && <p>Item: {request.itemType}</p>}
-            <p className="mt-2 text-sm">{request.description}</p>
-            {request.quotedPricePaise !== null && (
-              <p className="mt-2">Quote: ₹{(request.quotedPricePaise / 100).toFixed(2)}</p>
-            )}
-            {request.images.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {request.images.map((image) => (
-                  <img
-                    key={image.id}
-                    src={image.url}
-                    alt=""
-                    className="h-24 w-24 rounded object-cover"
-                  />
-                ))}
-              </div>
-            )}
-          </section>
-        )}
+      {request && (
+        <Card className={styles.prose}>
+          <h2 className={styles.sectionTitle}>{request.requestNumber}</h2>
+          <p>Status: {request.statusLabel}</p>
+          <p>Name: {request.name}</p>
+          <p>Phone: {request.phone}</p>
+          {request.itemType && <p>Item: {request.itemType}</p>}
+          <p>{request.description}</p>
+          {request.quotedPricePaise !== null && (
+            <p>Quote: ₹{(request.quotedPricePaise / 100).toFixed(2)}</p>
+          )}
+          {request.images.length > 0 && (
+            <div className={styles.grid}>
+              {request.images.map((image) => (
+                <img
+                  key={image.id}
+                  src={image.url}
+                  alt=""
+                  className={styles.card}
+                  style={{ objectFit: "cover", minHeight: 120 }}
+                />
+              ))}
+            </div>
+          )}
+        </Card>
+      )}
 
-        <Link href="/custom" className="mt-6 inline-block underline">
-          Back to custom request
-        </Link>
-      </main>
-      <SiteFooter />
-    </div>
+      <Link href="/custom" className={styles.socialLink}>
+        Back to custom request
+      </Link>
+    </main>
   );
 }

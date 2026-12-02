@@ -2,7 +2,17 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 
+import styles from "@/components/admin/admin.module.css";
 import { adminFetch, paiseToRupees, rupeesToPaise } from "@/components/admin/api";
+import {
+  Badge,
+  Button,
+  Card,
+  PriceTag,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from "@/components/ui";
 
 type Category = { id: string; name: string };
 
@@ -205,9 +215,7 @@ export default function ProductsPage() {
               colour: variant.colour || undefined,
               size: variant.size || undefined,
               sku: variant.sku || undefined,
-              priceOverridePaise: variant.priceRupees
-                ? rupeesToPaise(variant.priceRupees)
-                : null,
+              priceOverridePaise: variant.priceRupees ? rupeesToPaise(variant.priceRupees) : null,
               stock: Number(variant.stock) || 0,
               isActive: variant.isActive,
             })),
@@ -294,9 +302,7 @@ export default function ProductsPage() {
         if (found) {
           setEditing(found);
           setForm((current) =>
-            current
-              ? { ...current, images: found.images.map((image) => image.url) }
-              : current,
+            current ? { ...current, images: found.images.map((image) => image.url) } : current,
           );
         }
       } else {
@@ -325,7 +331,10 @@ export default function ProductsPage() {
         const found = refreshed.data.find((product) => product.id === form.id);
         if (found) {
           setEditing(found);
-          update("images", found.images.map((item) => item.url));
+          update(
+            "images",
+            found.images.map((item) => item.url),
+          );
         }
       } catch (error) {
         setMessage(error instanceof Error ? error.message : "Delete image failed");
@@ -421,97 +430,74 @@ export default function ProductsPage() {
   const draftVariants = form?.variants ?? [];
 
   return (
-    <main className="mx-auto max-w-6xl p-6">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Products</h1>
-        <button className="rounded bg-black px-4 py-2 text-white" onClick={startCreate}>
-          New product
-        </button>
+    <main className={styles.page}>
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>Products</h1>
+        <Button onClick={startCreate}>New product</Button>
       </div>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
-      {loading && <p>Loading products...</p>}
+      {message && <p className={styles.message}>{message}</p>}
+      {loading && <p className={styles.text}>Loading products...</p>}
 
       {form && (
-        <form onSubmit={handleSave} className="mb-8 grid gap-3 rounded border bg-white p-4">
-          <h2 className="text-lg font-semibold">{form.id ? "Edit product" : "New product"}</h2>
-          <label>
-            Name
-            <input
+        <form onSubmit={handleSave} className={`${styles.panel} ${styles.fields}`}>
+          <h2 className={styles.panelTitle}>{form.id ? "Edit product" : "New product"}</h2>
+          <TextField
+            label="Name"
+            required
+            value={form.name}
+            onChange={(event) => update("name", event.target.value)}
+          />
+          <TextAreaField
+            label="Description"
+            required
+            value={form.description}
+            onChange={(event) => update("description", event.target.value)}
+          />
+          <SelectField
+            label="Category"
+            required
+            value={form.categoryId}
+            onChange={(event) => update("categoryId", event.target.value)}
+          >
+            <option value="">Select category</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </SelectField>
+          <div className={`${styles.grid} ${styles.gridTwo}`}>
+            <TextField
+              label="Base price (₹)"
               required
-              className="mt-1 w-full rounded border p-2"
-              value={form.name}
-              onChange={(event) => update("name", event.target.value)}
+              type="number"
+              min="0"
+              step="0.01"
+              value={form.basePriceRupees}
+              onChange={(event) => update("basePriceRupees", event.target.value)}
             />
-          </label>
-          <label>
-            Description
-            <textarea
-              required
-              className="mt-1 w-full rounded border p-2"
-              value={form.description}
-              onChange={(event) => update("description", event.target.value)}
+            <TextField
+              label="Compare at price (₹)"
+              type="number"
+              min="0"
+              step="0.01"
+              value={form.compareAtRupees}
+              onChange={(event) => update("compareAtRupees", event.target.value)}
             />
-          </label>
-          <label>
-            Category
-            <select
-              required
-              className="mt-1 w-full rounded border p-2"
-              value={form.categoryId}
-              onChange={(event) => update("categoryId", event.target.value)}
-            >
-              <option value="">Select category</option>
-              {categories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="grid gap-3 md:grid-cols-2">
-            <label>
-              Base price (₹)
-              <input
-                required
-                type="number"
-                min="0"
-                step="0.01"
-                className="mt-1 w-full rounded border p-2"
-                value={form.basePriceRupees}
-                onChange={(event) => update("basePriceRupees", event.target.value)}
-              />
-            </label>
-            <label>
-              Compare at price (₹)
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                className="mt-1 w-full rounded border p-2"
-                value={form.compareAtRupees}
-                onChange={(event) => update("compareAtRupees", event.target.value)}
-              />
-            </label>
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            <label>
-              Prep time
-              <input
-                className="mt-1 w-full rounded border p-2"
-                value={form.prepTime}
-                onChange={(event) => update("prepTime", event.target.value)}
-              />
-            </label>
-            <label>
-              Tags (comma separated)
-              <input
-                className="mt-1 w-full rounded border p-2"
-                value={form.tags}
-                onChange={(event) => update("tags", event.target.value)}
-              />
-            </label>
+          <div className={`${styles.grid} ${styles.gridTwo}`}>
+            <TextField
+              label="Prep time"
+              value={form.prepTime}
+              onChange={(event) => update("prepTime", event.target.value)}
+            />
+            <TextField
+              label="Tags (comma separated)"
+              value={form.tags}
+              onChange={(event) => update("tags", event.target.value)}
+            />
           </div>
-          <div className="flex flex-wrap gap-4 text-sm">
+          <div className={styles.checks}>
             {(
               [
                 ["isActive", "Active"],
@@ -521,7 +507,7 @@ export default function ProductsPage() {
                 ["isCustomisable", "Customisable"],
               ] as const
             ).map(([key, label]) => (
-              <label key={key} className="flex items-center gap-2">
+              <label key={key}>
                 <input
                   type="checkbox"
                   checked={form[key]}
@@ -532,218 +518,226 @@ export default function ProductsPage() {
             ))}
           </div>
 
-          <div className="rounded border p-3">
-            <p className="mb-2 font-medium">Images</p>
-            <div className="mb-2 flex flex-wrap gap-2">
-              {form.images.map((url) => (
-                <div key={url} className="relative">
-                  <img src={url} alt="" className="h-20 w-20 rounded object-cover" />
-                  <button
-                    type="button"
-                    className="absolute right-0 top-0 rounded bg-white px-1 text-xs"
-                    onClick={() => void handleDeleteImage(url)}
-                  >
-                    x
-                  </button>
-                </div>
-              ))}
+          <div className={styles.panel}>
+            <div className={styles.rows}>
+              <p className={styles.text}>Images</p>
+              <div className={styles.imageGrid}>
+                {form.images.map((url) => (
+                  <div key={url} className={styles.imageWrap}>
+                    <img src={url} alt="" className={styles.thumb} />
+                    <button
+                      type="button"
+                      className={styles.imageRemove}
+                      onClick={() => void handleDeleteImage(url)}
+                    >
+                      x
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.row}>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  disabled={uploading}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) void handleUpload(file);
+                    event.target.value = "";
+                  }}
+                />
+                {uploading && <span className={styles.smallText}>Uploading...</span>}
+              </div>
             </div>
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              disabled={uploading}
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (file) void handleUpload(file);
-                event.target.value = "";
-              }}
-            />
-            {uploading && <span className="ml-2 text-sm">Uploading...</span>}
           </div>
 
           {!form.id && (
-            <div className="rounded border p-3">
-              <p className="mb-2 font-medium">Variants (optional)</p>
-              {draftVariants.map((variant, index) => (
-                <div key={index} className="mb-2 grid gap-2 md:grid-cols-4">
-                  <input
-                    placeholder="Name"
-                    className="rounded border p-2"
-                    value={variant.name}
-                    onChange={(event) => {
-                      const next = [...draftVariants];
-                      next[index] = { ...variant, name: event.target.value };
-                      update("variants", next);
-                    }}
-                  />
-                  <input
-                    placeholder="Stock"
-                    type="number"
-                    min="0"
-                    className="rounded border p-2"
-                    value={variant.stock}
-                    onChange={(event) => {
-                      const next = [...draftVariants];
-                      next[index] = { ...variant, stock: event.target.value };
-                      update("variants", next);
-                    }}
-                  />
-                  <input
-                    placeholder="Price override ₹"
-                    type="number"
-                    min="0"
-                    className="rounded border p-2"
-                    value={variant.priceRupees}
-                    onChange={(event) => {
-                      const next = [...draftVariants];
-                      next[index] = { ...variant, priceRupees: event.target.value };
-                      update("variants", next);
-                    }}
-                  />
-                  <button
+            <div className={styles.panel}>
+              <div className={styles.rows}>
+                <p className={styles.text}>Variants (optional)</p>
+                {draftVariants.map((variant, index) => (
+                  <div key={index} className={`${styles.grid} ${styles.gridFour}`}>
+                    <input
+                      placeholder="Name"
+                      value={variant.name}
+                      onChange={(event) => {
+                        const next = [...draftVariants];
+                        next[index] = { ...variant, name: event.target.value };
+                        update("variants", next);
+                      }}
+                    />
+                    <input
+                      placeholder="Stock"
+                      type="number"
+                      min="0"
+                      value={variant.stock}
+                      onChange={(event) => {
+                        const next = [...draftVariants];
+                        next[index] = { ...variant, stock: event.target.value };
+                        update("variants", next);
+                      }}
+                    />
+                    <input
+                      placeholder="Price override ₹"
+                      type="number"
+                      min="0"
+                      value={variant.priceRupees}
+                      onChange={(event) => {
+                        const next = [...draftVariants];
+                        next[index] = { ...variant, priceRupees: event.target.value };
+                        update("variants", next);
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() =>
+                        update(
+                          "variants",
+                          draftVariants.filter((_, itemIndex) => itemIndex !== index),
+                        )
+                      }
+                    >
+                      Remove
+                    </Button>
+                  </div>
+                ))}
+                <div>
+                  <Button
                     type="button"
-                    className="rounded border px-2"
-                    onClick={() =>
-                      update(
-                        "variants",
-                        draftVariants.filter((_, itemIndex) => itemIndex !== index),
-                      )
-                    }
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => update("variants", [...draftVariants, { ...emptyVariant }])}
                   >
-                    Remove
-                  </button>
+                    Add variant
+                  </Button>
                 </div>
-              ))}
-              <button
-                type="button"
-                className="rounded border px-3 py-1 text-sm"
-                onClick={() => update("variants", [...draftVariants, { ...emptyVariant }])}
-              >
-                Add variant
-              </button>
+              </div>
             </div>
           )}
 
-          <div className="flex gap-2">
-            <button type="submit" disabled={saving} className="rounded bg-black px-4 py-2 text-white">
+          <div className={styles.actions}>
+            <Button type="submit" disabled={saving}>
               {saving ? "Saving..." : form.id ? "Save changes" : "Create product"}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="rounded border px-4 py-2"
+              variant="secondary"
               onClick={() => {
                 setForm(null);
                 setEditing(null);
               }}
             >
               Close
-            </button>
+            </Button>
           </div>
         </form>
       )}
 
       {editing && (
-        <section className="mb-8 rounded border bg-white p-4">
-          <h2 className="mb-3 text-lg font-semibold">Variants for {editing.name}</h2>
-          {editing.variants.length === 0 && <p className="mb-3 text-sm">No variants yet.</p>}
-          {editing.variants.map((variant) => (
-            <div key={variant.id} className="mb-2 grid gap-2 md:grid-cols-6">
-              <input
-                className="rounded border p-2"
-                value={variant.name}
-                onChange={(event) => changeEditingVariant({ ...variant, name: event.target.value })}
-              />
-              <input
-                className="rounded border p-2"
-                type="number"
-                min="0"
-                value={variant.stock}
-                onChange={(event) =>
-                  changeEditingVariant({ ...variant, stock: Number(event.target.value) })
-                }
-              />
-              <input
-                className="rounded border p-2"
-                type="number"
-                min="0"
-                placeholder="Override ₹"
-                value={variant.priceOverridePaise === null ? "" : variant.priceOverridePaise / 100}
-                onChange={(event) =>
-                  changeEditingVariant({
-                    ...variant,
-                    priceOverridePaise: event.target.value ? rupeesToPaise(event.target.value) : null,
-                  })
-                }
-              />
-              <label className="flex items-center gap-2 text-sm">
+        <section className={styles.panel}>
+          <div className={styles.rows}>
+            <h2 className={styles.panelTitle}>Variants for {editing.name}</h2>
+            {editing.variants.length === 0 && <p className={styles.text}>No variants yet.</p>}
+            {editing.variants.map((variant) => (
+              <div key={variant.id} className={`${styles.grid} ${styles.gridFour}`}>
                 <input
-                  type="checkbox"
-                  checked={variant.isActive}
+                  value={variant.name}
                   onChange={(event) =>
-                    changeEditingVariant({ ...variant, isActive: event.target.checked })
+                    changeEditingVariant({ ...variant, name: event.target.value })
                   }
                 />
-                Active
-              </label>
-              <button
+                <input
+                  type="number"
+                  min="0"
+                  value={variant.stock}
+                  onChange={(event) =>
+                    changeEditingVariant({ ...variant, stock: Number(event.target.value) })
+                  }
+                />
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="Override ₹"
+                  value={
+                    variant.priceOverridePaise === null ? "" : variant.priceOverridePaise / 100
+                  }
+                  onChange={(event) =>
+                    changeEditingVariant({
+                      ...variant,
+                      priceOverridePaise: event.target.value
+                        ? rupeesToPaise(event.target.value)
+                        : null,
+                    })
+                  }
+                />
+                <label className={styles.row}>
+                  <input
+                    type="checkbox"
+                    checked={variant.isActive}
+                    onChange={(event) =>
+                      changeEditingVariant({ ...variant, isActive: event.target.checked })
+                    }
+                  />
+                  Active
+                </label>
+                <Button type="button" size="sm" onClick={() => void handleSaveVariant(variant)}>
+                  Save
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => void handleDeleteVariant(variant)}
+                >
+                  Delete
+                </Button>
+              </div>
+            ))}
+            <div>
+              <Button
                 type="button"
-                className="rounded bg-black px-2 py-1 text-sm text-white"
-                onClick={() => void handleSaveVariant(variant)}
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  const name = window.prompt("Variant name");
+                  if (!name) return;
+                  void handleAddVariantToExisting({ ...emptyVariant, name });
+                }}
               >
-                Save
-              </button>
-              <button
-                type="button"
-                className="rounded border px-2 py-1 text-sm"
-                onClick={() => void handleDeleteVariant(variant)}
-              >
-                Delete
-              </button>
+                Add variant
+              </Button>
             </div>
-          ))}
-          <button
-            type="button"
-            className="mt-2 rounded border px-3 py-1 text-sm"
-            onClick={() => {
-              const name = window.prompt("Variant name");
-              if (!name) return;
-              void handleAddVariantToExisting({ ...emptyVariant, name });
-            }}
-          >
-            Add variant
-          </button>
+          </div>
         </section>
       )}
 
       {!loading && (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className={`${styles.grid} ${styles.gridThree}`}>
           {products.map((product) => (
-            <article key={product.id} className="rounded border bg-white p-4">
+            <Card key={product.id} className={styles.card}>
               {product.images[0] && (
-                <img
-                  src={product.images[0].url}
-                  alt=""
-                  className="mb-3 h-40 w-full rounded object-cover"
-                />
+                <img src={product.images[0].url} alt="" className={styles.thumbLarge} />
               )}
-              <h3 className="font-semibold">{product.name}</h3>
-              <p className="text-sm text-gray-600">{product.category.name}</p>
-              <p className="mt-1">₹{paiseToRupees(product.basePricePaise)}</p>
-              <p className="text-sm">
-                {product.variants.length} variants · {product.isActive ? "Active" : "Hidden"}
+              <h3 className={styles.cardTitle}>{product.name}</h3>
+              <p className={styles.mutedText}>{product.category.name}</p>
+              <PriceTag paise={product.basePricePaise} />
+              <p className={styles.text}>
+                {product.variants.length} variants ·{" "}
+                <Badge tone={product.isActive ? "green" : "default"}>
+                  {product.isActive ? "Active" : "Hidden"}
+                </Badge>
               </p>
-              <div className="mt-3 flex gap-2">
-                <button className="rounded border px-3 py-1 text-sm" onClick={() => startEdit(product)}>
+              <div className={styles.actions}>
+                <Button variant="secondary" size="sm" onClick={() => startEdit(product)}>
                   Edit
-                </button>
-                <button
-                  className="rounded border px-3 py-1 text-sm text-red-600"
-                  onClick={() => void handleDelete(product)}
-                >
+                </Button>
+                <Button variant="danger" size="sm" onClick={() => void handleDelete(product)}>
                   Delete
-                </button>
+                </Button>
               </div>
-            </article>
+            </Card>
           ))}
         </div>
       )}

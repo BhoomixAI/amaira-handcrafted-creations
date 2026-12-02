@@ -3,6 +3,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 
 import { adminFetch } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Badge, Button, Card, TextAreaField, TextField } from "@/components/ui";
 
 type Category = {
   id: string;
@@ -106,93 +108,81 @@ export default function CategoriesPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Categories</h1>
-        <button
-          className="rounded bg-black px-4 py-2 text-white"
-          onClick={() => setForm({ ...emptyForm })}
-        >
-          New category
-        </button>
+    <div className={styles.page}>
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>Categories</h1>
+        <Button onClick={() => setForm({ ...emptyForm })}>New category</Button>
       </div>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+      {message && <p className={styles.message}>{message}</p>}
 
       {form && (
-        <form onSubmit={handleSubmit} className="mb-6 grid gap-3 rounded border bg-white p-4">
-          <h2 className="text-lg font-semibold">{form.id ? "Edit category" : "New category"}</h2>
-          <label>
-            Name
-            <input
+        <form onSubmit={handleSubmit} className={styles.panel}>
+          <h2 className={styles.panelTitle}>{form.id ? "Edit category" : "New category"}</h2>
+          <div className={styles.fields}>
+            <TextField
+              label="Name"
               required
-              className="mt-1 w-full rounded border p-2"
               value={form.name}
               onChange={(event) => update("name", event.target.value)}
             />
-          </label>
-          <label>
-            Description
-            <textarea
-              className="mt-1 w-full rounded border p-2"
+            <TextAreaField
+              label="Description"
               value={form.description}
               onChange={(event) => update("description", event.target.value)}
             />
-          </label>
-          <label>
-            Image URL
-            <input
-              className="mt-1 w-full rounded border p-2"
+            <TextField
+              label="Image URL"
               placeholder="https://res.cloudinary.com/..."
               value={form.imageUrl}
               onChange={(event) => update("imageUrl", event.target.value)}
             />
-          </label>
-          <div className="grid gap-3 md:grid-cols-2">
-            <label>
-              Sort order
-              <input
+            <div className={`${styles.grid} ${styles.gridTwo}`}>
+              <TextField
+                label="Sort order"
                 type="number"
                 min="0"
-                className="mt-1 w-full rounded border p-2"
                 value={form.sortOrder}
                 onChange={(event) => update("sortOrder", event.target.value)}
               />
-            </label>
-            <label className="flex items-center gap-2 self-end">
-              <input
-                type="checkbox"
-                checked={form.isActive}
-                onChange={(event) => update("isActive", event.target.checked)}
-              />
-              Active
-            </label>
-          </div>
-          <div className="flex gap-2">
-            <button type="submit" className="rounded bg-black px-4 py-2 text-white">
-              {form.id ? "Save changes" : "Create category"}
-            </button>
-            <button type="button" className="rounded border px-4 py-2" onClick={() => setForm(null)}>
-              Close
-            </button>
+              <div className={styles.checks}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={form.isActive}
+                    onChange={(event) => update("isActive", event.target.checked)}
+                  />
+                  Active
+                </label>
+              </div>
+            </div>
+            <div className={styles.actions}>
+              <Button type="submit">{form.id ? "Save changes" : "Create category"}</Button>
+              <Button type="button" variant="quiet" onClick={() => setForm(null)}>
+                Close
+              </Button>
+            </div>
           </div>
         </form>
       )}
 
       {loading ? (
-        <p>Loading categories...</p>
+        <p className={styles.mutedText}>Loading categories...</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className={`${styles.grid} ${styles.gridTwo}`}>
           {categories.map((category) => (
-            <article key={category.id} className="rounded border bg-white p-4">
-              <h3 className="font-semibold">{category.name}</h3>
-              <p className="text-sm text-gray-600">{category.description || "No description"}</p>
-              <p className="mt-2 text-sm">
+            <Card key={category.id} className={styles.card}>
+              <h3 className={styles.cardTitle}>{category.name}</h3>
+              <p className={styles.mutedText}>{category.description || "No description"}</p>
+              <p className={styles.smallText}>
                 {category.productCount} products · sort {category.sortOrder} ·{" "}
-                {category.isActive ? "Active" : "Hidden"}
+                <Badge tone={category.isActive ? "green" : "rose"}>
+                  {category.isActive ? "Active" : "Hidden"}
+                </Badge>
               </p>
-              <div className="mt-3 flex gap-2">
-                <button
-                  className="rounded border px-3 py-1 text-sm"
+              <div className={styles.actions}>
+                <Button
+                  variant="quiet"
+                  size="sm"
                   onClick={() =>
                     setForm({
                       id: category.id,
@@ -205,18 +195,15 @@ export default function CategoriesPage() {
                   }
                 >
                   Edit
-                </button>
-                <button
-                  className="rounded border px-3 py-1 text-sm text-red-600"
-                  onClick={() => void handleDelete(category)}
-                >
+                </Button>
+                <Button variant="danger" size="sm" onClick={() => void handleDelete(category)}>
                   Delete
-                </button>
+                </Button>
               </div>
-            </article>
+            </Card>
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

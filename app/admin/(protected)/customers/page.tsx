@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 
 import { adminFetch } from "@/components/admin/api";
+import styles from "@/components/admin/admin.module.css";
+import { Button, Card, TextField } from "@/components/ui";
 
 type Customer = {
   id: string;
@@ -39,44 +41,42 @@ export default function CustomersPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <h1 className="mb-4 text-2xl font-bold">Customers</h1>
-      {message && <p className="mb-4 rounded bg-yellow-50 p-2 text-sm">{message}</p>}
+    <div className={styles.page}>
+      <h1 className={styles.pageTitle}>Customers</h1>
+      {message && <p className={styles.message}>{message}</p>}
       <form
-        className="mb-4 flex gap-2"
+        className={styles.toolbar}
         onSubmit={(event) => {
           event.preventDefault();
           void load(query);
         }}
       >
-        <input
-          className="w-full rounded border p-2"
+        <TextField
+          label="Search customers"
           placeholder="Search name or phone"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <button className="rounded bg-black px-4 py-2 text-white" type="submit">
-          Search
-        </button>
+        <Button type="submit">Search</Button>
       </form>
       {loading ? (
-        <p>Loading customers...</p>
+        <p className={styles.mutedText}>Loading customers...</p>
       ) : customers.length === 0 ? (
-        <p>No customers found.</p>
+        <p className={styles.mutedText}>No customers found.</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className={`${styles.grid} ${styles.gridTwo}`}>
           {customers.map((customer) => (
-            <article key={customer.id} className="rounded border bg-white p-4">
-              <h3 className="font-semibold">{customer.name || "Unnamed customer"}</h3>
-              <p className="text-sm">{customer.email || "No email"}</p>
-              <p className="text-sm">{customer.phone || "No phone"}</p>
-              <p className="mt-2 text-sm text-gray-600">
+            <Card key={customer.id} className={styles.card}>
+              <h3 className={styles.cardTitle}>{customer.name || "Unnamed customer"}</h3>
+              <p className={styles.text}>{customer.email || "No email"}</p>
+              <p className={styles.text}>{customer.phone || "No phone"}</p>
+              <p className={styles.mutedText}>
                 Joined {new Date(customer.createdAt).toLocaleDateString()}
               </p>
-            </article>
+            </Card>
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

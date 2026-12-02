@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ButtonLink } from "@/components/ui";
+
+import styles from "@/components/admin/admin.module.css";
+import { Button, ButtonLink, Card, TextField } from "@/components/ui";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -36,50 +38,34 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
-      <div className="bg-white rounded-lg p-8 shadow-md max-w-md w-full">
-        <h2 className="text-2xl font-bold mb-6">Admin Login</h2>
-
-        {error && <p className="text-red-600 mb-4">{error}</p>}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label>Email</label>
-            <input
-              name="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@amaira-handcraft.com"
-              required
-            />
-          </div>
-
-          <div>
-            <label>Password</label>
-            <input
-              name="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••••"
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2 bg-indigo-600 text-white font-medium rounded-md"
-          >
-            {loading ? "Logging in..." : "Sign in"}
-          </button>
+    <div className={styles.loginPage}>
+      <Card className={styles.loginCard}>
+        <h1 className={styles.loginTitle}>Admin login</h1>
+        {error && <p className={styles.errorText}>{error}</p>}
+        <form onSubmit={handleSubmit} className={styles.fields}>
+          <TextField
+            label="Email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="admin@amaira-handcraft.com"
+            required
+          />
+          <TextField
+            label="Password"
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+          />
+          <Button type="submit" block loading={loading}>
+            Sign in
+          </Button>
         </form>
-
-        <p className="text-center mt-6 text-sm">
-          New to the site? <ButtonLink href="/">Continue as customer</ButtonLink>
+        <p className={styles.smallText}>
+          New to the site? <ButtonLink href="/" variant="quiet" size="sm">Continue as customer</ButtonLink>
         </p>
-      </div>
+      </Card>
     </div>
   );
 }
