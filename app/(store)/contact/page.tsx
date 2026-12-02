@@ -2,6 +2,8 @@ import { Badge, ButtonLink, Card } from "@/components/ui";
 import styles from "@/components/content/content.module.css";
 import { getStoreSettings } from "@/server/services/settings";
 
+export const dynamic = "force-dynamic";
+
 function placeholder(label: string): string {
   return `${label} not added yet. Please contact us on Instagram.`;
 }

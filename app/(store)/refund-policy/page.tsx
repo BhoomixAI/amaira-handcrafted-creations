@@ -2,6 +2,8 @@ import { ButtonLink, Card } from "@/components/ui";
 import styles from "@/components/content/content.module.css";
 import { getStoreSettings } from "@/server/services/settings";
 
+export const dynamic = "force-dynamic";
+
 function PolicySection({ title, text }: { title: string; text?: string | null }) {
   const value = text?.trim();
 

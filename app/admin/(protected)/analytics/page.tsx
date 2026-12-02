@@ -3,7 +3,7 @@ import { Card } from "@/components/ui";
 import { formatPaise } from "@/lib/format";
 import { getAnalytics } from "@/server/services/admin/analytics";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function AnalyticsPage() {
   const analytics = await getAnalytics();

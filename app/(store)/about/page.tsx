@@ -2,6 +2,8 @@ import { Badge, ButtonLink, Card } from "@/components/ui";
 import styles from "@/components/content/content.module.css";
 import { getStoreSettings } from "@/server/services/settings";
 
+export const dynamic = "force-dynamic";
+
 export default async function AboutPage() {
   const settings = await getStoreSettings();
   const founderStory = settings.founderStory?.trim();
