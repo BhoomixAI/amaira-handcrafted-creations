@@ -1,9 +1,9 @@
-# Launch roadmap
+﻿# Launch roadmap
 
 Track progress from "backend done" to "launch-ready". Tick each slice only after it is
 committed and typecheck, lint, test and format checks pass.
 
-## Phase 0 — Cleanup
+## Phase 0 â€” Cleanup
 
 - [x] 0.1 Remove the stray nested empty `.git` in `amaira-handcrafted-creations/`
 - [x] 0.2 Add `.github/workflows/ci.yml` (install, prisma generate, typecheck, lint, test, format:check)
@@ -11,7 +11,7 @@ committed and typecheck, lint, test and format checks pass.
 - [x] 0.4 Add Cloudinary `remotePatterns` to `next.config.ts`
 - [x] 0.5 Document a local production build via `.env.production.local.example`
 
-## Phase 1 — Storefront
+## Phase 1 â€” Storefront
 
 - [x] 1.1 Foundation: tokens, `next/font`, `(store)` layout, header, mobile drawer, footer, UI primitives, typed API helper, `/dev/ui`
 - [x] 1.2 Home page (all prototype sections from home API)
@@ -29,7 +29,7 @@ committed and typecheck, lint, test and format checks pass.
 - [x] 1.11a Admin Settings lets owner edit delivery, featured coupon, contact, story, policies.
 - [ ] 1.12 404/500 pages, SEO metadata, Open Graph images; sitemap/robots exist.
 
-## Phase 2 — Owner dashboard (`/admin`)
+## Phase 2 â€” Owner dashboard (`/admin`)
 
 - [x] 2.1 Admin login + protected layout (sidebar, mobile)
 - [x] 2.2 Overview/analytics (today/7d/30d orders+revenue, pending, new custom requests, low stock, top products)
@@ -38,14 +38,14 @@ committed and typecheck, lint, test and format checks pass.
 - [x] 2.5 Custom requests list + detail
 - [x] 2.6 Coupons, reviews, customers, settings
 
-## Phase 3 — Backend refinements
+## Phase 3 â€” Backend refinements
 
-- [ ] 3.1 Razorpay refunds API + refund webhooks + tests
-- [ ] 3.2 Upstash Redis rate limiting behind existing interface
-- [ ] 3.3 Notification service (SMS MSG91 + console) on order/status/quote, tests
-- [ ] 3.4 Customer review submission (verified purchasers, moderation) + UI
+- [x] 3.1 Razorpay refunds API + refund webhooks + tests
+- [x] 3.2 Upstash Redis rate limiting behind existing interface
+- [x] 3.3 Notification service (SMS MSG91 + console) on order/status/quote, tests
+- [x] 3.4 Customer review submission (verified purchasers, moderation) + UI
 
-## Phase 4 — Quality
+## Phase 4 â€” Quality
 
 - [ ] 4.1 Playwright E2E: customer journey and admin status change
 - [ ] 4.2 Final pass + README update
@@ -58,3 +58,4 @@ committed and typecheck, lint, test and format checks pass.
 - Dynamic data: client components calling existing `/api/**` routes through a typed helper.
   Server components are used for layout, static content and SEO metadata only.
 - `/dev/ui` is a non-production showcase page.
+
