@@ -80,7 +80,7 @@ export function AccountOrderView({ orderNumber }: { orderNumber: string }) {
         </div>
 
         <OrderTimeline order={order} />
-        <OrderDetails order={order} />
+        <OrderDetails order={order} allowReview />
 
         {order.canRequestCancellation ? (
           cancelOpen ? (

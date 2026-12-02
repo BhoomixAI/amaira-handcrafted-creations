@@ -13,6 +13,7 @@ import { ProductImage } from "@/components/product-image";
 import { useCart } from "@/components/providers/cart";
 import { useToast } from "@/components/providers/toast";
 import { useWishlist } from "@/components/providers/wishlist";
+import { ReviewForm } from "./review-form";
 import styles from "./product.module.css";
 
 const COLOUR_SWATCHES: Record<string, string> = {
@@ -291,7 +292,7 @@ export function ProductView({ slug }: { slug: string }) {
                 <p className={styles.reviewText}>{review.text}</p>
                 <span className={styles.reviewName}>
                   {review.name}
-                  {review.source ? ` · ${review.source}` : ""}
+                  {review.source ? ` A� ${review.source}` : ""}
                 </span>
               </Card>
             ))}
@@ -303,6 +304,7 @@ export function ProductView({ slug }: { slug: string }) {
             </p>
           </Card>
         )}
+        <ReviewForm productId={product.id} />
       </section>
 
       {related.length ? (
