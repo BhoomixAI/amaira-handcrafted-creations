@@ -11,3 +11,4 @@ amaira-handcrafted-creations/
 generated/
 coverage/
 *.tsbuildinfo
+.env*
