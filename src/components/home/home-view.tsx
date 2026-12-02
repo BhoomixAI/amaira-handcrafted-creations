@@ -254,7 +254,7 @@ export function HomeView() {
         <div className={styles.offer}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <span className={styles.offerKicker}>Special offer · demo</span>
-            <span className={styles.offerTitle}>10% off with code HAPPY10</span>
+            <span className={styles.offerTitle}>10% off with code DEMO10</span>
             <span className={styles.offerText}>
               Apply it in your cart. Real offers are set by the owner in the dashboard.
             </span>

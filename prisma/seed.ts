@@ -301,10 +301,10 @@ async function main(): Promise<void> {
   }
 
   await prisma.coupon.upsert({
-    where: { code: "HAPPY10" },
+    where: { code: "DEMO10" },
     update: {},
     create: {
-      code: "HAPPY10",
+      code: "DEMO10",
       description: "Demo coupon from the prototype. Change or remove before go-live.",
       type: "PERCENT",
       value: 1000,
