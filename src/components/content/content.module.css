@@ -126,6 +126,12 @@
   padding-left: 22px;
 }
 
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .socialLink {
   display: inline-flex;
   align-items: center;

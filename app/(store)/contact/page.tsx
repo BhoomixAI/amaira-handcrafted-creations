@@ -1,7 +1,19 @@
 import { Badge, ButtonLink, Card } from "@/components/ui";
 import styles from "@/components/content/content.module.css";
+import { getStoreSettings } from "@/server/services/settings";
 
-export default function ContactPage() {
+function placeholder(label: string): string {
+  return `${label} not added yet. Please contact us on Instagram.`;
+}
+
+export default async function ContactPage() {
+  const settings = await getStoreSettings();
+  const address = settings.addressText?.trim() || "Delhi, India";
+  const phone = settings.shopPhone?.trim() || placeholder("Phone");
+  const whatsapp = settings.whatsappNumber?.trim() || placeholder("WhatsApp");
+  const email = settings.shopEmail?.trim() || placeholder("Email");
+  const instagramUrl = settings.instagramUrl?.trim();
+
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Contact Us</h1>
@@ -11,31 +23,37 @@ export default function ContactPage() {
       <div className={`${styles.grid} ${styles.contactGrid}`}>
         <Card className={styles.card}>
           <h4>Address</h4>
-          <p className={styles.note}>Delhi, India</p>
+          <p className={styles.note}>{address}</p>
         </Card>
         <Card className={styles.card}>
           <h4>Phone</h4>
-          <p className={styles.note}>+91 98765 43210</p>
+          <p className={styles.note}>{phone}</p>
+        </Card>
+        <Card className={styles.card}>
+          <h4>WhatsApp</h4>
+          <p className={styles.note}>{whatsapp}</p>
         </Card>
         <Card className={styles.card}>
           <h4>Email</h4>
-          <p className={styles.note}>info@amairahandcraft.com</p>
+          <p className={styles.note}>{email}</p>
         </Card>
       </div>
       <section className={styles.section}>
         <p>
           <Badge tone="rose">Say hello on social</Badge>
         </p>
-        <div className={styles.linkRow}>
+        {instagramUrl ? (
           <a
-            href="https://www.instagram.com/amairahandcraft_creation/"
+            href={instagramUrl}
             target="_blank"
             rel="noreferrer"
             className={styles.socialLink}
           >
             @amairahandcraft_creation
           </a>
-        </div>
+        ) : (
+          <p className={styles.note}>{placeholder("Instagram")}</p>
+        )}
       </section>
       <div className={styles.actions}>
         <ButtonLink href="/shop">Visit our shop</ButtonLink>

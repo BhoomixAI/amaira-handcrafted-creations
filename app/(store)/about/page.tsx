@@ -1,7 +1,11 @@
 import { Badge, ButtonLink, Card } from "@/components/ui";
 import styles from "@/components/content/content.module.css";
+import { getStoreSettings } from "@/server/services/settings";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const settings = await getStoreSettings();
+  const founderStory = settings.founderStory?.trim();
+
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>About Amaira Handcraft Creation</h1>
@@ -19,6 +23,20 @@ export default function AboutPage() {
           artisans, and creating memorable gifting experiences for our customers.
         </p>
       </Card>
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Our story</h2>
+        <Card className={styles.prose}>
+          {founderStory ? (
+            founderStory.split(/\n{2,}/).map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))
+          ) : (
+            <p className={styles.note}>
+              Founder story coming soon. Please check back or message us on Instagram.
+            </p>
+          )}
+        </Card>
+      </section>
       <div className={styles.actions}>
         <ButtonLink href="/shop">Explore our collection</ButtonLink>
       </div>
