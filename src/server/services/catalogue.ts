@@ -2,6 +2,8 @@ import { Prisma } from "../../generated/prisma/client";
 import { paginated, type Pagination } from "../http/pagination";
 import { notFound } from "../http/errors";
 import { prisma } from "../db";
+import { getFeaturedCoupon } from "./coupons";
+import { getStoreSettings } from "./settings";
 
 export const POPULARITY_WEIGHTS = { sale: 4, wishlist: 2, view: 1 } as const;
 export const VIEW_WINDOW_DAYS = 30;
@@ -274,6 +276,8 @@ export async function getProductBySlug(slug: string, visitorId?: string) {
 }
 
 export async function getHome() {
+  const settings = await getStoreSettings();
+  const featuredCoupon = await getFeaturedCoupon(settings.featuredCouponCode);
   const [featured, bestsellers, newArrivals, counts, categories, reviews] = await Promise.all([
     fetchProducts({ isActive: true, isFeatured: true }),
     fetchProducts({ isActive: true, isBestseller: true }),
@@ -294,6 +298,7 @@ export async function getHome() {
     featured: sortProducts(featured, "popular", counts).slice(0, 8).map(serialise),
     bestsellers: sortProducts(bestsellers, "popular", counts).slice(0, 8).map(serialise),
     newArrivals: sortProducts(newArrivals, "latest", counts).slice(0, 8).map(serialise),
+    featuredCoupon,
     categories,
     reviews: reviews.map((review) => ({
       id: review.id,

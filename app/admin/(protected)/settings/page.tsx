@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import styles from "@/components/admin/admin.module.css";
-import { Button, TextAreaField, TextField } from "@/components/ui";
+import { Button, SelectField, TextAreaField, TextField } from "@/components/ui";
 
 type Settings = {
   porterSameDayFee: number;
@@ -24,6 +24,7 @@ type Settings = {
   shippingPolicy: string | null;
   returnsPolicy: string | null;
   cancellationPolicy: string | null;
+  featuredCouponCode: string | null;
 };
 
 const defaults: Settings = {
@@ -45,19 +46,42 @@ const defaults: Settings = {
   shippingPolicy: "",
   returnsPolicy: "",
   cancellationPolicy: "",
+  featuredCouponCode: null,
 };
+
+type CouponOption = {
+  id: string;
+  code: string;
+  type: "PERCENT" | "FLAT";
+  value: number;
+  isActive: boolean;
+  startsAt: string | null;
+  endsAt: string | null;
+};
+
+function couponLabel(coupon: CouponOption): string {
+  const discount =
+    coupon.type === "PERCENT"
+      ? `${coupon.value / 100}% off`
+      : `₹${(coupon.value / 100).toFixed(2).replace(/\.00$/, "")} off`;
+  return `${coupon.code} (${discount})`;
+}
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<Settings>(defaults);
+  const [coupons, setCoupons] = useState<CouponOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    fetch("/api/admin/settings")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d?.settings) setSettings({ ...defaults, ...d.settings });
+    Promise.all([
+      fetch("/api/admin/settings").then((r) => r.json()),
+      fetch("/api/admin/coupons").then((r) => r.json()),
+    ])
+      .then(([settingsData, couponsData]) => {
+        if (settingsData?.settings) setSettings({ ...defaults, ...settingsData.settings });
+        if (Array.isArray(couponsData?.coupons)) setCoupons(couponsData.coupons);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -146,6 +170,19 @@ export default function AdminSettingsPage() {
           value={settings.cancellationPolicy ?? ""}
           onChange={(e) => set("cancellationPolicy", e.target.value || null)}
         />
+        <SelectField
+          label="Featured coupon (home banner)"
+          value={settings.featuredCouponCode ?? ""}
+          onChange={(e) => set("featuredCouponCode", e.target.value || null)}
+        >
+          <option value="">No featured coupon</option>
+          {coupons.map((coupon) => (
+            <option key={coupon.id} value={coupon.code}>
+              {couponLabel(coupon)}
+              {!coupon.isActive ? " (inactive)" : ""}
+            </option>
+          ))}
+        </SelectField>
         <TextField
           label="Porter same-day fee (paise)"
           type="number"

@@ -21,6 +21,7 @@ export type SettingsInput = Partial<{
   shippingPolicy: string | null;
   returnsPolicy: string | null;
   cancellationPolicy: string | null;
+  featuredCouponCode: string | null;
 }>;
 
 export async function getAdminSettings() {

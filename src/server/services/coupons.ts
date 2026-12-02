@@ -1,7 +1,14 @@
 import { Prisma } from "../../generated/prisma/client";
+import { formatPaise } from "../../lib/format";
 import { prisma } from "../db";
 import { validationError } from "../http/errors";
 import { couponDiscountPaise } from "../pricing";
+
+export type FeaturedCoupon = {
+  code: string;
+  description: string | null;
+  discountLabel: string;
+};
 
 export type ValidatedCoupon = {
   id: string;
@@ -55,6 +62,36 @@ export async function validateCouponCode(
     value: coupon.value,
     discountPaise: couponDiscountPaise(coupon, subtotalPaise),
     minOrderValuePaise: coupon.minOrderValue,
+  };
+}
+
+function percentLabel(basisPoints: number): string {
+  const percent = basisPoints / 100;
+  return `${Number.isInteger(percent) ? percent : percent.toFixed(2).replace(/\.?0+$/, "")}%`;
+}
+
+export async function getFeaturedCoupon(
+  rawCode: string | null | undefined,
+  client: Prisma.TransactionClient = prisma,
+): Promise<FeaturedCoupon | null> {
+  const code = rawCode?.trim().toUpperCase();
+  if (!code || !/^[A-Z0-9_-]{3,30}$/.test(code)) return null;
+
+  const coupon = await client.coupon.findUnique({ where: { code } });
+  if (!coupon || !coupon.isActive) return null;
+
+  const now = new Date();
+  if (coupon.startsAt && coupon.startsAt > now) return null;
+  if (coupon.endsAt && coupon.endsAt < now) return null;
+
+  const globalUses = await client.couponUsage.count({ where: { couponId: coupon.id } });
+  if (coupon.usageLimit !== null && globalUses >= coupon.usageLimit) return null;
+
+  return {
+    code: coupon.code,
+    description: coupon.description,
+    discountLabel:
+      coupon.type === "PERCENT" ? percentLabel(coupon.value) : formatPaise(coupon.value),
   };
 }
 

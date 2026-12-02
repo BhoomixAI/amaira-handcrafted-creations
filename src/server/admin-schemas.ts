@@ -167,5 +167,15 @@ export const settingsSchema = z
     shippingPolicy: z.string().trim().max(10000).nullable().optional(),
     returnsPolicy: z.string().trim().max(10000).nullable().optional(),
     cancellationPolicy: z.string().trim().max(10000).nullable().optional(),
+    featuredCouponCode: z
+      .union([
+        z
+          .string()
+          .trim()
+          .regex(/^[A-Z0-9_-]{3,30}$/),
+        z.literal(""),
+      ])
+      .nullable()
+      .optional(),
   })
   .refine((value) => Object.keys(value).length > 0, "No changes supplied");

@@ -15,6 +15,7 @@ export async function PATCH(request: NextRequest) {
       ...body,
       shopEmail: body.shopEmail === "" ? null : body.shopEmail,
       instagramUrl: body.instagramUrl === "" ? null : body.instagramUrl,
+      featuredCouponCode: body.featuredCouponCode === "" ? null : body.featuredCouponCode,
     });
     return { settings };
   });

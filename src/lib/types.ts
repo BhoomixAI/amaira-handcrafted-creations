@@ -62,10 +62,17 @@ export type Review = {
   createdAt: string;
 };
 
+export type FeaturedCoupon = {
+  code: string;
+  description: string | null;
+  discountLabel: string;
+};
+
 export type HomeData = {
   featured: Product[];
   bestsellers: Product[];
   newArrivals: Product[];
+  featuredCoupon: FeaturedCoupon | null;
   categories: Category[];
   reviews: Review[];
 };
