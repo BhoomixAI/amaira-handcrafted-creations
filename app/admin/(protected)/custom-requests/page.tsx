@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 import { adminFetch } from "@/components/admin/api";
@@ -26,27 +26,30 @@ export default function CustomRequestsPage() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
 
-  async function load(nextStatus = status, nextQuery = query) {
-    try {
-      const params = new URLSearchParams({ limit: "100" });
-      if (nextStatus) params.set("status", nextStatus);
-      if (nextQuery) params.set("q", nextQuery);
-      const result = await adminFetch<{ data: CustomRequest[] }>(
-        `/api/admin/custom-requests?${params.toString()}`,
-      );
-      setRequests(result.data);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not load custom requests");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const load = useCallback(
+    async (nextStatus = status, nextQuery = query) => {
+      try {
+        const params = new URLSearchParams({ limit: "100" });
+        if (nextStatus) params.set("status", nextStatus);
+        if (nextQuery) params.set("q", nextQuery);
+        const result = await adminFetch<{ data: CustomRequest[] }>(
+          `/api/admin/custom-requests?${params.toString()}`,
+        );
+        setRequests(result.data);
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "Could not load custom requests");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [query, status],
+  );
 
   useEffect(() => {
     queueMicrotask(() => {
       void load();
     });
-  }, []);
+  }, [load]);
 
   return (
     <div className={styles.page}>

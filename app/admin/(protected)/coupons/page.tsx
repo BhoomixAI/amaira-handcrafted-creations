@@ -141,9 +141,7 @@ export default function CouponsPage() {
   }
 
   function valueLabel(coupon: Coupon): string {
-    return coupon.type === "PERCENT"
-      ? `${coupon.value / 100}%`
-      : `₹${paiseToRupees(coupon.value)}`;
+    return coupon.type === "PERCENT" ? `${coupon.value / 100}%` : `₹${paiseToRupees(coupon.value)}`;
   }
 
   return (

@@ -1,9 +1,6 @@
 import { prisma } from "../../db";
 import { notFound, validationError } from "../../http/errors";
-import {
-  CUSTOM_REQUEST_STATUS_LABELS,
-  type LoadedCustomRequest,
-} from "../custom-requests";
+import { CUSTOM_REQUEST_STATUS_LABELS, type LoadedCustomRequest } from "../custom-requests";
 
 function serializeAdminCustomRequest(request: LoadedCustomRequest) {
   return {

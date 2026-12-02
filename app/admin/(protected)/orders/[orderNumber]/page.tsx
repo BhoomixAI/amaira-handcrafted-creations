@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
 import { adminFetch, paiseToRupees } from "@/components/admin/api";
@@ -70,7 +70,7 @@ export default function OrdersDetailPage() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
 
-  async function load() {
+  const load = useCallback(async () => {
     if (!orderNumber) return;
     try {
       const result = await adminFetch<{ order: Order }>(
@@ -83,13 +83,13 @@ export default function OrdersDetailPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [orderNumber]);
 
   useEffect(() => {
     queueMicrotask(() => {
       void load();
     });
-  }, [orderNumber]);
+  }, [load]);
 
   async function changeStatus() {
     if (!order) return;
@@ -188,7 +188,10 @@ export default function OrdersDetailPage() {
               Status: <Badge tone="amber">{order.statusLabel}</Badge>
             </p>
             <p className={styles.text}>
-              Payment: {order.paymentMethod} / <Badge tone={order.paymentStatus === "PAID" ? "green" : "amber"}>{order.paymentStatus}</Badge>
+              Payment: {order.paymentMethod} /{" "}
+              <Badge tone={order.paymentStatus === "PAID" ? "green" : "amber"}>
+                {order.paymentStatus}
+              </Badge>
             </p>
             <p className={styles.text}>Placed: {new Date(order.placedAt).toLocaleString()}</p>
             <p className={styles.text}>Total: ₹{paiseToRupees(order.totalPaise)}</p>
@@ -226,7 +229,11 @@ export default function OrdersDetailPage() {
       <section className={styles.panel}>
         <h2 className={styles.panelTitle}>Actions</h2>
         <div className={`${styles.grid} ${styles.gridThree}`}>
-          <SelectField label="New status" value={status} onChange={(event) => setStatus(event.target.value)}>
+          <SelectField
+            label="New status"
+            value={status}
+            onChange={(event) => setStatus(event.target.value)}
+          >
             {statuses.map((value) => (
               <option key={value} value={value}>
                 {value.replaceAll("_", " ")}

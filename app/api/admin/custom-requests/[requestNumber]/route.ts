@@ -2,7 +2,10 @@ import type { NextRequest } from "next/server";
 import { customRequestNumberSchema, customRequestUpdateSchema } from "@/server/admin-schemas";
 import { withAdmin } from "@/server/http/admin";
 import { parseJson } from "@/server/http/route";
-import { getAdminCustomRequest, updateCustomRequest } from "@/server/services/admin/custom-requests";
+import {
+  getAdminCustomRequest,
+  updateCustomRequest,
+} from "@/server/services/admin/custom-requests";
 
 type RouteContext = { params: Promise<{ requestNumber: string }> };
 

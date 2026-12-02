@@ -43,12 +43,7 @@ export default async function ContactPage() {
           <Badge tone="rose">Say hello on social</Badge>
         </p>
         {instagramUrl ? (
-          <a
-            href={instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={styles.socialLink}
-          >
+          <a href={instagramUrl} target="_blank" rel="noreferrer" className={styles.socialLink}>
             @amairahandcraft_creation
           </a>
         ) : (

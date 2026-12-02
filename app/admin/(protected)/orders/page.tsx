@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 import { adminFetch, paiseToRupees } from "@/components/admin/api";
@@ -36,24 +36,27 @@ export default function OrdersPage() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
 
-  async function load(nextStatus = status) {
-    try {
-      const result = await adminFetch<{ data: Order[] }>(
-        `/api/admin/orders?limit=100${nextStatus ? `&status=${nextStatus}` : ""}`,
-      );
-      setOrders(result.data);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not load orders");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const load = useCallback(
+    async (nextStatus = status) => {
+      try {
+        const result = await adminFetch<{ data: Order[] }>(
+          `/api/admin/orders?limit=100${nextStatus ? `&status=${nextStatus}` : ""}`,
+        );
+        setOrders(result.data);
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "Could not load orders");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [status],
+  );
 
   useEffect(() => {
     queueMicrotask(() => {
       void load();
     });
-  }, []);
+  }, [load]);
 
   return (
     <div className={styles.page}>

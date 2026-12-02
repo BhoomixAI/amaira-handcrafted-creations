@@ -103,6 +103,7 @@ export default function CustomTrackPage() {
           {request.images.length > 0 && (
             <div className={styles.grid}>
               {request.images.map((image) => (
+                // eslint-disable-next-line @next/next/no-img-element -- user-uploaded remote URLs; unoptimized display is acceptable here
                 <img
                   key={image.id}
                   src={image.url}

@@ -63,7 +63,10 @@ export default function AdminLoginPage() {
           </Button>
         </form>
         <p className={styles.smallText}>
-          New to the site? <ButtonLink href="/" variant="quiet" size="sm">Continue as customer</ButtonLink>
+          New to the site?{" "}
+          <ButtonLink href="/" variant="quiet" size="sm">
+            Continue as customer
+          </ButtonLink>
         </p>
       </Card>
     </div>

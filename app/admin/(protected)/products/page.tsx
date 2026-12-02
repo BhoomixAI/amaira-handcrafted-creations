@@ -524,6 +524,7 @@ export default function ProductsPage() {
               <div className={styles.imageGrid}>
                 {form.images.map((url) => (
                   <div key={url} className={styles.imageWrap}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- admin preview for user-uploaded remote image */}
                     <img src={url} alt="" className={styles.thumb} />
                     <button
                       type="button"
@@ -718,6 +719,7 @@ export default function ProductsPage() {
           {products.map((product) => (
             <Card key={product.id} className={styles.card}>
               {product.images[0] && (
+                /* eslint-disable-next-line @next/next/no-img-element -- admin preview for user-uploaded remote image */
                 <img src={product.images[0].url} alt="" className={styles.thumbLarge} />
               )}
               <h3 className={styles.cardTitle}>{product.name}</h3>

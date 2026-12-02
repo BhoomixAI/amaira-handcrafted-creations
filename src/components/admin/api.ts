@@ -5,7 +5,9 @@ export async function adminFetch<T>(input: RequestInfo | URL, init?: RequestInit
 
   if (!response.ok) {
     const message =
-      body?.error?.message ?? (typeof body?.error === "string" ? body.error : null) ?? "Request failed";
+      body?.error?.message ??
+      (typeof body?.error === "string" ? body.error : null) ??
+      "Request failed";
     throw new Error(message);
   }
 

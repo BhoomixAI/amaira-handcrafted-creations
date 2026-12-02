@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
 import { adminFetch, paiseToRupees, rupeesToPaise } from "@/components/admin/api";
@@ -42,7 +42,7 @@ export default function CustomRequestsDetailPage() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
 
-  async function load() {
+  const load = useCallback(async () => {
     if (!requestNumber) return;
     try {
       const result = await adminFetch<{ request: CustomRequest }>(
@@ -57,13 +57,13 @@ export default function CustomRequestsDetailPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [requestNumber]);
 
   useEffect(() => {
     queueMicrotask(() => {
       void load();
     });
-  }, [requestNumber]);
+  }, [load]);
 
   async function handleSave() {
     if (!request) return;
@@ -144,7 +144,11 @@ export default function CustomRequestsDetailPage() {
       <section className={styles.panel}>
         <h2 className={styles.panelTitle}>Owner actions</h2>
         <div className={`${styles.grid} ${styles.gridThree}`}>
-          <SelectField label="Status" value={status} onChange={(event) => setStatus(event.target.value)}>
+          <SelectField
+            label="Status"
+            value={status}
+            onChange={(event) => setStatus(event.target.value)}
+          >
             {statuses.map((value) => (
               <option key={value} value={value}>
                 {value.replaceAll("_", " ")}
@@ -176,6 +180,7 @@ export default function CustomRequestsDetailPage() {
           <div className={styles.imageGrid}>
             {request.images.map((image) => (
               <div key={image.id} className={styles.imageWrap}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- admin preview for user-uploaded remote image */}
                 <img src={image.url} alt="" className={styles.thumb} />
               </div>
             ))}
