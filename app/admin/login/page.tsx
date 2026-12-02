@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
         .catch(() => {
           setError("Login failed");
         });
-    } catch (err) {
+    } catch {
       setError("Login failed");
     } finally {
       setLoading(false);

@@ -1,7 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useApi } from "@/lib/use-api";
 import { ButtonLink } from "@/components/ui";
 
 type AdminNavItem = {
@@ -20,25 +18,6 @@ const navItems: AdminNavItem[] = [
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const { data } = useApi("/api/auth/me");
-
-  const handleSignOut = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    setOpen(false);
-  };
-
-  useEffect(() => {
-    fetch("/api/auth/me")
-      .then((res) => res.json())
-      .then((data) => {
-        // User authenticated
-      })
-      .catch(() => {
-        // Not authenticated
-      });
-  }, []);
-
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="p-4 border-b border-gray-200">
@@ -64,7 +43,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <ButtonLink href="/" className="px-4 py-2 rounded-md border border-gray-300 text-sm">
             Back to store
           </ButtonLink>
-          <button onClick={handleSignOut} className="px-4 py-2 rounded-md text-sm text-red-600">
+          <button onClick={async () => await fetch("/api/auth/logout", { method: "POST" })} className="px-4 py-2 rounded-md text-sm text-red-600">
             Sign Out
           </button>
         </div>
