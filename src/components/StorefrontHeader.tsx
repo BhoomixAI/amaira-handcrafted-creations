@@ -66,10 +66,6 @@ export function StorefrontHeader() {
               </span>
               <span className={styles.brandScript}>Handcrafted with love</span>
             </Link>
-            <Link href="/" className={styles.worldBadge}>
-              <span aria-hidden="true">?</span>
-              <span>3D World</span>
-            </Link>
           </div>
 
           <nav className={styles.navPill} aria-label="Primary navigation">
@@ -90,19 +86,7 @@ export function StorefrontHeader() {
           </nav>
 
           <div className={styles.actionsPill}>
-            <form className={styles.searchBar} role="search" onSubmit={submitSearch}>
-              <SearchIcon size={15} />
-              <label htmlFor="storefront-search" className="visually-hidden">
-                Search handmade treasures
-              </label>
-              <input
-                id="storefront-search"
-                type="search"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Search handmade treasures..."
-              />
-            </form>
+            <form className={styles.searchBar} role="search" onSubmit={submitSearch}><label htmlFor="storefront-search" className="visually-hidden">Search handmade treasures</label><input id="storefront-search" type="search" value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)} placeholder="Search handmade treasures..." /><button type="submit" className={styles.searchSubmit} aria-label="Search"><SearchIcon size={16} /></button></form><button type="button" className={styles.iconBtn + " " + styles.mobileSearchBtn} aria-label="Search" onClick={()=>{setMenuOpen(true);setTimeout(()=>document.getElementById("storefront-drawer-search")?.focus(),60);}}><SearchIcon size={19} /></button>
             <Link href="/wishlist" className={`${styles.iconBtn} ${styles.desktopOnlyAction}`} aria-label={`Wishlist, ${ids.size} items`}>
               <HeartIcon size={19} />
               {ids.size > 0 ? <span className={styles.badge}>{ids.size}</span> : null}
@@ -137,9 +121,7 @@ export function StorefrontHeader() {
                   type="search"
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
-                  placeholder="Search handmade treasures..."
-                  aria-label="Search handmade treasures"
-                />
+                  id="storefront-drawer-search" placeholder="Search handmade treasures..." aria-label="Search handmade treasures" />
                 <button type="submit" className="btn btn-primary btn-sm" aria-label="Search">
                   <SearchIcon size={17} />
                 </button>
