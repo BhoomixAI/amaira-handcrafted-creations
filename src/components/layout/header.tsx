@@ -8,11 +8,13 @@ import { CartIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "
 import { useAuth } from "@/components/providers/auth";
 import { useCart } from "@/components/providers/cart";
 import { useWishlist } from "@/components/providers/wishlist";
+import { StorefrontHeader } from "@/components/StorefrontHeader";
 
 const navItems = [
-  { href: "/", label: "Home" },
+  { href: "/home", label: "Home" },
   { href: "/shop", label: "Shop" },
-  { href: "/custom", label: "Custom gifts" },
+  { href: "/custom-gifts", label: "Custom gifts" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/track", label: "Track order" },
 ];
 
@@ -47,6 +49,10 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  if (["/home", "/shop", "/custom", "/custom-gifts", "/our-story", "/track"].includes(pathname)) {
+    return <StorefrontHeader />;
+  }
+
   if (pathname === "/") {
     return null;
   }
@@ -59,14 +65,13 @@ export function SiteHeader() {
   }
 
   function isActive(href: string) {
-    if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   }
 
   return (
     <>
       <div className={styles.announcement}>
-        Handmade in Delhi · Same-day delivery within Delhi via Porter, subject to availability
+        Handmade in Delhi · Same-day delivery within Delhi via Porter, subject to availability ♡
       </div>
       <header className={styles.header}>
         <div className={`container ${styles.inner}`}>
@@ -190,7 +195,7 @@ export function SiteHeader() {
             </nav>
 
             <Link
-              href="/custom"
+              href="/custom-gifts"
               className="btn btn-primary btn-block"
               onClick={() => setOpen(false)}
             >

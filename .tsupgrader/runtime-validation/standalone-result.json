@@ -1,0 +1,131 @@
+{
+  "planHash": "3a9f1c59ea95a880eeac9bf54cbbf7287383cac0e180ff6a358dbede603693cc",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-02T15:02:19.2698303Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tsc-no-emit",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E amaira-handcrafted-creations@0.1.0 typecheck\r\n\u003E tsc --noEmit\r\n\r\n",
+        "durationMs": 4373
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E amaira-handcrafted-creations@0.1.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 C:/Users/diya0/amaira-handcrafted-creations\r\n\r\n\r\n Test Files  20 passed (20)\r\n      Tests  64 passed (64)\r\n   Start at  20:32:01\r\n   Duration  2.66s (import 77%, transform 9%, tests 5%, setup 5%, worker 4%)\r\n\r\n    Isolate  20 workers spawned \u00B7 ~644ms startup each (spawn \u002B environment, per file)\r\n             at least ~527ms faster with isolate: false \u2014 reuses workers across files instead of one per file\r\n\r\n",
+        "durationMs": 3752,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 64,
+          "testsPassed": 64,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "home-route-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "server exited before responding (exit=1)\n--- server output ---\n\r\n\u003E amaira-handcrafted-creations@0.1.0 dev\r\n\u003E next dev --hostname 127.0.0.1 --port 3001\r\n\r\n\u25B2 Next.js 16.4.6 (Turbopack)\r\n- Local:         http://127.0.0.1:3001\r\n- Network:       http://127.0.0.1:3001\r\n- Environments: .env\r\n\u2713 Ready in 5.7s\r\n\u2713 Running next.config.ts took 362ms\r\n\u2A2F Another next dev server is already running.\r\n\r\n- Local:        http://localhost:3000\r\n- PID:          31980\r\n- Dir:          C:\\Users\\diya0\\amaira-handcrafted-creations\r\n- Log:          .next\\dev\\logs\\next-development.log\r\n\r\nYou can access the existing server at http://localhost:3000,\r\nor run taskkill /PID 31980 /F to stop it and start a new one.\r\n\u001B[?25h\r\n",
+        "durationMs": 11695
+      },
+      {
+        "name": "shop-route-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "server exited before responding (exit=1)\n--- server output ---\n\r\n\u003E amaira-handcrafted-creations@0.1.0 dev\r\n\u003E next dev --hostname 127.0.0.1 --port 3001\r\n\r\n\u25B2 Next.js 16.4.6 (Turbopack)\r\n- Local:         http://127.0.0.1:3001\r\n- Network:       http://127.0.0.1:3001\r\n- Environments: .env\r\n\u2713 Ready in 746ms\r\n\u2713 Running next.config.ts took 79ms\r\n\u2A2F Another next dev server is already running.\r\n\r\n- Local:        http://localhost:3000\r\n- PID:          31980\r\n- Dir:          C:\\Users\\diya0\\amaira-handcrafted-creations\r\n- Log:          .next\\dev\\logs\\next-development.log\r\n\r\nYou can access the existing server at http://localhost:3000,\r\nor run taskkill /PID 31980 /F to stop it and start a new one.\r\n\u001B[?25h\r\n",
+        "durationMs": 3262
+      }
+    ],
+    "executions": [
+      {
+        "source": "tsc-no-emit",
+        "resolvedExecutable": "C:\\Users\\diya0\\AppData\\Local\\Author Software\\nvm\\.nodejs\\npm.EXE",
+        "args": [
+          "run",
+          "typecheck"
+        ],
+        "cwd": "C:\\Users\\diya0\\amaira-handcrafted-creations",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Users\\diya0\\AppData\\Local\\Author Software\\nvm\\.nodejs\\npm.EXE",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\diya0\\amaira-handcrafted-creations",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "home-route-200",
+        "resolvedExecutable": "C:\\Users\\diya0\\AppData\\Local\\Author Software\\nvm\\.nodejs\\npm.EXE",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "3001"
+        ],
+        "cwd": "C:\\Users\\diya0\\amaira-handcrafted-creations",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "shop-route-200",
+        "resolvedExecutable": "C:\\Users\\diya0\\AppData\\Local\\Author Software\\nvm\\.nodejs\\npm.EXE",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "3001"
+        ],
+        "cwd": "C:\\Users\\diya0\\amaira-handcrafted-creations",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

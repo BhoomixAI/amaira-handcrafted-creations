@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { InstagramIcon } from "@/components/icons";
 
 const shopLinks = [
   { href: "/shop", label: "All products" },
   { href: "/shop?sort=latest", label: "New arrivals" },
-  { href: "/custom", label: "Custom gifts" },
+  { href: "/custom-gifts", label: "Custom gifts" },
   { href: "/wishlist", label: "Wishlist" },
   { href: "/about", label: "About" },
 ];
@@ -19,6 +22,13 @@ const helpLinks = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+
+  // The storefront home renders its own footer; the 3D landing page uses this shared one.
+  if (pathname === "/home") {
+    return null;
+  }
+
   return (
     <footer style={{ background: "var(--ink)", color: "#f3e6ec", marginTop: 8 }}>
       <div

@@ -69,7 +69,7 @@ export function CornerFloralGarland() {
   );
 }
 
-export function TerraceGirlAndCat() {
+export function TerraceGirlAndCat({ showSpeechBubble = true }: { showSpeechBubble?: boolean }) {
   return (
     <div
       style={{
@@ -80,30 +80,45 @@ export function TerraceGirlAndCat() {
       }}
     >
       {/* Floating glass speech bubble */}
-      <div
-        style={{
-          position: "absolute",
-          left: "56%",
-          top: "12%",
-          transform: "translateX(-10%)",
-          background: "rgba(255, 248, 250, 0.88)",
-          backdropFilter: "blur(12px)",
-          border: "1.5px solid rgba(255, 255, 255, 0.9)",
-          borderRadius: "20px",
-          padding: "8px 14px",
-          boxShadow: "0 10px 26px rgba(73, 53, 47, 0.14)",
-          fontFamily: "var(--font-sans)",
-          fontSize: "12px",
-          fontWeight: 600,
-          color: "#49352F",
-          whiteSpace: "nowrap",
-          zIndex: 4,
-        }}
-      >
-        Let&apos;s explore our
-        <br />
-        handmade world! <span style={{ color: "#C95D82" }}>♡</span>
-      </div>
+      {showSpeechBubble ? (
+        <div
+          style={{
+            position: "absolute",
+            left: "34%",
+            top: "8%",
+            background: "rgba(255, 248, 250, 0.88)",
+            backdropFilter: "blur(12px)",
+            border: "1.5px solid rgba(255, 255, 255, 0.9)",
+            borderRadius: "20px",
+            padding: "10px 14px",
+            boxShadow: "0 10px 26px rgba(73, 53, 47, 0.14)",
+            fontFamily: "var(--font-sans)",
+            fontSize: "11px",
+            fontWeight: 600,
+            color: "#49352F",
+            width: 176,
+            lineHeight: 1.45,
+            textAlign: "center",
+            zIndex: 4,
+          }}
+        >
+          Pick an island, discover a little handmade magic ✨
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: -6,
+              top: 20,
+              width: 12,
+              height: 12,
+              background: "rgba(255, 248, 250, 0.88)",
+              borderLeft: "1px solid rgba(255, 255, 255, 0.9)",
+              borderBottom: "1px solid rgba(255, 255, 255, 0.9)",
+              transform: "rotate(45deg)",
+            }}
+          />
+        </div>
+      ) : null}
 
       <svg
         viewBox="0 0 420 260"

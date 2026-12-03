@@ -1,3 +1,7 @@
+/* Tailwind v4 — utilities only, no preflight (project keeps its own base styles). */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
 :root {
   --ink: #2a1a33;
   --ink-soft: #43304f;
@@ -28,6 +32,24 @@
   --max: 1180px;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-bricolage), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+
+  /* Storybook home (/home) palette */
+  --sb-blush: #fdf4f6;
+  --sb-petal: #fce6ee;
+  --sb-border: #f2cedb;
+  --sb-rose: #b96a82;
+  --sb-rose-deep: #9d5068;
+  --sb-plum: #3a202b;
+  --sb-plum-soft: #785664;
+  --sb-footer: #2c1d2e;
+  --sb-page: #fff7f2;
+  --sb-glass: rgba(255, 255, 255, 0.82);
+  --font-story-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-story-script: var(--font-script), "Segoe Script", cursive;
+  --font-story-body: var(--font-jakarta), var(--font-dm-sans), system-ui, sans-serif;
+  --shadow-story-card: 0 18px 40px rgba(157, 80, 104, 0.12);
+  --shadow-story-float: 0 24px 54px rgba(157, 80, 104, 0.18);
 }
 
 *,
@@ -38,6 +60,29 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--sb-border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sb-border);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-rose);
+  border: 3px solid transparent;
+  background-clip: padding-box;
 }
 
 body {
@@ -130,6 +175,15 @@ input[type="file"] {
 }
 
 /* Layout helpers */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .container {
   width: 100%;
   max-width: var(--max);

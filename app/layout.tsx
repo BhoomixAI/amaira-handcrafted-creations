@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Cormorant_Garamond, DM_Sans } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Cormorant_Garamond,
+  DM_Sans,
+  Dancing_Script,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 
@@ -20,6 +27,26 @@ const cormorant = Cormorant_Garamond({
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-editorial",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-script",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -56,7 +83,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${dmSans.variable} ${cormorant.variable}`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${dmSans.variable} ${cormorant.variable} ${playfair.variable} ${dancingScript.variable} ${jakarta.variable}`}
+    >
       <body>
         <Providers>{children}</Providers>
       </body>
