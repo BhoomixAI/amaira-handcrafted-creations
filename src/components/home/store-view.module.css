@@ -185,6 +185,23 @@
   flex: none;
 }
 
+.worldLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(242, 206, 219, 0.8);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--sb-plum);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.worldLink:hover { background: #fff; color: var(--sb-rose-deep); }
+
 .brandPill {
   display: flex;
   flex-direction: column;
@@ -307,6 +324,14 @@
   background: rgba(252, 230, 238, 0.95);
   color: var(--sb-plum);
 }
+
+.iconBtnActive {
+  background: linear-gradient(135deg, var(--sb-rose) 0%, var(--sb-rose-deep) 100%);
+  color: #fff8fa;
+  box-shadow: 0 6px 14px rgba(157, 80, 104, 0.24);
+}
+
+.iconBtnActive:hover { background: linear-gradient(135deg, var(--sb-rose) 0%, var(--sb-rose-deep) 100%); color: #fff8fa; }
 
 .badge {
   position: absolute;
@@ -2208,10 +2233,12 @@
   .announcementMobile { display: inline; }
   .header { top: 28px; padding: 8px 12px 0; }
   .headerInner { gap: 8px; }
+  .worldLink { display: none; }
   .brandPill { padding: 8px 12px; }
   .brandNameRow { font-size: 16px; letter-spacing: 0.1em; }
   .brandScript { font-size: 12px; }
   .desktopOnlyAction { display: none; }
+  .signInActions .mobileSearchBtn { display: none; }
   .searchBar { display:none; }
   .mobileSearchBtn { display:inline-flex; }
   .actionsPill { padding: 4px; gap: 4px; }
@@ -2317,6 +2344,11 @@
 }
 
 @media (max-width: 420px) {
+  .iconBtn { width: 36px; height: 36px; }
+  .mobileSearchBtn { display: none; }
+  .actionsPill { gap: 3px; }
+  .brandPill { padding-inline: 10px; }
+  .brandScript { display: none; }
   .brandScript {
     font-size: 12.5px;
   }

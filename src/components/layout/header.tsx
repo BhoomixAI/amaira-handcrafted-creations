@@ -49,7 +49,7 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  if (["/home", "/shop", "/custom", "/custom-gifts", "/our-story", "/track"].includes(pathname)) {
+  if (["/home", "/shop", "/custom", "/custom-gifts", "/our-story", "/track", "/wishlist", "/cart", "/signin"].includes(pathname)) {
     return <StorefrontHeader />;
   }
 

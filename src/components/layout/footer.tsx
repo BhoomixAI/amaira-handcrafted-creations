@@ -30,7 +30,7 @@ export function SiteFooter() {
   }
 
   return (
-    <footer style={{ background: "var(--ink)", color: "#f3e6ec", marginTop: 8 }}>
+    <footer style={{ background: "#2C1D2E", color: "#f3e6ec", marginTop: 8 }}>
       <div
         className="container"
         style={{

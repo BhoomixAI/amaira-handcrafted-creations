@@ -52,9 +52,9 @@ export function StorefrontHeader() {
     <>
       <div className={styles.announcementBar} role="note">
         <span className={styles.announcementDesktop}>
-          Handmade in Delhi ? Same-day delivery within Delhi via Porter, subject to availability ?
+          Handmade in Delhi · Same-day delivery within Delhi via Porter, subject to availability ♡
         </span>
-        <span className={styles.announcementMobile}>Same-day delivery in Delhi ?</span>
+        <span className={styles.announcementMobile}>Handmade in Delhi · Same-day delivery within Delhi via Porter, subject to availability ♡</span>
       </div>
       <header className={styles.header}>
         <div className={styles.headerInner}>
@@ -66,6 +66,7 @@ export function StorefrontHeader() {
               </span>
               <span className={styles.brandScript}>Handcrafted with love</span>
             </Link>
+            <Link href="/" className={styles.worldLink}><span aria-hidden="true">←</span> 3D World</Link>
           </div>
 
           <nav className={styles.navPill} aria-label="Primary navigation">
@@ -85,17 +86,17 @@ export function StorefrontHeader() {
             })}
           </nav>
 
-          <div className={styles.actionsPill}>
+          <div className={`${styles.actionsPill} ${pathname === "/signin" ? styles.signInActions : ""}`}>
             <form className={styles.searchBar} role="search" onSubmit={submitSearch}><label htmlFor="storefront-search" className="visually-hidden">Search handmade treasures</label><input id="storefront-search" type="search" value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)} placeholder="Search handmade treasures..." /><button type="submit" className={styles.searchSubmit} aria-label="Search"><SearchIcon size={16} /></button></form><button type="button" className={styles.iconBtn + " " + styles.mobileSearchBtn} aria-label="Search" onClick={()=>{setMenuOpen(true);setTimeout(()=>document.getElementById("storefront-drawer-search")?.focus(),60);}}><SearchIcon size={19} /></button>
-            <Link href="/wishlist" className={`${styles.iconBtn} ${styles.desktopOnlyAction}`} aria-label={`Wishlist, ${ids.size} items`}>
+            <Link href="/wishlist" className={`${styles.iconBtn} ${pathname === "/wishlist" ? styles.iconBtnActive : ""}`} aria-label={`Wishlist, ${ids.size} items`} aria-current={pathname === "/wishlist" ? "page" : undefined}>
               <HeartIcon size={19} />
               {ids.size > 0 ? <span className={styles.badge}>{ids.size}</span> : null}
             </Link>
-            <Link href="/cart" className={styles.iconBtn} aria-label={`Shopping bag, ${itemCount} items`}>
+            <Link href="/cart" className={`${styles.iconBtn} ${pathname === "/cart" ? styles.iconBtnActive : ""}`} aria-label={`Shopping bag, ${itemCount} items`} aria-current={pathname === "/cart" ? "page" : undefined}>
               <CartIcon size={19} />
               {itemCount > 0 ? <span className={styles.badge}>{itemCount}</span> : null}
             </Link>
-            <Link href={user ? "/account" : "/signin"} className={`${styles.iconBtn} ${styles.desktopOnlyAction}`} aria-label={user ? "My account" : "Sign in"}>
+            <Link href={user ? "/account" : "/signin"} className={`${styles.iconBtn} ${pathname === "/signin" ? styles.iconBtnActive : styles.desktopOnlyAction}`} aria-label={user ? "My account" : "Sign in"} aria-current={pathname === "/signin" ? "page" : undefined}>
               <UserIcon size={19} />
             </Link>
             <button type="button" className={`${styles.iconBtn} ${styles.menuBtn}`} aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>

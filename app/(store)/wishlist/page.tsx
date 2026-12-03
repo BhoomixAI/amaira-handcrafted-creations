@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { WishlistView } from "@/components/wishlist/wishlist-view";
 
 export const metadata: Metadata = {
-  title: "Your wishlist · Amaira Handcraft Creation",
+  title: "Your Keepsake Wishlist · Amaira Handcraft Creation",
   description: "Your saved handmade favourites, kept in one place.",
 };
 
