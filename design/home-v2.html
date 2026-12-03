@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amaira – Handcrafted with love</title>
+
+  <!-- Google Fonts: Playfair Display (Headings), Plus Jakarta Sans (Body), Caveat (Handwritten notes only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            blush: {
+              base: '#FDF8F9',
+              soft: '#FCEEF2',
+              photo: '#F9DCE4',
+              border: '#F2CAD5',
+            },
+            berry: {
+              DEFAULT: '#A65E72',
+              dark: '#8E4B5E',
+              light: '#F6E1E8',
+            },
+            ink: {
+              DEFAULT: '#2D2226',
+              muted: '#66555B',
+              soft: '#8F7D83',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 28px -6px rgba(166, 94, 114, 0.10), 0 2px 8px -2px rgba(45, 34, 38, 0.04)',
+            polaroid: '0 12px 26px -6px rgba(45, 34, 38, 0.14), 0 3px 10px -2px rgba(166, 94, 114, 0.10)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Overflow Protection */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+      background: linear-gradient(180deg, #FDF8F9 0%, #FCEEF2 48%, #FDF8F9 100%);
+      color: #2D2226;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide Scrollbars for Mobile Horizontal Swipe Row */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Sticker Pill Styling */
+    .sticker-pill {
+      background: #FFFFFF;
+      border: 1.5px solid #F2CAD5;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(45, 34, 38, 0.08);
+    }
+
+    /* Translucent Washi Tape Strip */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 58px;
+      height: 18px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: linear-gradient(90deg, rgba(244, 179, 198, 0.62) 0%, rgba(250, 210, 222, 0.72) 50%, rgba(244, 179, 198, 0.62) 100%);
+      border-left: 1px dashed rgba(166, 94, 114, 0.35);
+      border-right: 1px dashed rgba(166, 94, 114, 0.35);
+      box-shadow: 0 1px 3px rgba(45, 34, 38, 0.06);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .washi-tape.alt {
+      transform: translateX(-50%) rotate(4deg);
+      background: linear-gradient(90deg, rgba(247, 214, 196, 0.65) 0%, rgba(252, 232, 220, 0.75) 50%, rgba(247, 214, 196, 0.65) 100%);
+    }
+
+    /* Polaroid Cards & Drift-in Load Animation */
+    @keyframes polaroidDriftIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .polaroid-slot {
+      animation: polaroidDriftIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .polaroid-slot:nth-child(1) { animation-delay: 0.05s; }
+    .polaroid-slot:nth-child(2) { animation-delay: 0.14s; }
+    .polaroid-slot:nth-child(3) { animation-delay: 0.22s; }
+    .polaroid-slot:nth-child(4) { animation-delay: 0.30s; }
+
+    .polaroid-card {
+      background: #FFFFFF;
+      border: 1px solid #F4D6DF;
+      border-radius: 16px;
+      padding: 8px 8px 12px;
+      box-shadow: 0 12px 26px -6px rgba(45, 34, 38, 0.14), 0 3px 10px -2px rgba(166, 94, 114, 0.10);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+    }
+
+    .polaroid-tilt-1 { transform: rotate(-2.2deg); }
+    .polaroid-tilt-2 { transform: rotate(2.4deg); }
+    .polaroid-tilt-3 { transform: rotate(1.8deg); }
+    .polaroid-tilt-4 { transform: rotate(-2.5deg); }
+
+    .polaroid-card:hover,
+    .polaroid-card:active {
+      transform: rotate(0deg) translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 32px -6px rgba(166, 94, 114, 0.20);
+    }
+
+    /* Primary Button Gentle Shimmer Sweep */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSweep {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* Falling Cherry-Blossom Petals & Mini Flowers */
+    @keyframes blossomFall {
+      0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.72;
+      }
+      50% {
+        transform: translate3d(24px, 50vh, 0) rotate(175deg);
+      }
+      88% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(-14px, 104vh, 0) rotate(350deg);
+        opacity: 0;
+      }
+    }
+
+    .falling-item {
+      position: fixed;
+      top: -32px;
+      pointer-events: none;
+      z-index: 15;
+      animation: blossomFall linear infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Heart Pop on Wishlist Toggle */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.36); }
+      75% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Self-Drawing Ribbon Underline under Section Headings */
+    .ribbon-heading {
+      display: inline-block;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .ribbon-underline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 11px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .ribbon-path {
+      fill: none;
+      stroke: #A65E72;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-visible .ribbon-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Gentle Fade-Up Reveal on Scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating WhatsApp Gentle Bobbing */
+    @keyframes whatsappFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .whatsapp-float {
+      animation: whatsappFloat 3.2s ease-in-out infinite;
+    }
+    .whatsapp-float:hover {
+      animation-play-state: paused;
+    }
+
+    /* Disable All Animations Under Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .falling-item {
+        display: none !important;
+      }
+      .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .ribbon-path {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-berry selection:text-white">
+
+  <!-- Background Falling Cherry-Blossom Petals & Mini Flowers (CSS-only, pointer-events: none) -->
+  <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-10">
+    <!-- Petal 1 -->
+    <svg class="falling-item" style="left: 7%; animation-duration: 13s; animation-delay: 0s;" width="16" height="16" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C7 6 5 13 12 21C19 13 17 6 12 2Z" fill="#F6B8CA" opacity="0.85" />
+    </svg>
+    <!-- Mini Flower 1 -->
+    <svg class="falling-item" style="left: 22%; animation-duration: 16s; animation-delay: 2.5s;" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="6" r="3.5" fill="#F8C6D4" />
+      <circle cx="17.5" cy="10.2" r="3.5" fill="#F4A8BE" />
+      <circle cx="15.4" cy="16.8" r="3.5" fill="#F8C6D4" />
+      <circle cx="8.6" cy="16.8" r="3.5" fill="#F4A8BE" />
+      <circle cx="6.5" cy="10.2" r="3.5" fill="#F8C6D4" />
+      <circle cx="12" cy="12" r="2.3" fill="#FDE6A8" />
+    </svg>
+    <!-- Petal 2 -->
+    <svg class="falling-item" style="left: 41%; animation-duration: 14.5s; animation-delay: 5s;" width="14" height="14" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3C8 7 6 13 12 20C18 13 16 7 12 3Z" fill="#F9CDD9" opacity="0.8" />
+    </svg>
+    <!-- Mini Flower 2 -->
+    <svg class="falling-item" style="left: 63%; animation-duration: 17.5s; animation-delay: 1.2s;" width="17" height="17" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="6" r="3.4" fill="#F4A8BE" />
+      <circle cx="17.5" cy="10.2" r="3.4" fill="#F8C6D4" />
+      <circle cx="15.4" cy="16.8" r="3.4" fill="#F4A8BE" />
+      <circle cx="8.6" cy="16.8" r="3.4" fill="#F8C6D4" />
+      <circle cx="6.5" cy="10.2" r="3.4" fill="#F4A8BE" />
+      <circle cx="12" cy="12" r="2.2" fill="#FFF3C4" />
+    </svg>
+    <!-- Petal 3 -->
+    <svg class="falling-item" style="left: 79%; animation-duration: 12.5s; animation-delay: 3.8s;" width="15" height="15" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C7 6 5 13 12 21C19 13 17 6 12 2Z" fill="#F5B2C5" opacity="0.82" />
+    </svg>
+    <!-- Mini Flower 3 -->
+    <svg class="falling-item" style="left: 91%; animation-duration: 15.5s; animation-delay: 6.4s;" width="16" height="16" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="6.5" r="3.2" fill="#F9CDD9" />
+      <circle cx="17" cy="10.5" r="3.2" fill="#F5B2C5" />
+      <circle cx="15" cy="16.5" r="3.2" fill="#F9CDD9" />
+      <circle cx="9" cy="16.5" r="3.2" fill="#F5B2C5" />
+      <circle cx="7" cy="10.5" r="3.2" fill="#F9CDD9" />
+      <circle cx="12" cy="12" r="2" fill="#FDE6A8" />
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. THIN ANNOUNCEMENT BAR                                              -->
+  <!-- ===================================================================== -->
+  <div class="bg-berry text-white text-center text-[11px] sm:text-xs font-medium tracking-wide py-2 px-3 relative z-30">
+    Same-day delivery in Delhi ♡
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY HEADER                                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-blush-base/95 backdrop-blur-md border-b border-blush-border">
+    <div class="max-w-6xl mx-auto h-14 sm:h-16 px-3.5 sm:px-6 flex items-center justify-between gap-2">
+      <!-- Logo -->
+      <a href="#top" class="inline-flex items-center gap-1.5 min-h-[44px] shrink-0">
+        <span class="font-serif font-bold text-lg sm:text-xl tracking-[0.12em] text-ink">AMAIRA</span>
+        <span class="text-berry text-base" aria-hidden="true">✿</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-ink-muted">
+        <a href="#top" class="text-ink hover:text-berry transition py-2">Home</a>
+        <a href="#bestsellers" class="hover:text-berry transition py-2">Shop</a>
+        <a href="#customise" class="hover:text-berry transition py-2">Custom Gifts</a>
+        <a href="#why-amaira" class="hover:text-berry transition py-2">Our Story</a>
+        <a href="#trust-delivery" class="hover:text-berry transition py-2">Track Order</a>
+      </nav>
+
+      <!-- Action Icons (All minimum 44x44px tap targets) -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <!-- Search Button -->
+        <button
+          type="button"
+          onclick="toggleSearchBar()"
+          aria-label="Search products"
+          class="w-11 h-11 rounded-full hover:bg-blush-soft flex items-center justify-center text-ink transition active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7.5" />
+            <path stroke-linecap="round" d="M20.5 20.5l-4.2-4.2" />
+          </svg>
+        </button>
+
+        <!-- Wishlist Icon (Desktop visible, mobile inside menu + drawer) -->
+        <button
+          type="button"
+          onclick="openDrawer('wishlist')"
+          aria-label="Wishlist"
+          class="hidden md:flex relative w-11 h-11 rounded-full hover:bg-blush-soft items-center justify-center text-ink transition active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span id="wishlist-badge-desktop" class="hidden absolute top-1.5 right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-berry text-white text-[10px] font-bold items-center justify-center">0</span>
+        </button>
+
+        <!-- Shopping Bag Icon -->
+        <button
+          id="header-bag-target"
+          type="button"
+          onclick="openDrawer('bag')"
+          aria-label="Shopping Bag"
+          class="relative w-11 h-11 rounded-full hover:bg-blush-soft flex items-center justify-center text-ink transition active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="bag-badge" class="hidden absolute top-1.5 right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-berry text-white text-[10px] font-bold items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          onclick="openDrawer('menu')"
+          aria-label="Open menu"
+          class="md:hidden w-11 h-11 rounded-full hover:bg-blush-soft flex items-center justify-center text-ink transition active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div id="search-bar" class="hidden bg-white border-t border-blush-border px-3.5 sm:px-6 py-2.5">
+      <div class="max-w-6xl mx-auto flex items-center gap-2">
+        <input
+          id="search-input"
+          type="text"
+          oninput="filterBySearch(this.value)"
+          placeholder="Search Crochet, Resin Jewellery, Love Letters..."
+          class="flex-1 min-h-[44px] px-4 rounded-full bg-blush-base border border-blush-border text-xs sm:text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-berry"
+        />
+        <button
+          type="button"
+          onclick="resetFilters(); toggleSearchBar();"
+          class="min-h-[44px] px-4 rounded-full bg-blush-soft text-xs font-semibold text-berry"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 relative z-20">
+
+    <!-- =================================================================== -->
+    <!-- 3. HERO SECTION (First-Screen Fit on Mobile 390px & Desktop Split)   -->
+    <!-- =================================================================== -->
+    <section class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-3 pb-5 md:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
+
+        <!-- Left / Top Editorial Copy -->
+        <div class="md:col-span-6 text-center md:text-left">
+          <p class="font-hand text-xl sm:text-2xl text-berry leading-none mb-0.5">
+            made by hand ♡
+          </p>
+          <h1 class="font-serif text-[28px] sm:text-4xl lg:text-[46px] font-bold text-ink leading-[1.12] tracking-tight">
+            Handmade gifts, made with love
+          </h1>
+          <p class="text-xs sm:text-sm md:text-base text-ink-muted mt-1.5 sm:mt-3 max-w-md mx-auto md:mx-0">
+            Little treasures for every occasion, crafted in Delhi
+          </p>
+
+          <!-- Dual CTAs (44px+ Tap Targets) -->
+          <div class="mt-3.5 sm:mt-6 flex items-center justify-center md:justify-start gap-2.5 sm:gap-3">
+            <a
+              href="#bestsellers"
+              class="btn-shimmer min-h-[44px] sm:min-h-[48px] px-6 sm:px-7 rounded-full bg-berry hover:bg-berry-dark text-white text-xs sm:text-sm font-semibold shadow-soft transition active:scale-95 inline-flex items-center justify-center"
+            >
+              Shop Now
+            </a>
+            <a
+              href="#customise"
+              class="min-h-[44px] sm:min-h-[48px] px-5 sm:px-6 rounded-full bg-white/95 hover:bg-blush-soft text-ink border-[1.5px] border-berry text-xs sm:text-sm font-semibold shadow-soft transition active:scale-95 inline-flex items-center justify-center gap-1"
+            >
+              <span>Custom Gift</span>
+              <span aria-hidden="true">✨</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right / Bottom: 4 Washi-Tape Polaroids (2x2 on Mobile First Screen) -->
+        <div class="md:col-span-6 mt-1 md:mt-0">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-[360px] sm:max-w-[440px] mx-auto">
+
+            <!-- Polaroid 1: Crochet -->
+            <div class="polaroid-slot">
+              <button
+                type="button"
+                onclick="filterByCategory('Crochet')"
+                class="polaroid-card polaroid-tilt-1 w-full text-left relative block cursor-pointer"
+              >
+                <span class="washi-tape"></span>
+                <div class="aspect-[4/3] sm:aspect-square rounded-[10px] bg-blush-photo border border-blush-border/60 flex items-center justify-center p-2 text-center">
+                  <span class="text-[11px] sm:text-xs font-semibold text-berry-dark/85">Product photo</span>
+                </div>
+                <div class="mt-2 flex justify-center">
+                  <span class="sticker-pill px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-ink">
+                    Crochet
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Polaroid 2: Resin Jewellery -->
+            <div class="polaroid-slot">
+              <button
+                type="button"
+                onclick="filterByCategory('Resin Jewellery')"
+                class="polaroid-card polaroid-tilt-2 w-full text-left relative block cursor-pointer"
+              >
+                <span class="washi-tape alt"></span>
+                <div class="aspect-[4/3] sm:aspect-square rounded-[10px] bg-blush-photo border border-blush-border/60 flex items-center justify-center p-2 text-center">
+                  <span class="text-[11px] sm:text-xs font-semibold text-berry-dark/85">Product photo</span>
+                </div>
+                <div class="mt-2 flex justify-center">
+                  <span class="sticker-pill px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-ink">
+                    Resin Jewellery
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Polaroid 3: Love Letters -->
+            <div class="polaroid-slot">
+              <button
+                type="button"
+                onclick="filterByCategory('Love Letters')"
+                class="polaroid-card polaroid-tilt-3 w-full text-left relative block cursor-pointer"
+              >
+                <span class="washi-tape alt"></span>
+                <div class="aspect-[4/3] sm:aspect-square rounded-[10px] bg-blush-photo border border-blush-border/60 flex items-center justify-center p-2 text-center">
+                  <span class="text-[11px] sm:text-xs font-semibold text-berry-dark/85">Product photo</span>
+                </div>
+                <div class="mt-2 flex justify-center">
+                  <span class="sticker-pill px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-ink">
+                    Love Letters
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Polaroid 4: Gift Hampers -->
+            <div class="polaroid-slot">
+              <button
+                type="button"
+                onclick="filterByCategory('Gift Hampers')"
+                class="polaroid-card polaroid-tilt-4 w-full text-left relative block cursor-pointer"
+              >
+                <span class="washi-tape"></span>
+                <div class="aspect-[4/3] sm:aspect-square rounded-[10px] bg-blush-photo border border-blush-border/60 flex items-center justify-center p-2 text-center">
+                  <span class="text-[11px] sm:text-xs font-semibold text-berry-dark/85">Product photo</span>
+                </div>
+                <div class="mt-2 flex justify-center">
+                  <span class="sticker-pill px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-ink">
+                    Gift Hampers
+                  </span>
+                </div>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SHOP BY OCCASION (Horizontal Swipeable Row on Mobile)            -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="occasion-heading" class="reveal-section max-w-6xl mx-auto px-3.5 sm:px-6 py-6 md:py-9">
+      <div class="mb-4">
+        <h2 id="occasion-heading" class="ribbon-heading font-serif text-2xl sm:text-3xl font-bold text-ink">
+          Shop by occasion
+          <svg class="ribbon-underline" viewBox="0 0 210 12" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ribbon-path" d="M3 7 Q 55 2, 105 7 T 207 6" />
+          </svg>
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar py-1">
+        <!-- All -->
+        <button type="button" data-occasion="All" onclick="selectOccasion(this, 'All')" class="occasion-btn ring-2 ring-berry bg-blush-soft shrink-0 min-w-[78px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-white text-berry flex items-center justify-center text-base">✿</span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">All</span>
+        </button>
+
+        <!-- Birthday -->
+        <button type="button" data-occasion="Birthday" onclick="selectOccasion(this, 'Birthday')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 0H8m4 0h4M5 20h14a1 1 0 001-1v-5a2 2 0 00-2-2H6a2 2 0 00-2 2v5a1 1 0 001 1zm7-16c1.5 1.5 1.5 3 0 4-1.5-1-1.5-2.5 0-4z" /></svg>
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">Birthday</span>
+        </button>
+
+        <!-- Anniversary -->
+        <button type="button" data-occasion="Anniversary" onclick="selectOccasion(this, 'Anniversary')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">Anniversary</span>
+        </button>
+
+        <!-- For Her -->
+        <button type="button" data-occasion="For Her" onclick="selectOccasion(this, 'For Her')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 4.8L19 8.5l-3.6 3.5.9 5-4.3-2.4L7.7 17l.9-5L5 8.5l4.8-.7L12 3z" /></svg>
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">For Her</span>
+        </button>
+
+        <!-- For Him -->
+        <button type="button" data-occasion="For Him" onclick="selectOccasion(this, 'For Him')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8H4v-8m16 0H4m16 0l-2-5H6l-2 5m8-5v13" /></svg>
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">For Him</span>
+        </button>
+
+        <!-- Bestie -->
+        <button type="button" data-occasion="Bestie" onclick="selectOccasion(this, 'Bestie')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">Bestie</span>
+        </button>
+
+        <!-- Personalised -->
+        <button type="button" data-occasion="Personalised" onclick="selectOccasion(this, 'Personalised')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">Personalised</span>
+        </button>
+
+        <!-- Under ₹499 -->
+        <button type="button" data-occasion="Under ₹499" onclick="selectOccasion(this, 'Under ₹499')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry font-serif font-bold text-sm flex items-center justify-center">
+            ₹
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">Under ₹499</span>
+        </button>
+
+        <!-- Under ₹999 -->
+        <button type="button" data-occasion="Under ₹999" onclick="selectOccasion(this, 'Under ₹999')" class="occasion-btn bg-white/95 hover:bg-blush-soft shrink-0 min-w-[82px] min-h-[82px] px-3 py-2.5 rounded-2xl border border-blush-border shadow-soft flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
+          <span class="w-10 h-10 rounded-full bg-blush-soft text-berry font-serif font-bold text-sm flex items-center justify-center">
+            ₹₹
+          </span>
+          <span class="text-[11px] font-semibold text-ink whitespace-nowrap">Under ₹999</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. BESTSELLERS GRID (2 Columns Mobile, 4 Columns Desktop)           -->
+    <!-- =================================================================== -->
+    <section id="bestsellers" aria-labelledby="bestsellers-heading" class="reveal-section max-w-6xl mx-auto px-3.5 sm:px-6 py-7 md:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <h2 id="bestsellers-heading" class="ribbon-heading font-serif text-2xl sm:text-3xl font-bold text-ink">
+            Bestsellers
+            <svg class="ribbon-underline" viewBox="0 0 180 12" preserveAspectRatio="none" aria-hidden="true">
+              <path class="ribbon-path" d="M3 7 Q 50 2, 90 7 T 177 6" />
+            </svg>
+          </h2>
+          <p id="active-filter-note" class="text-xs text-ink-muted mt-1.5">Showing all handmade treasures</p>
+        </div>
+
+        <button
+          id="reset-filter-btn"
+          type="button"
+          onclick="resetFilters()"
+          class="hidden self-start sm:self-auto min-h-[44px] px-4 rounded-full bg-blush-soft hover:bg-blush-photo border border-blush-border text-xs font-semibold text-berry transition"
+        >
+          Show all gifts ✕
+        </button>
+      </div>
+
+      <div id="bestsellers-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <!-- Populated dynamically with placeholder product cards -->
+      </div>
+
+      <div class="mt-7 text-center">
+        <button
+          type="button"
+          onclick="resetFilters()"
+          class="min-h-[48px] px-7 rounded-full bg-white/95 hover:bg-blush-soft text-ink border-[1.5px] border-berry text-xs sm:text-sm font-semibold shadow-soft transition active:scale-95 inline-flex items-center justify-center gap-1.5"
+        >
+          <span>View all gifts</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. TRUST STRIP + INLINE DELHI PIN-CODE CHECK                        -->
+    <!-- =================================================================== -->
+    <section id="trust-delivery" aria-label="Shop assurances and Delhi delivery check" class="reveal-section max-w-6xl mx-auto px-3.5 sm:px-6 py-4">
+      <div class="bg-white/95 border border-blush-border rounded-[26px] p-4 sm:p-6 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-xs sm:text-sm font-medium text-ink">
+          <span class="inline-flex items-center gap-1.5"><span class="text-berry">✦</span> Same-day Delhi delivery</span>
+          <span class="text-blush-border hidden sm:inline">·</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-berry">✦</span> 100% handmade</span>
+          <span class="text-blush-border hidden sm:inline">·</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-berry">✦</span> Cash on delivery available</span>
+          <span class="text-blush-border hidden sm:inline">·</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-berry">✦</span> Secure payments</span>
+        </div>
+
+        <!-- Compact Inline 6-Digit Delhi Pin-Code Check -->
+        <div class="pt-3 border-t border-blush-border/70 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <label for="delhi-pincode-input" class="text-xs font-semibold text-ink-muted">
+            Check same-day Porter delivery in Delhi:
+          </label>
+          <div class="flex items-center gap-2 w-full sm:w-auto max-w-xs">
+            <input
+              id="delhi-pincode-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="1100xx"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+              class="flex-1 sm:w-32 min-h-[44px] px-3.5 rounded-full bg-blush-base border border-blush-border text-xs font-semibold text-ink text-center tracking-widest placeholder:text-ink-soft focus:outline-none focus:border-berry"
+            />
+            <button
+              type="button"
+              onclick="checkDelhiPincode()"
+              class="min-h-[44px] px-4 rounded-full bg-blush-soft hover:bg-blush-photo border border-blush-border text-xs font-semibold text-berry transition active:scale-95"
+            >
+              Check
+            </button>
+          </div>
+          <p id="pincode-result" class="text-xs font-medium text-berry text-center sm:text-left" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. CUSTOMISE YOUR GIFT (With Live Washi-Taped Gift-Tag Preview)     -->
+    <!-- =================================================================== -->
+    <section id="customise" aria-labelledby="customise-heading" class="reveal-section max-w-6xl mx-auto px-3.5 sm:px-6 py-8 md:py-12">
+      <div class="bg-white/95 border border-blush-border rounded-[28px] p-5 sm:p-8 shadow-soft grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+
+        <!-- Left: Soft Pink Product Photo + Live Miniature Gift Tag -->
+        <div class="md:col-span-5 relative max-w-xs mx-auto w-full">
+          <span class="washi-tape"></span>
+          <div class="aspect-[4/3] rounded-[20px] bg-blush-photo border border-blush-border flex items-center justify-center p-4 text-center">
+            <span class="text-xs sm:text-sm font-semibold text-berry-dark/85">Product photo</span>
+          </div>
+
+          <!-- Live Miniature Washi-Taped Caveat Gift Tag -->
+          <div class="mt-3 relative bg-blush-base border border-dashed border-berry/60 rounded-2xl p-3 text-center shadow-xs">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-ink-soft block">Live Gift-Tag Preview</span>
+            <p id="live-tag-recipient" class="font-hand text-xl text-berry font-bold leading-tight mt-0.5">
+              For: Someone Special ♡
+            </p>
+            <p id="live-tag-message" class="font-hand text-lg text-ink leading-snug mt-0.5 break-words">
+              “Made with love, just for you ✿”
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Copy, Live Inputs & Start Customising CTA -->
+        <div class="md:col-span-7 text-center md:text-left">
+          <span class="font-hand text-2xl text-berry block mb-1">personal touches ♡</span>
+          <h2 id="customise-heading" class="ribbon-heading font-serif text-2xl sm:text-3xl font-bold text-ink">
+            Customise your gift
+            <svg class="ribbon-underline" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true">
+              <path class="ribbon-path" d="M3 7 Q 60 2, 110 7 T 217 6" />
+            </svg>
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted mt-2 max-w-lg mx-auto md:mx-0">
+            Add a name, a message or a handwritten note ♡
+          </p>
+
+          <!-- Inline Quick Tag Inputs -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg mx-auto md:mx-0">
+            <input
+              id="inline-gift-name"
+              type="text"
+              maxlength="28"
+              oninput="updateLiveTagPreview()"
+              placeholder="Recipient's name..."
+              class="min-h-[44px] px-4 rounded-full bg-blush-base border border-blush-border text-xs sm:text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-berry"
+            />
+            <input
+              id="inline-gift-note"
+              type="text"
+              maxlength="60"
+              oninput="updateLiveTagPreview()"
+              placeholder="Short handwritten note..."
+              class="min-h-[44px] px-4 rounded-full bg-blush-base border border-blush-border text-xs sm:text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-berry"
+            />
+          </div>
+
+          <div class="mt-4">
+            <button
+              type="button"
+              onclick="openCustomiseModal()"
+              class="btn-shimmer min-h-[48px] px-7 rounded-full bg-berry hover:bg-berry-dark text-white text-xs sm:text-sm font-semibold shadow-soft transition active:scale-95 inline-flex items-center justify-center"
+            >
+              Start customising
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. WHY AMAIRA (4 Rounded Photo Cards)                               -->
+    <!-- =================================================================== -->
+    <section id="why-amaira" aria-labelledby="why-heading" class="reveal-section max-w-6xl mx-auto px-3.5 sm:px-6 py-8 md:py-12">
+      <div class="text-center mb-6">
+        <h2 id="why-heading" class="ribbon-heading font-serif text-2xl sm:text-3xl font-bold text-ink">
+          Why Amaira
+          <svg class="ribbon-underline" viewBox="0 0 180 12" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ribbon-path" d="M3 7 Q 50 2, 90 7 T 177 6" />
+          </svg>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <article class="bg-white/95 border border-blush-border rounded-[24px] p-3 sm:p-4 shadow-soft flex flex-col">
+          <div class="aspect-[4/3] rounded-[16px] bg-blush-photo border border-blush-border/70 flex items-center justify-center p-2 text-center">
+            <span class="text-xs font-semibold text-berry-dark/85">Product photo</span>
+          </div>
+          <h3 class="font-serif font-bold text-sm sm:text-base text-ink mt-3">Handmade in small batches</h3>
+          <p class="text-[11px] sm:text-xs text-ink-muted mt-1 leading-relaxed">Carefully crafted one piece at a time with gentle attention to detail.</p>
+        </article>
+
+        <article class="bg-white/95 border border-blush-border rounded-[24px] p-3 sm:p-4 shadow-soft flex flex-col">
+          <div class="aspect-[4/3] rounded-[16px] bg-blush-photo border border-blush-border/70 flex items-center justify-center p-2 text-center">
+            <span class="text-xs font-semibold text-berry-dark/85">Product photo</span>
+          </div>
+          <h3 class="font-serif font-bold text-sm sm:text-base text-ink mt-3">Pretty packaging</h3>
+          <p class="text-[11px] sm:text-xs text-ink-muted mt-1 leading-relaxed">Wrapped in blush tissue, satin ribbons, and keepsake boxes ready to gift.</p>
+        </article>
+
+        <article class="bg-white/95 border border-blush-border rounded-[24px] p-3 sm:p-4 shadow-soft flex flex-col">
+          <div class="aspect-[4/3] rounded-[16px] bg-blush-photo border border-blush-border/70 flex items-center justify-center p-2 text-center">
+            <span class="text-xs font-semibold text-berry-dark/85">Product photo</span>
+          </div>
+          <h3 class="font-serif font-bold text-sm sm:text-base text-ink mt-3">Personal notes</h3>
+          <p class="text-[11px] sm:text-xs text-ink-muted mt-1 leading-relaxed">Include your own words penned on textured cards with a wax seal.</p>
+        </article>
+
+        <article class="bg-white/95 border border-blush-border rounded-[24px] p-3 sm:p-4 shadow-soft flex flex-col">
+          <div class="aspect-[4/3] rounded-[16px] bg-blush-photo border border-blush-border/70 flex items-center justify-center p-2 text-center">
+            <span class="text-xs font-semibold text-berry-dark/85">Product photo</span>
+          </div>
+          <h3 class="font-serif font-bold text-sm sm:text-base text-ink mt-3">Made in Delhi</h3>
+          <p class="text-[11px] sm:text-xs text-ink-muted mt-1 leading-relaxed">Lovingly created in our Delhi studio with reliable local dispatch.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. INSTAGRAM STRIP (6 Square Placeholders)                          -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="insta-heading" class="reveal-section max-w-6xl mx-auto px-3.5 sm:px-6 py-8 md:py-12">
+      <div class="text-center mb-5">
+        <h2 id="insta-heading" class="ribbon-heading font-serif text-xl sm:text-2xl font-bold text-ink">
+          Follow @amaira on Instagram
+          <svg class="ribbon-underline" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ribbon-path" d="M3 7 Q 65 2, 120 7 T 237 6" />
+          </svg>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3.5">
+        <a href="#top" aria-label="Instagram post placeholder 1" class="group aspect-square rounded-2xl bg-blush-photo border border-blush-border flex items-center justify-center p-2 text-center overflow-hidden shadow-xs">
+          <span class="text-[11px] font-semibold text-berry-dark/85 transition-transform duration-300 group-hover:scale-105">Product photo</span>
+        </a>
+        <a href="#top" aria-label="Instagram post placeholder 2" class="group aspect-square rounded-2xl bg-blush-photo border border-blush-border flex items-center justify-center p-2 text-center overflow-hidden shadow-xs">
+          <span class="text-[11px] font-semibold text-berry-dark/85 transition-transform duration-300 group-hover:scale-105">Product photo</span>
+        </a>
+        <a href="#top" aria-label="Instagram post placeholder 3" class="group aspect-square rounded-2xl bg-blush-photo border border-blush-border flex items-center justify-center p-2 text-center overflow-hidden shadow-xs">
+          <span class="text-[11px] font-semibold text-berry-dark/85 transition-transform duration-300 group-hover:scale-105">Product photo</span>
+        </a>
+        <a href="#top" aria-label="Instagram post placeholder 4" class="group aspect-square rounded-2xl bg-blush-photo border border-blush-border flex items-center justify-center p-2 text-center overflow-hidden shadow-xs">
+          <span class="text-[11px] font-semibold text-berry-dark/85 transition-transform duration-300 group-hover:scale-105">Product photo</span>
+        </a>
+        <a href="#top" aria-label="Instagram post placeholder 5" class="group aspect-square rounded-2xl bg-blush-photo border border-blush-border flex items-center justify-center p-2 text-center overflow-hidden shadow-xs">
+          <span class="text-[11px] font-semibold text-berry-dark/85 transition-transform duration-300 group-hover:scale-105">Product photo</span>
+        </a>
+        <a href="#top" aria-label="Instagram post placeholder 6" class="group aspect-square rounded-2xl bg-blush-photo border border-blush-border flex items-center justify-center p-2 text-center overflow-hidden shadow-xs">
+          <span class="text-[11px] font-semibold text-berry-dark/85 transition-transform duration-300 group-hover:scale-105">Product photo</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. NEWSLETTER                                                      -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="newsletter-heading" class="reveal-section max-w-3xl mx-auto px-3.5 sm:px-6 pt-4 pb-12">
+      <div class="bg-white/95 border border-blush-border rounded-[28px] p-6 sm:p-8 text-center shadow-soft">
+        <h2 id="newsletter-heading" class="font-serif text-xl sm:text-2xl font-bold text-ink">
+          Get first dibs on new handmade drops ♡
+        </h2>
+        <form onsubmit="handleNewsletterSubmit(event)" class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 max-w-md mx-auto">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            id="newsletter-email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="flex-1 min-h-[46px] px-4 rounded-full bg-blush-base border border-blush-border text-xs sm:text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-berry"
+          />
+          <button
+            type="submit"
+            class="min-h-[46px] px-7 rounded-full bg-berry hover:bg-berry-dark text-white text-xs sm:text-sm font-semibold transition active:scale-95"
+          >
+            Join
+          </button>
+        </form>
+        <p id="newsletter-feedback" class="hidden font-hand text-xl text-berry mt-2.5" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 11. FOOTER                                                            -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white/95 border-t border-blush-border relative z-20">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+        <a href="#top" class="inline-flex items-center gap-1.5 min-h-[44px]">
+          <span class="font-serif font-bold text-lg tracking-[0.12em] text-ink">AMAIRA</span>
+          <span class="text-berry" aria-hidden="true">✿</span>
+        </a>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-ink-muted">
+          <a href="#bestsellers" class="hover:text-berry py-1.5 transition">Shop</a>
+          <a href="#customise" class="hover:text-berry py-1.5 transition">Custom Gifts</a>
+          <a href="#why-amaira" class="hover:text-berry py-1.5 transition">Our Story</a>
+          <a href="#trust-delivery" class="hover:text-berry py-1.5 transition">Track Order</a>
+          <a href="#trust-delivery" class="hover:text-berry py-1.5 transition">Refund Policy</a>
+          <a href="#trust-delivery" class="hover:text-berry py-1.5 transition">Shipping Policy</a>
+          <a href="#newsletter-heading" class="hover:text-berry py-1.5 transition">Contact</a>
+        </nav>
+
+        <!-- Social Icons (44x44px tap targets) -->
+        <div class="flex items-center gap-2">
+          <a href="#insta-heading" aria-label="Instagram" class="w-11 h-11 rounded-full bg-blush-soft hover:bg-blush-photo border border-blush-border flex items-center justify-center text-berry transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#top" aria-label="Pinterest" class="w-11 h-11 rounded-full bg-blush-soft hover:bg-blush-photo border border-blush-border flex items-center justify-center text-berry transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" d="M10 19l2-7m0 0a3 3 0 10-2.5-4.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-blush-border/70 text-center text-xs text-ink-soft">
+        © Amaira
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 12. FLOATING WHATSAPP CHAT BUTTON (Bottom Right)                      -->
+  <!-- ===================================================================== -->
+  <a
+    href="#customise"
+    onclick="showToast('Chat with Amaira on WhatsApp ♡'); return false;"
+    aria-label="Chat on WhatsApp"
+    class="whatsapp-float fixed bottom-4 right-4 z-30 min-h-[48px] px-4 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition active:scale-95"
+  >
+    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.25-4.81-4.18-4.96-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z" />
+    </svg>
+    <span>Chat</span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DRAWERS (Mobile Menu, Shopping Bag, Wishlist)              -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="closeDrawers()" class="fixed inset-0 bg-ink/35 backdrop-blur-xs z-40 hidden"></div>
+
+  <!-- Mobile Menu Drawer -->
+  <aside id="drawer-menu" aria-label="Mobile Navigation" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-blush-base border-l border-blush-border shadow-2xl z-50 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-white border-b border-blush-border flex items-center justify-between">
+      <span class="font-serif font-bold text-lg text-ink">AMAIRA ✿</span>
+      <button type="button" onclick="closeDrawers()" aria-label="Close menu" class="w-11 h-11 rounded-full bg-blush-soft text-ink flex items-center justify-center">✕</button>
+    </div>
+    <nav class="p-4 space-y-2 flex-1">
+      <a href="#top" onclick="closeDrawers()" class="min-h-[44px] px-4 rounded-2xl bg-white border border-blush-border flex items-center justify-between text-sm font-semibold text-ink"><span>Home</span><span>→</span></a>
+      <a href="#bestsellers" onclick="closeDrawers()" class="min-h-[44px] px-4 rounded-2xl bg-white border border-blush-border flex items-center justify-between text-sm font-semibold text-ink"><span>Shop</span><span>→</span></a>
+      <a href="#customise" onclick="closeDrawers()" class="min-h-[44px] px-4 rounded-2xl bg-white border border-blush-border flex items-center justify-between text-sm font-semibold text-ink"><span>Custom Gifts</span><span>→</span></a>
+      <a href="#why-amaira" onclick="closeDrawers()" class="min-h-[44px] px-4 rounded-2xl bg-white border border-blush-border flex items-center justify-between text-sm font-semibold text-ink"><span>Our Story</span><span>→</span></a>
+      <a href="#trust-delivery" onclick="closeDrawers()" class="min-h-[44px] px-4 rounded-2xl bg-white border border-blush-border flex items-center justify-between text-sm font-semibold text-ink"><span>Track Order</span><span>→</span></a>
+    </nav>
+    <div class="p-4 bg-white border-t border-blush-border grid grid-cols-2 gap-2">
+      <button type="button" onclick="openDrawer('wishlist')" class="min-h-[44px] rounded-full bg-blush-soft border border-blush-border text-xs font-semibold text-ink">
+        ♡ Wishlist (<span id="wishlist-badge-mobile">0</span>)
+      </button>
+      <button type="button" onclick="openDrawer('bag')" class="min-h-[44px] rounded-full bg-berry text-xs font-semibold text-white">
+        Bag (<span id="bag-badge-mobile">0</span>)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Shopping Bag Drawer -->
+  <aside id="drawer-bag" aria-label="Shopping Bag" class="fixed top-0 right-0 h-full w-80 max-w-[90vw] bg-blush-base border-l border-blush-border shadow-2xl z-50 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-white border-b border-blush-border flex items-center justify-between">
+      <h3 class="font-serif font-bold text-lg text-ink">Shopping Bag</h3>
+      <button type="button" onclick="closeDrawers()" aria-label="Close bag" class="w-11 h-11 rounded-full bg-blush-soft text-ink flex items-center justify-center">✕</button>
+    </div>
+    <div id="bag-items-list" class="flex-1 overflow-y-auto p-4 space-y-2.5 flex flex-col"></div>
+    <div class="p-4 bg-white border-t border-blush-border space-y-3">
+      <div class="flex items-center justify-between text-sm font-bold text-ink">
+        <span>Total</span>
+        <span>₹—</span>
+      </div>
+      <button type="button" onclick="closeDrawers(); showToast('Proceeding to checkout ♡');" class="w-full min-h-[46px] rounded-full bg-berry hover:bg-berry-dark text-white text-xs sm:text-sm font-semibold transition">
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside id="drawer-wishlist" aria-label="Wishlist" class="fixed top-0 right-0 h-full w-80 max-w-[90vw] bg-blush-base border-l border-blush-border shadow-2xl z-50 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-white border-b border-blush-border flex items-center justify-between">
+      <h3 class="font-serif font-bold text-lg text-ink">Wishlist</h3>
+      <button type="button" onclick="closeDrawers()" aria-label="Close wishlist" class="w-11 h-11 rounded-full bg-blush-soft text-ink flex items-center justify-center">✕</button>
+    </div>
+    <div id="wishlist-items-list" class="flex-1 overflow-y-auto p-4 space-y-2.5 flex flex-col"></div>
+  </aside>
+
+  <!-- Customise Gift Modal -->
+  <div id="customise-modal" onclick="closeCustomiseModal()" class="fixed inset-0 bg-ink/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white border border-blush-border rounded-[26px] max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif font-bold text-xl text-ink">Customise your gift</h3>
+        <button type="button" onclick="closeCustomiseModal()" aria-label="Close modal" class="w-11 h-11 rounded-full bg-blush-soft text-ink flex items-center justify-center">✕</button>
+      </div>
+      <form onsubmit="submitCustomGift(event)" class="space-y-3">
+        <div>
+          <label for="modal-gift-type" class="block text-xs font-semibold text-ink mb-1">Gift style</label>
+          <select id="modal-gift-type" class="w-full min-h-[44px] px-3.5 rounded-2xl bg-blush-base border border-blush-border text-xs sm:text-sm text-ink focus:outline-none focus:border-berry">
+            <option>Crochet Bouquet / Plushie</option>
+            <option>Pressed-Flower Resin Jewellery</option>
+            <option>Wax-Sealed Love Letter</option>
+            <option>Custom Gift Hamper</option>
+          </select>
+        </div>
+        <div>
+          <label for="modal-recipient" class="block text-xs font-semibold text-ink mb-1">Recipient's name</label>
+          <input id="modal-recipient" type="text" placeholder="Enter name..." class="w-full min-h-[44px] px-3.5 rounded-2xl bg-blush-base border border-blush-border text-xs sm:text-sm text-ink focus:outline-none focus:border-berry" />
+        </div>
+        <div>
+          <label for="modal-note" class="block text-xs font-semibold text-ink mb-1">Handwritten note</label>
+          <textarea id="modal-note" rows="3" placeholder="Write your message for the wax-sealed card..." class="w-full p-3.5 rounded-2xl bg-blush-base border border-blush-border text-xs sm:text-sm text-ink focus:outline-none focus:border-berry"></textarea>
+        </div>
+        <button type="submit" class="w-full min-h-[46px] rounded-full bg-berry hover:bg-berry-dark text-white text-xs sm:text-sm font-semibold transition">
+          Add custom gift to bag ♡
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Pill -->
+  <div id="toast-pill" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-white border border-berry text-ink px-4 py-2 rounded-full shadow-lg font-hand text-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
+
+  <script>
+    // Strict Placeholder Catalog (No real product names, prices, ratings, or brand names)
+    const CATALOG = [
+      { id: 'item-1', badge: 'Bestseller', tag: 'Crochet', occasion: ['Birthday', 'For Her', 'Bestie', 'Under ₹499'] },
+      { id: 'item-2', badge: 'Handmade', tag: 'Resin Jewellery', occasion: ['Anniversary', 'For Her', 'Personalised', 'Under ₹999'] },
+      { id: 'item-3', badge: 'New', tag: 'Love Letters', occasion: ['Anniversary', 'For Him', 'Personalised', 'Under ₹499'] },
+      { id: 'item-4', badge: 'Bestseller', tag: 'Gift Hampers', occasion: ['Birthday', 'Anniversary', 'For Her', 'For Him', 'Under ₹999'] },
+      { id: 'item-5', badge: 'Handmade', tag: 'Crochet', occasion: ['Bestie', 'For Her', 'Under ₹499'] },
+      { id: 'item-6', badge: 'New', tag: 'Resin Jewellery', occasion: ['Birthday', 'Personalised', 'Under ₹999'] },
+      { id: 'item-7', badge: 'Handmade', tag: 'Love Letters', occasion: ['For Him', 'Bestie', 'Personalised', 'Under ₹499'] },
+      { id: 'item-8', badge: 'Bestseller', tag: 'Gift Hampers', occasion: ['Birthday', 'Anniversary', 'Personalised', 'Under ₹999'] },
+    ];
+
+    let activeTag = null;
+    let activeOccasion = null;
+    let searchQuery = '';
+    const wishlistIds = new Set();
+    const bagItems = [];
+
+    // 1. Render Bestsellers Grid
+    function renderCatalog() {
+      const grid = document.getElementById('bestsellers-grid');
+      if (!grid) return;
+
+      const note = document.getElementById('active-filter-note');
+      const resetBtn = document.getElementById('reset-filter-btn');
+
+      const filtered = CATALOG.filter((item) => {
+        const matchTag = !activeTag || item.tag === activeTag;
+        const matchOcc = !activeOccasion || item.occasion.includes(activeOccasion);
+        const matchSearch =
+          !searchQuery ||
+          item.tag.toLowerCase().includes(searchQuery) ||
+          item.badge.toLowerCase().includes(searchQuery) ||
+          'product name'.includes(searchQuery);
+        return matchTag && matchOcc && matchSearch;
+      });
+
+      if (activeTag || activeOccasion || searchQuery) {
+        const label = activeTag || activeOccasion || `"${searchQuery}"`;
+        if (note) note.textContent = `Filtered by ${label}`;
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      } else {
+        if (note) note.textContent = 'Showing all handmade treasures';
+        if (resetBtn) resetBtn.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white/95 border border-blush-border rounded-[22px] p-6 text-center shadow-soft">
+            <p class="font-hand text-2xl text-berry">No matching handmade treasures found ♡</p>
+            <button type="button" onclick="resetFilters()" class="mt-3 min-h-[44px] px-5 rounded-full bg-berry text-white text-xs font-semibold">
+              Show all gifts
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const wished = wishlistIds.has(item.id);
+          return `
+            <article class="bg-white/95 border border-blush-border rounded-[22px] p-2.5 sm:p-3.5 shadow-soft flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div>
+                <div id="photo-${item.id}" class="relative aspect-square rounded-[16px] bg-blush-photo border border-blush-border/70 flex items-center justify-center text-center p-3 overflow-hidden">
+                  <span class="sticker-pill absolute top-2 left-2 px-2.5 py-0.5 text-[10px] font-bold text-berry">
+                    ${item.badge}
+                  </span>
+
+                  <button
+                    type="button"
+                    id="wish-btn-${item.id}"
+                    onclick="toggleWishlist('${item.id}')"
+                    aria-label="${wished ? 'Remove from wishlist' : 'Add to wishlist'}"
+                    aria-pressed="${wished}"
+                    class="absolute top-1.5 right-1.5 w-11 h-11 rounded-full bg-white/95 border border-blush-border flex items-center justify-center transition active:scale-90 ${
+                      wished ? 'text-berry' : 'text-ink-muted hover:text-berry'
+                    }"
+                  >
+                    <svg class="w-[18px] h-[18px]" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+
+                  <span class="text-xs font-semibold text-berry-dark/85">Product photo</span>
+                </div>
+
+                <div class="mt-2.5 px-0.5">
+                  <span class="inline-block px-2 py-0.5 rounded-full bg-blush-soft text-[10px] font-semibold text-berry mb-1">
+                    ${item.tag}
+                  </span>
+                  <h3 class="font-serif font-bold text-sm sm:text-base text-ink leading-snug">
+                    Product name
+                  </h3>
+                  <p class="font-bold text-sm text-ink mt-1">₹—</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="handleAddToBag('${item.id}')"
+                class="mt-3 w-full min-h-[44px] rounded-full bg-berry hover:bg-berry-dark text-white text-xs sm:text-sm font-semibold transition active:scale-95 flex items-center justify-center"
+              >
+                Add to Bag
+              </button>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // 2. Filtering Helpers
+    function filterByCategory(tag) {
+      activeTag = tag;
+      activeOccasion = null;
+      highlightOccasionButton(document.querySelector('[data-occasion="All"]'));
+      renderCatalog();
+      document.getElementById('bestsellers')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function selectOccasion(btnEl, occasion) {
+      if (occasion === 'All' || activeOccasion === occasion) {
+        activeOccasion = null;
+        highlightOccasionButton(document.querySelector('[data-occasion="All"]'));
+      } else {
+        activeOccasion = occasion;
+        activeTag = null;
+        highlightOccasionButton(btnEl);
+      }
+      renderCatalog();
+      document.getElementById('bestsellers')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function highlightOccasionButton(activeEl) {
+      document.querySelectorAll('.occasion-btn').forEach((btn) => {
+        btn.classList.remove('ring-2', 'ring-berry', 'bg-blush-soft');
+        btn.classList.add('bg-white/95');
+      });
+      if (activeEl) {
+        activeEl.classList.remove('bg-white/95');
+        activeEl.classList.add('ring-2', 'ring-berry', 'bg-blush-soft');
+      }
+    }
+
+    function filterBySearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      activeTag = null;
+      activeOccasion = null;
+      searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      highlightOccasionButton(document.querySelector('[data-occasion="All"]'));
+      renderCatalog();
+    }
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('search-bar');
+      if (!bar) return;
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('search-input')?.focus();
+      }
+    }
+
+    // 3. Wishlist & Fly-to-Bag Animation
+    function toggleWishlist(id) {
+      if (wishlistIds.has(id)) {
+        wishlistIds.delete(id);
+        showToast('Removed from wishlist');
+      } else {
+        wishlistIds.add(id);
+        showToast('Saved to wishlist ♡');
+      }
+      updateBadges();
+      renderCatalog();
+      renderWishlistDrawer();
+
+      if (wishlistIds.has(id)) {
+        const btn = document.getElementById(`wish-btn-${id}`);
+        if (btn) {
+          btn.classList.remove('heart-pop');
+          void btn.offsetWidth;
+          btn.classList.add('heart-pop');
+        }
+      }
+    }
+
+    function handleAddToBag(id) {
+      const item = CATALOG.find((c) => c.id === id);
+      if (!item) return;
+
+      flyPhotoToBag(`photo-${id}`);
+
+      const existing = bagItems.find((b) => b.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bagItems.push({ id: item.id, tag: item.tag, qty: 1 });
+      }
+      updateBadges();
+      renderBagDrawer();
+      showToast('Added to your bag ✿');
+    }
+
+    function flyPhotoToBag(photoId) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const source = document.getElementById(photoId);
+      const target = document.getElementById('header-bag-target');
+      if (!source || !target) return;
+
+      const sRect = source.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+
+      const clone = document.createElement('div');
+      clone.style.position = 'fixed';
+      clone.style.left = `${sRect.left}px`;
+      clone.style.top = `${sRect.top}px`;
+      clone.style.width = `${sRect.width}px`;
+      clone.style.height = `${sRect.height}px`;
+      clone.style.borderRadius = '16px';
+      clone.style.background = '#F9DCE4';
+      clone.style.border = '1.5px solid #A65E72';
+      clone.style.zIndex = '60';
+      clone.style.pointerEvents = 'none';
+      clone.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease';
+      document.body.appendChild(clone);
+
+      const dx = tRect.left + tRect.width / 2 - (sRect.left + sRect.width / 2);
+      const dy = tRect.top + tRect.height / 2 - (sRect.top + sRect.height / 2);
+
+      requestAnimationFrame(() => {
+        clone.style.transform = `translate(${dx}px, ${dy}px) scale(0.14)`;
+        clone.style.opacity = '0.2';
+      });
+
+      setTimeout(() => clone.remove(), 570);
+    }
+
+    function updateBadges() {
+      const bagTotal = bagItems.reduce((sum, x) => sum + x.qty, 0);
+      const wishTotal = wishlistIds.size;
+
+      const bagBadge = document.getElementById('bag-badge');
+      if (bagBadge) {
+        bagBadge.textContent = String(bagTotal);
+        bagBadge.classList.toggle('hidden', bagTotal === 0);
+        bagBadge.classList.toggle('flex', bagTotal > 0);
+      }
+
+      const bagMobile = document.getElementById('bag-badge-mobile');
+      if (bagMobile) bagMobile.textContent = String(bagTotal);
+
+      const wishDesktop = document.getElementById('wishlist-badge-desktop');
+      if (wishDesktop) {
+        wishDesktop.textContent = String(wishTotal);
+        wishDesktop.classList.toggle('hidden', wishTotal === 0);
+        wishDesktop.classList.toggle('flex', wishTotal > 0);
+      }
+
+      const wishMobile = document.getElementById('wishlist-badge-mobile');
+      if (wishMobile) wishMobile.textContent = String(wishTotal);
+    }
+
+    // 4. Delhi Pin-Code Check
+    function checkDelhiPincode() {
+      const input = document.getElementById('delhi-pincode-input');
+      const result = document.getElementById('pincode-result');
+      if (!input || !result) return;
+
+      const pin = input.value.trim();
+      if (pin.length !== 6) {
+        result.textContent = 'Please enter a valid 6-digit pin code.';
+        return;
+      }
+      if (pin.startsWith('110')) {
+        result.textContent = `✓ Same-day Porter delivery available for ${pin} ♡`;
+      } else {
+        result.textContent = `Standard courier shipping available for ${pin} ✿`;
+      }
+    }
+
+    // 5. Live Gift-Tag Preview & Customise Modal
+    function updateLiveTagPreview() {
+      const nameInput = document.getElementById('inline-gift-name');
+      const noteInput = document.getElementById('inline-gift-note');
+      const tagRecipient = document.getElementById('live-tag-recipient');
+      const tagMessage = document.getElementById('live-tag-message');
+
+      const nameVal = nameInput?.value.trim();
+      const noteVal = noteInput?.value.trim();
+
+      if (tagRecipient) {
+        tagRecipient.textContent = nameVal ? `For: ${nameVal} ♡` : 'For: Someone Special ♡';
+      }
+      if (tagMessage) {
+        tagMessage.textContent = noteVal ? `“${noteVal}”` : '“Made with love, just for you ✿”';
+      }
+    }
+
+    function openCustomiseModal() {
+      const modal = document.getElementById('customise-modal');
+      const inlineName = document.getElementById('inline-gift-name')?.value.trim() || '';
+      const inlineNote = document.getElementById('inline-gift-note')?.value.trim() || '';
+
+      const modalRec = document.getElementById('modal-recipient');
+      const modalNote = document.getElementById('modal-note');
+      if (modalRec) modalRec.value = inlineName;
+      if (modalNote) modalNote.value = inlineNote;
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeCustomiseModal() {
+      const modal = document.getElementById('customise-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function submitCustomGift(e) {
+      e.preventDefault();
+      const type = document.getElementById('modal-gift-type')?.value || 'Custom Gift';
+      const customId = `custom-${Date.now()}`;
+      bagItems.push({ id: customId, tag: type, qty: 1 });
+      updateBadges();
+      renderBagDrawer();
+      closeCustomiseModal();
+      showToast('Custom gift added to bag ♡');
+    }
+
+    // 6. Newsletter
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const feedback = document.getElementById('newsletter-feedback');
+      if (feedback) {
+        feedback.textContent = 'Welcome to Amaira! You are on the list ♡';
+        feedback.classList.remove('hidden');
+      }
+      if (emailInput) emailInput.value = '';
+    }
+
+    // 7. Drawers & Toast
+    function openDrawer(name) {
+      closeDrawers();
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById(`drawer-${name}`);
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (drawer) drawer.classList.remove('translate-x-full');
+    }
+
+    function closeDrawers() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+      ['menu', 'bag', 'wishlist'].forEach((name) => {
+        document.getElementById(`drawer-${name}`)?.classList.add('translate-x-full');
+      });
+    }
+
+    function renderBagDrawer() {
+      const list = document.getElementById('bag-items-list');
+      if (!list) return;
+
+      if (bagItems.length === 0) {
+        list.innerHTML = `
+          <div class="my-auto text-center py-10 px-3">
+            <p class="font-hand text-2xl text-berry">Your bag is feeling a little lonely ♡</p>
+            <p class="text-xs text-ink-muted mt-1">Tap “Add to Bag” on any handmade treasure to start.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = bagItems
+        .map(
+          (item) => `
+          <div class="bg-white border border-blush-border rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-serif font-bold text-xs text-ink">Product name</p>
+              <p class="text-[11px] text-ink-muted">${item.tag} · ₹— × ${item.qty}</p>
+            </div>
+            <button type="button" onclick="removeBagItem('${item.id}')" class="min-h-[44px] px-2.5 text-xs font-semibold text-berry">
+              Remove
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function removeBagItem(id) {
+      const idx = bagItems.findIndex((b) => b.id === id);
+      if (idx > -1) bagItems.splice(idx, 1);
+      updateBadges();
+      renderBagDrawer();
+    }
+
+    function renderWishlistDrawer() {
+      const list = document.getElementById('wishlist-items-list');
+      if (!list) return;
+
+      const items = CATALOG.filter((c) => wishlistIds.has(c.id));
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div class="my-auto text-center py-10 px-3">
+            <p class="font-hand text-2xl text-berry">Your wishlist is empty ♡</p>
+            <p class="text-xs text-ink-muted mt-1">Tap the heart on any treasure to save it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = items
+        .map(
+          (item) => `
+          <div class="bg-white border border-blush-border rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-serif font-bold text-xs text-ink">Product name</p>
+              <p class="text-[11px] text-ink-muted">${item.tag} · ₹—</p>
+            </div>
+            <button type="button" onclick="handleAddToBag('${item.id}'); closeDrawers();" class="min-h-[44px] px-3.5 rounded-full bg-berry text-white text-xs font-semibold">
+              + Bag
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-pill');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    // 8. Scroll Reveal & Self-Drawing Ribbon Underlines
+    function initScrollAnimations() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach((sec) => sec.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // 9. Safe Initialization
+    function initHomepage() {
+      try {
+        renderCatalog();
+        renderBagDrawer();
+        renderWishlistDrawer();
+        updateBadges();
+        initScrollAnimations();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHomepage);
+    } else {
+      initHomepage();
+    }
+  </script>
+</body>
+</html>
