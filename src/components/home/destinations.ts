@@ -64,7 +64,7 @@ export const ISLAND_DESTINATIONS: IslandDestination[] = [
     matchKeywords: ["art", "craft", "keychain", "charm", "stationery"],
     position: [-3.12, -0.64, 0.35],
     topPinOffset: [0, 1.28, 0.15],
-    labelOffset: [0, -0.2, 0.68],
+    labelOffset: [0.18, -0.02, 0.68],
     accentHex: "#D9A6B0",
   },
   {

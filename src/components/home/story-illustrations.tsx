@@ -102,7 +102,7 @@ export function TerraceGirlAndCat({ showSpeechBubble = true }: { showSpeechBubbl
             zIndex: 4,
           }}
         >
-          Pick an island, discover a little handmade magic ✨
+          Explore the world and discover handmade magic.
           <span
             aria-hidden="true"
             style={{

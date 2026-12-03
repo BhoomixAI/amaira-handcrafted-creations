@@ -360,19 +360,12 @@ export function StoreView() {
 
                   <span className={styles.editorialScript}>~ Crafted with heart &amp; warmth ~</span>
 
-                  <p className={styles.editorialBody}>
-                    A little world filled with handmade treasures, thoughtful gifts and beautiful
-                    creations — made and curated in Delhi.
-                  </p>
+                  <p className={styles.editorialBody}>Handmade treasures, thoughtfully made in Delhi.</p>
 
-                  <button
-                    type="button"
-                    className={styles.ctaPrimary}
-                    onClick={() => scrollToSection("treasures-shelf")}
-                  >
-                    <span>Explore the World</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
+                  <Link href="/shop" className={styles.ctaPrimary}>
+                    <span>Shop Now</span>
+                    <span aria-hidden="true">?</span>
+                  </Link>
 
                   <button
                     type="button"
@@ -398,7 +391,7 @@ export function StoreView() {
                       “Let&apos;s explore our handmade world! ♡”
                     </span>
                     <span className={styles.mascotHint}>
-                      Tap any floating island pin in the diorama →
+                      Tap an island to explore. →
                     </span>
                   </span>
                 </div>
@@ -742,6 +735,15 @@ export function StoreView() {
           </div>
         </section>
 
+        <nav className={styles.categoryStrip} aria-label="Browse categories">
+          <Link href="/shop" className={styles.categoryChip}>All</Link>
+          {(data?.categories ?? []).slice(0, 8).map((cat) => (
+            <Link key={cat.id} href={`/shop?category=${encodeURIComponent(cat.slug)}`} className={styles.categoryChip}>
+              {cat.name}
+            </Link>
+          ))}
+        </nav>
+
         {/* =======================================================
             CURATED HANDMADE TREASURES SHELF
            ======================================================= */}
@@ -846,6 +848,29 @@ export function StoreView() {
                 </article>
               ),
             )}
+          </div>
+        </section>
+
+        <section className={styles.mobileIslandSection} aria-label="Explore by world">
+          <div className={styles.mobileIslandCard}>
+            <div className={styles.mobileIslandHead}>
+              <h2 className={styles.mobileIslandTitle}>Explore by world</h2>
+              <p className={styles.mobileIslandSub}>Pick a collection to start shopping.</p>
+            </div>
+            <div className={styles.mobileIslandGrid}>
+              {ISLAND_DESTINATIONS.slice(0, 4).map((dest) => (
+                <Link
+                  key={dest.id}
+                  href={resolveDestinationHref(dest, data?.categories)}
+                  className={styles.mobileIslandBtn}
+                >
+                  <span className={styles.mobileIslandIcon} aria-hidden="true">
+                    <IslandMedallionArt id={dest.id} />
+                  </span>
+                  <span>{dest.name}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
