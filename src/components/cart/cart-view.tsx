@@ -126,7 +126,7 @@ export function CartView() {
           Your cart
         </h1>
         <EmptyState
-          title="Your cart is empty"
+          title="Your bag is feeling a little lonely 🥺 ♡"
           description="Find something that makes you smile."
           action={<ButtonLink href="/shop">Start shopping</ButtonLink>}
         />

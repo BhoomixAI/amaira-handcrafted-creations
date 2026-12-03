@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMAIRA — Handcrafted with love</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF9FA',
+              100: '#FDF2F4',
+              200: '#FCE7EB',
+              300: '#F5D0D8',
+            },
+            berry: {
+              DEFAULT: '#A65E72',
+              dark: '#8E4B5E',
+              light: '#F9E5EB',
+            },
+            espresso: {
+              DEFAULT: '#2D2226',
+              muted: '#6E5D63',
+              soft: '#96848A',
+            },
+          },
+          boxShadow: {
+            bento: '0 10px 28px rgba(166, 94, 114, 0.08)',
+            pill: '0 4px 16px rgba(166, 94, 114, 0.07)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base & Overflow Guardrails */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 0% 0%, #FCE7EB 0%, transparent 45%),
+        radial-gradient(circle at 100% 0%, #FCE7EB 0%, transparent 45%),
+        radial-gradient(circle at 50% 30%, #FDF2F4 0%, #FFFFFF 78%, #FCE7EB 100%);
+      color: #2D2226;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide Horizontal Scrollbars on Mobile Chip Strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Frosted Boutique Surface */
+    .bento-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #F5D0D8;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(166, 94, 114, 0.08);
+    }
+
+    /* =================================================================== */
+    /* LIGHTWEIGHT HARDWARE-ACCELERATED CSS 3D FLOATING ISLAND DIORAMA     */
+    /* =================================================================== */
+    .island-viewport {
+      perspective: 820px;
+      touch-action: pan-y; /* Allows vertical page scroll while capturing horizontal drag */
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .island-rig {
+      width: 196px;
+      height: 196px;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transform: rotateX(58deg) rotateZ(-36deg);
+    }
+
+    /* Island Base Deck (Top Meadow + Extruded Earth Skirt) */
+    .island-meadow {
+      position: absolute;
+      inset: 14px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 38% 35%, #A6D496 0%, #89B87A 72%, #76A468 100%);
+      border: 2px solid #B8E0AA;
+      transform-style: preserve-3d;
+      box-shadow:
+        -4px 4px 0 #6D4C46,
+        -8px 8px 0 #64453F,
+        -12px 12px 0 #5A3D38,
+        -16px 16px 0 #4F3530,
+        -22px 24px 26px rgba(45, 34, 38, 0.18);
+    }
+
+    /* Stepping Stone Path */
+    .island-path {
+      position: absolute;
+      width: 24px;
+      height: 52px;
+      left: 72px;
+      bottom: 12px;
+      background: #F6E5D8;
+      border-radius: 12px;
+      opacity: 0.9;
+    }
+
+    /* Cascading Waterfall on Front-Left Edge */
+    .island-waterfall {
+      position: absolute;
+      width: 18px;
+      height: 44px;
+      left: 22px;
+      bottom: -24px;
+      background: linear-gradient(180deg, #9AD5F5 0%, #CBEBFC 70%, rgba(203, 235, 252, 0) 100%);
+      border-radius: 6px;
+      transform: rotateX(-90deg) translateZ(10px);
+      transform-origin: top center;
+    }
+
+    /* 3D Cottage Structure (Standing Upright on Z-Axis) */
+    .cottage-group {
+      position: absolute;
+      width: 68px;
+      height: 62px;
+      left: 50px;
+      top: 44px;
+      transform-style: preserve-3d;
+      transform: translateZ(2px);
+    }
+
+    .cottage-wall {
+      position: absolute;
+      background: #FFF9F5;
+      border: 1px solid #E5C5B8;
+      transform-origin: bottom center;
+    }
+
+    /* Front Wall */
+    .wall-front {
+      width: 68px;
+      height: 40px;
+      bottom: 0;
+      left: 0;
+      transform: rotateX(-90deg);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      padding-bottom: 0;
+    }
+
+    /* Back Wall */
+    .wall-back {
+      width: 68px;
+      height: 40px;
+      top: 0;
+      left: 0;
+      background: #F5E7E0;
+      transform-origin: top center;
+      transform: rotateX(90deg);
+    }
+
+    /* Right Wall */
+    .wall-right {
+      width: 62px;
+      height: 40px;
+      bottom: 0;
+      right: 0;
+      background: #F9EFEA;
+      transform-origin: bottom right;
+      transform: rotateZ(-90deg) rotateX(-90deg);
+    }
+
+    /* Left Wall */
+    .wall-left {
+      width: 62px;
+      height: 40px;
+      bottom: 0;
+      left: 0;
+      background: #F2E2DA;
+      transform-origin: bottom left;
+      transform: rotateZ(90deg) rotateX(-90deg);
+    }
+
+    /* Cottage Windows & Door */
+    .cottage-window {
+      width: 11px;
+      height: 12px;
+      background: #FFE699;
+      border: 1px solid #D9A85B;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    .cottage-door {
+      width: 14px;
+      height: 22px;
+      background: #F5C384;
+      border: 1px solid #C89355;
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* 3D Pitched Pink Roof Planes */
+    .roof-front {
+      position: absolute;
+      width: 76px;
+      height: 44px;
+      left: -4px;
+      bottom: -4px;
+      background: linear-gradient(180deg, #EA8FA8 0%, #DF7A96 100%);
+      border-radius: 4px;
+      border: 1px solid #D46A87;
+      transform-origin: bottom center;
+      transform: translateZ(38px) rotateX(-44deg);
+    }
+
+    .roof-back {
+      position: absolute;
+      width: 76px;
+      height: 44px;
+      left: -4px;
+      top: -4px;
+      background: linear-gradient(180deg, #D9728E 0%, #C9607D 100%);
+      border-radius: 4px;
+      border: 1px solid #B8526F;
+      transform-origin: top center;
+      transform: translateZ(38px) rotateX(44deg);
+    }
+
+    /* Roof Ribbon Bow Crown */
+    .roof-bow {
+      position: absolute;
+      width: 24px;
+      height: 12px;
+      left: 22px;
+      top: 25px;
+      background: #A65E72;
+      border-radius: 999px;
+      transform: translateZ(68px) rotateX(-55deg);
+      box-shadow: 0 2px 6px rgba(166, 94, 114, 0.35);
+    }
+
+    /* 3D Upright Blossom Trees (Crossed Planes for True 3D Volume from Any Angle) */
+    .tree-3d {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      transform-style: preserve-3d;
+    }
+
+    .tree-plane-a,
+    .tree-plane-b {
+      position: absolute;
+      inset: 0;
+      transform-origin: bottom center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .tree-plane-a {
+      transform: rotateX(-90deg);
+    }
+
+    .tree-plane-b {
+      transform: rotateZ(90deg) rotateX(-90deg);
+    }
+
+    .tree-canopy {
+      width: 30px;
+      height: 24px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #FAD0DC 0%, #F5A9BC 70%, #E88DA5 100%);
+      margin-bottom: -3px;
+    }
+
+    .tree-trunk {
+      width: 6px;
+      height: 12px;
+      background: #7D5851;
+      border-radius: 2px;
+    }
+
+    /* Floating Cloud Puff */
+    .cloud-3d {
+      position: absolute;
+      width: 42px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      transform: translateZ(56px) rotateX(-55deg);
+      box-shadow: 0 4px 10px rgba(166, 94, 114, 0.08);
+    }
+
+    /* Reduced Motion Accessibility Fallback */
+    @media (prefers-reduced-motion: reduce) {
+      .island-rig {
+        transition: none !important;
+      }
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-berry selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xs flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. COMPACT STICKY TOP HEADER (~52px)                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 h-[52px] bg-white/90 backdrop-blur-md border-b border-[#F5D0D8]">
+    <div class="max-w-6xl mx-auto h-full px-3.5 sm:px-6 flex items-center justify-between gap-2">
+      <!-- Left: Brand Mark -->
+      <a href="#top" class="flex items-center gap-1.5 min-w-0">
+        <span class="font-serif font-bold tracking-[0.14em] text-base sm:text-lg text-espresso">AMAIRA</span>
+        <span class="text-berry text-sm" aria-hidden="true">✿</span>
+      </a>
+
+      <!-- Right: Search Trigger, Wishlist Counter (0), Shopping Bag Counter (0) -->
+      <div class="flex items-center gap-1.5">
+        <button
+          onclick="toggleSearchBar()"
+          aria-label="Search"
+          class="w-9 h-9 rounded-full bg-blush-100 hover:bg-blush-200 border border-[#F5D0D8] flex items-center justify-center text-espresso transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7.5" />
+            <path stroke-linecap="round" d="M20.5 20.5l-4.2-4.2" />
+          </svg>
+        </button>
+
+        <button
+          onclick="openWishlistModal()"
+          aria-label="Wishlist"
+          class="relative w-9 h-9 rounded-full bg-blush-100 hover:bg-blush-200 border border-[#F5D0D8] flex items-center justify-center text-espresso transition"
+        >
+          <svg class="w-4 h-4 text-berry" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span id="header-wishlist-count" class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-berry text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button
+          onclick="toggleCartDrawer()"
+          aria-label="Shopping Bag"
+          class="relative w-9 h-9 rounded-full bg-berry text-white flex items-center justify-center shadow-xs hover:bg-berry-dark transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="header-cart-count" class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-espresso text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div id="search-bar" class="hidden bg-white/95 backdrop-blur-md border-b border-[#F5D0D8] px-3.5 py-2 shadow-sm">
+      <div class="max-w-6xl mx-auto flex items-center gap-2">
+        <input
+          id="search-input"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="Search products or categories..."
+          class="flex-1 h-9 bg-blush-100 border border-[#F5D0D8] focus:border-berry focus:outline-none rounded-full px-4 text-xs text-espresso placeholder:text-espresso-soft"
+        />
+        <button onclick="clearSearch()" class="text-xs font-semibold text-berry px-2 py-1">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main id="top" class="max-w-6xl mx-auto px-3.5 sm:px-6">
+
+    <!-- =================================================================== -->
+    <!-- ABOVE-THE-FOLD FIRST SCREEN (Calibrated to fit cleanly in 390×844)  -->
+    <!-- =================================================================== -->
+    <section class="min-h-[calc(100svh-52px)] max-h-[820px] flex flex-col justify-between pt-3 pb-3.5 sm:py-6 gap-2.5">
+
+      <!-- 1. Short Heading + One Crisp Line of Text -->
+      <div class="text-center max-w-md mx-auto">
+        <h1 class="font-serif text-[26px] sm:text-4xl font-bold text-espresso leading-tight tracking-tight">
+          The Little World of Amaira <span class="text-berry font-normal">♡</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-espresso-muted mt-1 line-clamp-1">
+          Handcrafted treasures, thoughtful gifts &amp; delicate keepsakes made with love.
+        </p>
+      </div>
+
+      <!-- 2. Small Interactive CSS 3D Floating Island Stage (~38% of 844px = ~310px max) -->
+      <div class="w-full max-w-md mx-auto bento-card bg-gradient-to-b from-[#FCE4EC]/85 via-[#FDF2F4]/90 to-white/95 h-[36svh] min-h-[250px] max-h-[315px] relative flex flex-col items-center justify-center overflow-hidden">
+        
+        <!-- 3D Viewport (Touch Drag / Pointer Swipe to Rotate) -->
+        <div id="island-viewport" class="island-viewport w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing">
+          <div id="island-rig" class="island-rig">
+            <!-- Base Meadow & Extruded Earth -->
+            <div class="island-meadow">
+              <div class="island-path"></div>
+              <div class="island-waterfall"></div>
+
+              <!-- Central 3D Cottage -->
+              <div class="cottage-group">
+                <div class="cottage-wall wall-front">
+                  <div class="cottage-window"></div>
+                  <div class="cottage-door"></div>
+                  <div class="cottage-window"></div>
+                </div>
+                <div class="cottage-wall wall-back"></div>
+                <div class="cottage-wall wall-right"></div>
+                <div class="cottage-wall wall-left"></div>
+                <div class="roof-front"></div>
+                <div class="roof-back"></div>
+                <div class="roof-bow"></div>
+              </div>
+
+              <!-- Left 3D Cherry Blossom Tree -->
+              <div class="tree-3d" style="left: 16px; top: 52px;">
+                <div class="tree-plane-a">
+                  <div class="tree-canopy"></div>
+                  <div class="tree-trunk"></div>
+                </div>
+                <div class="tree-plane-b">
+                  <div class="tree-canopy"></div>
+                  <div class="tree-trunk"></div>
+                </div>
+              </div>
+
+              <!-- Right 3D Cherry Blossom Tree -->
+              <div class="tree-3d" style="right: 16px; top: 58px;">
+                <div class="tree-plane-a">
+                  <div class="tree-canopy"></div>
+                  <div class="tree-trunk"></div>
+                </div>
+                <div class="tree-plane-b">
+                  <div class="tree-canopy"></div>
+                  <div class="tree-trunk"></div>
+                </div>
+              </div>
+
+              <!-- Floating Clouds -->
+              <div class="cloud-3d" style="left: -10px; top: 18px;"></div>
+              <div class="cloud-3d" style="right: -12px; bottom: 26px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Drag Hint Pill -->
+        <span class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-white/90 border border-[#F5D0D8] text-[10px] font-medium text-espresso-muted px-3 py-1 rounded-full shadow-xs whitespace-nowrap">
+          ↻ Drag to rotate 3D
+        </span>
+      </div>
+
+      <!-- 3. Prominent 'Shop Now →' Primary CTA + Swipeable Category Chips -->
+      <div class="w-full max-w-md mx-auto space-y-2.5">
+        <a
+          href="#curated-treasures"
+          class="w-full min-h-[48px] bg-berry hover:bg-berry-dark text-white font-semibold text-sm px-6 rounded-full shadow-md shadow-berry/20 transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>Shop Now</span>
+          <span>→</span>
+        </a>
+
+        <!-- Horizontal Swipeable Category Chips Row -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" role="tablist" aria-label="Product categories">
+          <button onclick="filterProducts('All')" data-cat="All" class="cat-chip bg-berry text-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]">
+            All
+          </button>
+          <button onclick="filterProducts('Crochet')" data-cat="Crochet" class="cat-chip bg-white/90 text-espresso-muted border border-[#F5D0D8] text-xs font-medium px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]">
+            Crochet
+          </button>
+          <button onclick="filterProducts('Botanical Resin')" data-cat="Botanical Resin" class="cat-chip bg-white/90 text-espresso-muted border border-[#F5D0D8] text-xs font-medium px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]">
+            Botanical Resin
+          </button>
+          <button onclick="filterProducts('Amigurumi')" data-cat="Amigurumi" class="cat-chip bg-white/90 text-espresso-muted border border-[#F5D0D8] text-xs font-medium px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]">
+            Amigurumi
+          </button>
+          <button onclick="filterProducts('Custom Gifts')" data-cat="Custom Gifts" class="cat-chip bg-white/90 text-espresso-muted border border-[#F5D0D8] text-xs font-medium px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]">
+            Custom Gifts
+          </button>
+          <button onclick="filterProducts('Keepsakes')" data-cat="Keepsakes" class="cat-chip bg-white/90 text-espresso-muted border border-[#F5D0D8] text-xs font-medium px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]">
+            Keepsakes
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BELOW THE FOLD: 2×2 STUDIO ZONE SELECTOR PILLS                      -->
+    <!-- =================================================================== -->
+    <section aria-label="Studio zones" class="mt-2 sm:mt-4">
+      <div class="bento-card p-3.5 sm:p-4 max-w-2xl mx-auto">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <span class="text-[10px] font-bold tracking-[0.14em] text-berry uppercase">Explore Studios</span>
+          <span id="active-zone-label" class="text-[11px] font-medium text-espresso-muted">All Studios</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            onclick="selectStudioZone('flower', 'Crochet', 'Flower Garden')"
+            id="zone-flower"
+            class="zone-btn bg-[#FFF9FA] hover:bg-berry hover:text-white text-espresso text-xs font-semibold px-3 py-2.5 rounded-full border border-[#F5D0D8] transition flex items-center justify-center gap-1.5 min-h-[42px]"
+          >
+            <span>🌸</span>
+            <span class="truncate">Flower Garden</span>
+            <span class="text-berry">♡</span>
+          </button>
+
+          <button
+            onclick="selectStudioZone('jewellery', 'Botanical Resin', 'Jewellery Studio')"
+            id="zone-jewellery"
+            class="zone-btn bg-[#FFF9FA] hover:bg-berry hover:text-white text-espresso text-xs font-semibold px-3 py-2.5 rounded-full border border-[#F5D0D8] transition flex items-center justify-center gap-1.5 min-h-[42px]"
+          >
+            <span>💍</span>
+            <span class="truncate">Jewellery Studio</span>
+            <span class="text-berry">♡</span>
+          </button>
+
+          <button
+            onclick="selectStudioZone('craft', 'Amigurumi', 'Craft Studio')"
+            id="zone-craft"
+            class="zone-btn bg-[#FFF9FA] hover:bg-berry hover:text-white text-espresso text-xs font-semibold px-3 py-2.5 rounded-full border border-[#F5D0D8] transition flex items-center justify-center gap-1.5 min-h-[42px]"
+          >
+            <span>🎨</span>
+            <span class="truncate">Craft Studio</span>
+            <span class="text-berry">♡</span>
+          </button>
+
+          <button
+            onclick="selectStudioZone('gift', 'Custom Gifts', 'Gift Village')"
+            id="zone-gift"
+            class="zone-btn bg-[#FFF9FA] hover:bg-berry hover:text-white text-espresso text-xs font-semibold px-3 py-2.5 rounded-full border border-[#F5D0D8] transition flex items-center justify-center gap-1.5 min-h-[42px]"
+          >
+            <span>🎁</span>
+            <span class="truncate">Gift Village</span>
+            <span class="text-berry">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CURATED HANDMADE TREASURES (2-Col Mobile / 4-Col Desktop)           -->
+    <!-- =================================================================== -->
+    <section id="curated-treasures" class="mt-8 sm:mt-12">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso tracking-tight">
+          Curated Handmade Treasures
+        </h2>
+        <button
+          onclick="resetAllFilters()"
+          class="bg-white/95 hover:bg-berry hover:text-white text-espresso text-xs font-semibold px-3.5 py-2 rounded-full border border-[#F5D0D8] transition shrink-0 min-h-[36px]"
+        >
+          View All →
+        </button>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <!-- Rendered dynamically with neutral placeholders -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- OUR HANDMADE COLLECTIONS (Clean Placeholder Grid, No Testimonials)  -->
+    <!-- =================================================================== -->
+    <section id="collections" class="mt-12 sm:mt-16 pb-14">
+      <div class="flex items-center justify-center gap-3 sm:gap-5 mb-6">
+        <div class="h-[1px] bg-gradient-to-r from-transparent to-[#E5B8C4] flex-1 max-w-[120px]"></div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso text-center">
+          Our Handmade Collections
+        </h2>
+        <div class="h-[1px] bg-gradient-to-l from-transparent to-[#E5B8C4] flex-1 max-w-[120px]"></div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+        <button
+          onclick="filterProducts('Crochet')"
+          class="h-36 sm:h-44 rounded-[24px] p-4 flex flex-col justify-between text-left shadow-bento transition-transform hover:-translate-y-1"
+          style="background: linear-gradient(165deg, #F6DCE3 0%, #B48A94 100%);"
+        >
+          <span class="w-9 h-9 rounded-full bg-white/30 flex items-center justify-center text-white text-base">✿</span>
+          <div>
+            <p class="text-white font-bold text-sm">Collection name</p>
+            <span class="text-white/90 font-medium text-xs inline-flex items-center gap-1 mt-0.5">Explore →</span>
+          </div>
+        </button>
+
+        <button
+          onclick="filterProducts('Botanical Resin')"
+          class="h-36 sm:h-44 rounded-[24px] p-4 flex flex-col justify-between text-left shadow-bento transition-transform hover:-translate-y-1"
+          style="background: linear-gradient(165deg, #A38484 0%, #6D5152 100%);"
+        >
+          <span class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center text-white text-base">✦</span>
+          <div>
+            <p class="text-white font-bold text-sm">Collection name</p>
+            <span class="text-white/90 font-medium text-xs inline-flex items-center gap-1 mt-0.5">Explore →</span>
+          </div>
+        </button>
+
+        <button
+          onclick="filterProducts('Amigurumi')"
+          class="h-36 sm:h-44 rounded-[24px] p-4 flex flex-col justify-between text-left shadow-bento transition-transform hover:-translate-y-1"
+          style="background: linear-gradient(165deg, #8F6D6A 0%, #4C3635 100%);"
+        >
+          <span class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center text-white text-base">♡</span>
+          <div>
+            <p class="text-white font-bold text-sm">Collection name</p>
+            <span class="text-white/90 font-medium text-xs inline-flex items-center gap-1 mt-0.5">Explore →</span>
+          </div>
+        </button>
+
+        <button
+          onclick="filterProducts('Custom Gifts')"
+          class="h-36 sm:h-44 rounded-[24px] p-4 flex flex-col justify-between text-left shadow-bento transition-transform hover:-translate-y-1"
+          style="background: linear-gradient(165deg, #F6CCD8 0%, #B78796 100%);"
+        >
+          <span class="w-9 h-9 rounded-full bg-white/30 flex items-center justify-center text-white text-base">🎀</span>
+          <div>
+            <p class="text-white font-bold text-sm">Collection name</p>
+            <span class="text-white/90 font-medium text-xs inline-flex items-center gap-1 mt-0.5">Explore →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTWEIGHT BLUSH FOOTER                                              -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-[#F5D0D8] bg-white/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="flex items-center justify-center sm:justify-start gap-1.5">
+          <span class="font-serif font-bold tracking-[0.14em] text-base text-espresso">AMAIRA</span>
+          <span class="text-berry">✿</span>
+        </div>
+        <p class="text-xs text-espresso-muted mt-1">
+          Handcrafted with love in Delhi • Same-day delivery within Delhi via Porter
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs font-medium text-espresso-muted">
+        <a href="#top" class="hover:text-berry transition">3D World</a>
+        <a href="#curated-treasures" class="hover:text-berry transition">Treasures</a>
+        <a href="#collections" class="hover:text-berry transition">Collections</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- EMPTY-STATE SLIDE-OVER SHOPPING BAG DRAWER                            -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-espresso/30 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#FFF9FA] border-l border-[#F5D0D8] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-white border-b border-[#F5D0D8] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-base">🛍️</span>
+        <h3 class="font-serif text-xl font-bold text-espresso">Shopping Bag</h3>
+      </div>
+      <button onclick="toggleCartDrawer()" aria-label="Close bag" class="w-9 h-9 rounded-full bg-blush-100 hover:bg-blush-200 text-espresso text-sm flex items-center justify-center">
+        ✕
+      </button>
+    </div>
+
+    <!-- Bag Items / Empty State -->
+    <div id="drawer-cart-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Footer Summary -->
+    <div class="p-4 bg-white border-t border-[#F5D0D8] space-y-3">
+      <div class="flex justify-between text-xs text-espresso-muted">
+        <span>Items</span>
+        <span id="drawer-count" class="font-semibold text-espresso">0</span>
+      </div>
+      <div class="flex justify-between text-sm font-bold text-espresso pt-2 border-t border-[#F5D0D8]">
+        <span>Total</span>
+        <span class="text-berry">₹—</span>
+      </div>
+      <button
+        onclick="handleCheckout()"
+        class="w-full min-h-[48px] bg-berry hover:bg-berry-dark text-white font-semibold text-sm rounded-full shadow-md shadow-berry/20 transition flex items-center justify-center gap-2"
+      >
+        <span>Proceed to Checkout</span>
+        <span>♡</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- WISHLIST MODAL                                                        -->
+  <!-- ===================================================================== -->
+  <div id="modal-overlay" onclick="closeModal()" class="fixed inset-0 bg-espresso/35 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" id="modal-content" class="bg-white border border-[#F5D0D8] rounded-[24px] max-w-sm w-full p-5 shadow-2xl relative"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT: 3D ROTATION ENGINE + PLACEHOLDER STOREFRONT STATE             -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. HARDWARE-ACCELERATED CSS 3D ISLAND ROTATION (AUTO + TOUCH DRAG)
+    // -----------------------------------------------------------------------
+    const islandRig = document.getElementById('island-rig');
+    const islandViewport = document.getElementById('island-viewport');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let rotZ = -36;
+    let velocityZ = 0;
+    let isDragging = false;
+    let lastPointerX = 0;
+    let autoSpeed = prefersReducedMotion ? 0 : 0.16;
+
+    function updateIslandTransform() {
+      islandRig.style.transform = `rotateX(58deg) rotateZ(${rotZ.toFixed(2)}deg)`;
+    }
+
+    function animateIsland() {
+      if (!isDragging) {
+        if (Math.abs(velocityZ) > 0.02) {
+          rotZ += velocityZ;
+          velocityZ *= 0.93; // Smooth momentum damping
+        } else {
+          rotZ += autoSpeed;
+        }
+        updateIslandTransform();
+      }
+      requestAnimationFrame(animateIsland);
+    }
+
+    islandViewport.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastPointerX = e.clientX;
+      velocityZ = 0;
+      islandViewport.setPointerCapture(e.pointerId);
+    });
+
+    islandViewport.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastPointerX;
+      lastPointerX = e.clientX;
+      velocityZ = dx * 0.45;
+      rotZ += velocityZ;
+      updateIslandTransform();
+    });
+
+    const stopDrag = () => {
+      isDragging = false;
+    };
+    islandViewport.addEventListener('pointerup', stopDrag);
+    islandViewport.addEventListener('pointercancel', stopDrag);
+
+    // Start 60fps loop only if motion is allowed; otherwise render static angle
+    updateIslandTransform();
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(animateIsland);
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. NEUTRAL PLACEHOLDER PRODUCTS (NO INVENTED NAMES/PRICES/PEOPLE)
+    // -----------------------------------------------------------------------
+    const PLACEHOLDER_PRODUCTS = [
+      { id: 'item-1', category: 'Crochet', bgTint: 'bg-[#FFF5F7]' },
+      { id: 'item-2', category: 'Botanical Resin', bgTint: 'bg-[#FDF8F2]' },
+      { id: 'item-3', category: 'Amigurumi', bgTint: 'bg-[#FAF4FC]' },
+      { id: 'item-4', category: 'Custom Gifts', bgTint: 'bg-[#FFF5F7]' },
+      { id: 'item-5', category: 'Keepsakes', bgTint: 'bg-[#FDF8F2]' },
+      { id: 'item-6', category: 'Crochet', bgTint: 'bg-[#FAF4FC]' },
+    ];
+
+    // Initial State: Completely Empty Bag & Wishlist (0 items)
+    let cart = [];
+    let wishlist = new Set();
+    let activeCategory = 'All';
+    let searchTerm = '';
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const q = searchTerm.trim().toLowerCase();
+
+      const visible = PLACEHOLDER_PRODUCTS.filter((item) => {
+        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchQuery =
+          !q ||
+          item.category.toLowerCase().includes(q) ||
+          'product name'.includes(q) ||
+          'short product description'.includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (visible.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bento-card p-6 text-center">
+            <p class="text-xs text-espresso-muted">No matching items in this category.</p>
+            <button onclick="resetAllFilters()" class="mt-3 bg-berry text-white text-xs font-semibold px-4 py-2 rounded-full">Show All</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = visible
+        .map((item) => {
+          const isWished = wishlist.has(item.id);
+          return `
+            <article class="bento-card p-3 sm:p-4 flex flex-col justify-between">
+              <div>
+                <div class="relative ${item.bgTint} border border-[#F5D0D8] rounded-[18px] h-32 sm:h-40 flex items-center justify-center overflow-hidden">
+                  <span class="absolute top-2.5 left-2.5 bg-white/95 text-espresso-muted text-[9px] sm:text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[#F5D0D8]">
+                    ${item.category}
+                  </span>
+
+                  <button
+                    onclick="toggleWishlist('${item.id}')"
+                    aria-label="Toggle wishlist"
+                    class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 border border-[#F5D0D8] flex items-center justify-center transition ${
+                      isWished ? 'text-berry' : 'text-espresso-soft hover:text-berry'
+                    }"
+                  >
+                    <svg class="w-4 h-4" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+
+                  <!-- Minimal Placeholder Emblem -->
+                  <div class="w-12 h-12 rounded-2xl bg-white/80 border border-[#F5D0D8] flex items-center justify-center text-berry text-lg">
+                    ✿
+                  </div>
+                </div>
+
+                <div class="mt-3 px-0.5">
+                  <h3 class="font-serif font-bold text-sm sm:text-base text-espresso leading-snug">
+                    Product name
+                  </h3>
+                  <p class="text-[11px] text-espresso-muted mt-0.5 line-clamp-1">
+                    Short product description
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-3.5 pt-1.5 px-0.5 flex items-center justify-between gap-2">
+                <span class="font-serif font-bold text-base text-espresso">₹—</span>
+                <button
+                  onclick="addToBag('${item.id}')"
+                  class="bg-berry hover:bg-berry-dark text-white text-[11px] font-semibold px-3 py-2 rounded-full transition active:scale-95 min-h-[36px]"
+                >
+                  + Add to Bag
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. CATEGORY CHIPS & STUDIO ZONE INTERACTIONS
+    // -----------------------------------------------------------------------
+    function filterProducts(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-chip').forEach((chip) => {
+        if (chip.dataset.cat === category) {
+          chip.className = 'cat-chip bg-berry text-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]';
+        } else {
+          chip.className = 'cat-chip bg-white/90 text-espresso-muted border border-[#F5D0D8] text-xs font-medium px-4 py-2 rounded-full whitespace-nowrap transition min-h-[36px]';
+        }
+      });
+      renderProducts();
+    }
+
+    const ZONE_ANGLES = {
+      flower: -36,
+      jewellery: 54,
+      craft: 144,
+      gift: -126,
+    };
+
+    function selectStudioZone(zoneKey, category, label) {
+      document.querySelectorAll('.zone-btn').forEach((btn) => {
+        btn.classList.remove('bg-berry', 'text-white', 'border-berry');
+        btn.classList.add('bg-[#FFF9FA]', 'text-espresso', 'border-[#F5D0D8]');
+      });
+      const activeBtn = document.getElementById(`zone-${zoneKey}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-[#FFF9FA]', 'text-espresso', 'border-[#F5D0D8]');
+        activeBtn.classList.add('bg-berry', 'text-white', 'border-berry');
+      }
+
+      document.getElementById('active-zone-label').textContent = label;
+
+      // Rotate 3D island to face selected studio zone
+      if (ZONE_ANGLES[zoneKey] !== undefined) {
+        rotZ = ZONE_ANGLES[zoneKey];
+        velocityZ = 0;
+        updateIslandTransform();
+      }
+
+      filterProducts(category);
+      document.getElementById('curated-treasures').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+
+    function resetAllFilters() {
+      searchTerm = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      document.getElementById('active-zone-label').textContent = 'All Studios';
+      document.querySelectorAll('.zone-btn').forEach((btn) => {
+        btn.classList.remove('bg-berry', 'text-white', 'border-berry');
+        btn.classList.add('bg-[#FFF9FA]', 'text-espresso', 'border-[#F5D0D8]');
+      });
+      filterProducts('All');
+    }
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('search-input')?.focus();
+      }
+    }
+
+    function handleSearch(val) {
+      searchTerm = val;
+      renderProducts();
+    }
+
+    function clearSearch() {
+      resetAllFilters();
+      document.getElementById('search-bar').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. EMPTY-INITIAL SHOPPING BAG & WISHLIST LOGIC
+    // -----------------------------------------------------------------------
+    function addToBag(id) {
+      const product = PLACEHOLDER_PRODUCTS.find((p) => p.id === id);
+      if (!product) return;
+
+      const existing = cart.find((c) => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, category: product.category, qty: 1 });
+      }
+      renderCart();
+      showToast('Added Product name to bag ♡');
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex((c) => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-cart-count').textContent = totalItems;
+      document.getElementById('drawer-count').textContent = totalItems;
+
+      const list = document.getElementById('drawer-cart-items');
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-12 h-12 rounded-full bg-blush-100 border border-[#F5D0D8] flex items-center justify-center text-xl mb-3">🛍️</div>
+            <h4 class="font-serif text-lg font-bold text-espresso">Your shopping bag is empty</h4>
+            <p class="text-xs text-espresso-muted mt-1">Tap “+ Add to Bag” on any item to begin.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="bg-white border border-[#F5D0D8] rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blush-100 border border-[#F5D0D8] flex items-center justify-center text-berry shrink-0">✿</div>
+              <div class="min-w-0">
+                <h4 class="text-xs font-bold text-espresso truncate">Product name</h4>
+                <p class="text-[11px] text-espresso-muted">${item.category} • ₹—</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 bg-blush-50 border border-[#F5D0D8] rounded-full px-2 py-1">
+              <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 rounded-full text-xs font-bold text-espresso hover:bg-blush-200">−</button>
+              <span class="text-xs font-bold text-espresso w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 rounded-full text-xs font-bold text-berry hover:bg-blush-200">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function toggleWishlist(id) {
+      if (wishlist.has(id)) {
+        wishlist.delete(id);
+        showToast('Removed from wishlist');
+      } else {
+        wishlist.add(id);
+        showToast('Saved to wishlist ♡');
+      }
+      document.getElementById('header-wishlist-count').textContent = wishlist.size;
+      renderProducts();
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    function openWishlistModal() {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      const items = PLACEHOLDER_PRODUCTS.filter((p) => wishlist.has(p.id));
+
+      content.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif text-xl font-bold text-espresso">Wishlist (${items.length})</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-blush-100 text-espresso text-sm">✕</button>
+        </div>
+        ${
+          items.length === 0
+            ? `<p class="text-xs text-espresso-muted text-center py-6">Your wishlist is currently empty.</p>`
+            : `<div class="space-y-2 max-h-64 overflow-y-auto">
+                ${items
+                  .map(
+                    (p) => `
+                  <div class="p-3 rounded-2xl bg-blush-50 border border-[#F5D0D8] flex items-center justify-between gap-2">
+                    <div>
+                      <p class="text-xs font-bold text-espresso">Product name</p>
+                      <p class="text-[11px] text-espresso-muted">${p.category} • ₹—</p>
+                    </div>
+                    <button onclick="addToBag('${p.id}'); closeModal();" class="bg-berry text-white text-[11px] font-semibold px-3 py-1.5 rounded-full">
+                      + Bag
+                    </button>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>`
+        }
+      `;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) {
+        showToast('Your bag is empty ♡');
+        return;
+      }
+      toggleCartDrawer();
+      showToast('Ready for checkout integration ♡');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className =
+        'bg-white/95 backdrop-blur-md border border-[#F5D0D8] text-espresso text-xs font-semibold px-4 py-2 rounded-full shadow-md flex items-center gap-1.5 transition-all duration-300 opacity-0 translate-y-2';
+      el.innerHTML = `<span class="text-berry">✿</span><span>${msg}</span>`;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      renderCart();
+    });
+  </script>
+</body>
+</html>

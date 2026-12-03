@@ -200,7 +200,7 @@ export function StoreView() {
       setBusyId(busyKey);
       try {
         await addItem(variant.id);
-        toast("Added to your treasure bag ♡");
+        toast("Yay! Added to your bag ✿");
       } catch (error) {
         toast(errorMessage(error), "error");
       } finally {

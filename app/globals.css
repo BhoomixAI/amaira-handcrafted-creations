@@ -175,6 +175,19 @@ input[type="file"] {
 }
 
 /* Layout helpers */
+.landing-mobile-only { display: none; }
+.landing-desktop-only { display: block; }
+@media (max-width: 767px) {
+  .landing-mobile-only { display: block; }
+  .landing-desktop-only { display: none; }
+}
+.btn:active, button:active { transform: scale(0.96); }
+.wish-sparkle { position:absolute; inset:-4px; pointer-events:none; }
+.wish-sparkle::before, .wish-sparkle::after { content:"?"; position:absolute; color:#F4B13E; font-size:12px; animation:wishSparkle .38s ease forwards; }
+.wish-sparkle::before { top:-2px; left:0; }
+.wish-sparkle::after { bottom:0; right:-2px; animation-delay:.04s; }
+@keyframes wishSparkle { 0%{opacity:0;transform:scale(.4) translateY(0)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-10px)} }
+.friendly-note { font-family: var(--font-caveat), cursive; }
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

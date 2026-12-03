@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import {
   Bricolage_Grotesque,
+  Caveat,
   Cormorant_Garamond,
   DM_Sans,
   Dancing_Script,
@@ -50,6 +51,12 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
 const siteUrl = process.env.APP_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
@@ -85,7 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${dmSans.variable} ${cormorant.variable} ${playfair.variable} ${dancingScript.variable} ${jakarta.variable}`}
+      className={`${bricolage.variable} ${dmSans.variable} ${cormorant.variable} ${playfair.variable} ${dancingScript.variable} ${jakarta.variable} ${caveat.variable}`}
     >
       <body>
         <Providers>{children}</Providers>

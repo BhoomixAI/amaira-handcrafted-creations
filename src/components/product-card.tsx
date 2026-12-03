@@ -8,10 +8,12 @@ import { HeartIcon } from "./icons";
 import { ProductImage } from "./product-image";
 import { useToast } from "./providers/toast";
 import { useWishlist } from "./providers/wishlist";
+import { useState } from "react";
 
 export function ProductCard({ product, priority }: { product: Product; priority?: boolean }) {
   const { isSaved, toggle } = useWishlist();
   const { toast } = useToast();
+  const [sparkle, setSparkle] = useState(false);
   const saved = isSaved(product.id);
   const maxStock = product.variants.reduce((max, variant) => Math.max(max, variant.stock), 0);
   const low = product.inStock && maxStock <= 3;
@@ -35,6 +37,10 @@ export function ProductCard({ product, priority }: { product: Product; priority?
         pricePaise: product.price,
         imageUrl: image?.url ?? null,
       });
+      if (nowSaved) {
+        setSparkle(true);
+        window.setTimeout(() => setSparkle(false), 380);
+      }
       toast(nowSaved ? "Saved to wishlist" : "Removed from wishlist");
     } catch (error) {
       toast(errorMessage(error), "error");
@@ -82,9 +88,11 @@ export function ProductCard({ product, priority }: { product: Product; priority?
             width: 44,
             height: 44,
             color: saved ? "var(--rose)" : "var(--ink)",
+            overflow: "visible",
           }}
         >
           <HeartIcon filled={saved} />
+          {sparkle ? <span className="wish-sparkle" aria-hidden="true" /> : null}
         </button>
         {low ? (
           <span
