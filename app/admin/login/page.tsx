@@ -19,17 +19,24 @@ export default function AdminLoginPage() {
     setError(null);
 
     try {
-      const result = await fetch("/api/auth/admin/login", {
+      const response = await fetch("/api/auth/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
-      }).then((res) => res.json());
+      });
+      const result = (await response.json().catch(() => null)) as
+        | { user?: unknown; error?: { code?: string; message?: string } }
+        | null;
 
-      if (result.ok) {
+      if (response.ok && result?.user) {
         router.push("/admin/analytics");
-      } else {
-        setError(result.error || "Login failed");
+        return;
       }
+
+      const message =
+        result?.error?.message ||
+        (response.status === 429 ? "Too many attempts, try again later" : "Login failed");
+      setError(message);
     } catch {
       setError("Login failed");
     } finally {

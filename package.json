@@ -17,7 +17,8 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "admin:reset": "tsx scripts/admin-reset.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
